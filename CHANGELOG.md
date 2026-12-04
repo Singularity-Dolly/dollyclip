@@ -6,6 +6,7 @@ Add a line here when a pull request changes something a user can see. Use **New*
 
 ## 2026-12-15
 
+- **Fixed:** **Save to clip** in Clip Studio works again. Saving an edited video back to its clip failed with an error before it started, so the clip kept its old version; the edit now saves. ([#647](https://github.com/FujiwaraChoki/supoclip/pull/647))
 - **Improved:** Clip generation finishes substantially faster while preserving crisp picture quality: single-pass direct rendering now stays active even when automatic gaming layout detection is enabled, non-gaming and single-speaker clips skip redundant face and motion passes, slow zooms and motion pans run on faster multi-threaded filters with clean `superfast` CRF 21 + `bicubic` quality defaults, 4K and HDR uploads avoid lengthy full-file pre-transcodes by scaling and tone-mapping per clip, transcription demuxes AAC/MP3 tracks without re-encoding, YouTube downloads reuse video metadata and transfer streams in parallel, and AI clip selection returns compact grounded spans with prompt caching. ([main](https://github.com/FujiwaraChoki/supoclip/commits/main))
 
 ## 2026-12-13
