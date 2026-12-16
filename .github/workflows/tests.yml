@@ -1,3 +1,4 @@
+# Re-registered after fork creation so push/PR events run the suite.
 name: Tests
 
 on:
