@@ -262,8 +262,8 @@ Settings menu gains an **Edits** tab, and the caption style grid gains the anima
 
 - **Edit intensity** decides how much happens on the moments the AI tags. Subtle
   adds a few zooms and soft sounds, Bold adds punch-ins, whooshes, transitions,
-  a music bed and the occasional freeze before a payoff, and Max adds everything,
-  more often. Off leaves clips as before.
+  a music bed, speed-up ramps and the occasional freeze before a payoff, and Max
+  adds everything, more often. Off leaves clips as before.
 - **Animated caption styles** (Marker Circle, Emoji Drop, Slam, Behind Head, Stat
   Counter, Kinetic Stack, Decode Glitch, Highlighter Swipe, Face
   Doodles) are drawn frame by frame. They also work with intensity Off.

@@ -1,365 +1,335 @@
 {
  "marker_circle/off": {
-  "sha256": "8f19da52475641ea91ccef069cc47ec0285f503aede7a1beee4a3b0d90012447",
+  "sha256": "0d9cf8dc100d101482627c3421b654943f315a9bde9a3373ad518c4231a0b525",
   "music": null,
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "marker_circle/subtle": {
-  "sha256": "831ab40f21c63e8bc9402692e6c5f1a124d3a00ea4c4b2ad71a7c3522fc2d1d1",
+  "sha256": "97c92cee8eec4f36dfd2d5ca1f5a85e0ff269eb1ee6112d5a52adfaabee6bdd8",
   "music": "hype-love-love-love -6.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "marker_circle/bold": {
-  "sha256": "b6aa8782a1e60b73b8341f0a66f13b16b3131d9a1f6a03dc1d02c45645ee4174",
+  "sha256": "44c3ee36846e977dc2c21842e4d45fb60600a7784602eb6085b938ab5bd0f1c6",
   "music": "hype-love-love-love -13.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.767-  9.767 e294.sfx         sfx        impact#2 +0dB",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition whip",
+   " 21.400- 21.400 t1.tr            transition zoom_through"
   ]
  },
  "marker_circle/max": {
-  "sha256": "ed1cd344ca09148d5bc4c50437ba3f7b028d8fa471925722c2fb06dc1098d2e9",
+  "sha256": "77b364a8cd5239c334e1fd9a03098ae39da2d82964094c81a602633281a9575a",
   "music": "hype-love-love-love -2.0/0.0",
   "grade": "punchy",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.733-  9.733 t0.tr.sfx        sfx        whoosh#5 -2dB",
-   "  9.800-  9.800 t0.tr            transition flash",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition light_leak",
+   " 21.400- 21.400 t1.tr            transition whip"
   ]
  },
  "emoji_drop/off": {
-  "sha256": "a424005ab1c487eb29e060a58af7e3169f65faa5e4d8c1ce3742a1c249222959",
+  "sha256": "058f394a7e859ea77aebccf317be1a91534e2ffe41cc3c1e5e7ba1fb0eebab65",
   "music": null,
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "emoji_drop/subtle": {
-  "sha256": "56e30df3b771794b6dda626c1558c641cad2bfeeb3b8dc7fd309941570e8c9cd",
+  "sha256": "f8ac7d5111748d6317894007488370ff6ff28933da4971cbef5e84b8c23e65ef",
   "music": "hype-love-love-love -6.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "emoji_drop/bold": {
-  "sha256": "4ad00ed287488371974e71a2d4ba42d9d1dd9aa9dabf35ca7969b0876345c38f",
+  "sha256": "55b7066916c0158e4e14ad31d5143288dafe888a33e026848cd832c774fb0070",
   "music": "hype-love-love-love -13.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.767-  9.767 e294.sfx         sfx        impact#2 +0dB",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition whip",
+   " 21.400- 21.400 t1.tr            transition zoom_through"
   ]
  },
  "emoji_drop/max": {
-  "sha256": "049d9189bfaf38dd1802e08f2d7b9ecf2c4fc8a39731dcd15dc0606b58e09a6b",
+  "sha256": "fbf42e1497424d3019eaeb2cfcba5b6f48f8b355db51d31babc6ff99fe6bf859",
   "music": "hype-love-love-love -2.0/0.0",
   "grade": "punchy",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.733-  9.733 t0.tr.sfx        sfx        whoosh#5 -2dB",
-   "  9.800-  9.800 t0.tr            transition flash",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition light_leak",
+   " 21.400- 21.400 t1.tr            transition whip"
   ]
  },
  "slam/off": {
-  "sha256": "c043e669eeee0a641e26e45a20709993cd2edd4c902e3300e9cca36fa2c09f47",
+  "sha256": "78c6a549216124454d2bda3baeb085ed052c1d0ac30286b96a1a0e5c92450161",
   "music": null,
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "slam/subtle": {
-  "sha256": "a7e964c2424b9a40428cde33194ce7f4a011c8eba2e79ea5e4eec53174becb70",
+  "sha256": "202afde11591510af75acdc4856592ff5fec41648d39d6550cc8ce88380d95d4",
   "music": "hype-love-love-love -6.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "slam/bold": {
-  "sha256": "4e29b65e7cda1e4a0bc75b5a1adbecfa42925a5e309d021b2c543c02438b75d7",
+  "sha256": "460032af21b78fc76c63858b6483c592daf5e52b2a89467372c5e0b2a43d654a",
   "music": "hype-love-love-love -13.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.767-  9.767 e294.sfx         sfx        impact#2 +0dB",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition whip",
+   " 21.400- 21.400 t1.tr            transition zoom_through"
   ]
  },
  "slam/max": {
-  "sha256": "bb5a913726cca3d076703d27ddd85606ea6d68201190f040bb737cccbd6ba285",
+  "sha256": "abbc35a0a3540e00814f6341e8573f1d13c7da16e7ea74a75eda808ea09ce3b9",
   "music": "hype-love-love-love -2.0/0.0",
   "grade": "punchy",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.733-  9.733 t0.tr.sfx        sfx        whoosh#5 -2dB",
-   "  9.800-  9.800 t0.tr            transition flash",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition light_leak",
+   " 21.400- 21.400 t1.tr            transition whip"
   ]
  },
  "behind_head/off": {
-  "sha256": "71b68a3c7092a0fea07f9f7189cc60d57fe35f96fcef0c60b3025abce723a970",
+  "sha256": "d2e0dffca146fbca7e95b892987c4913295196df6dd7db31536e56047cea9d4d",
   "music": null,
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "behind_head/subtle": {
-  "sha256": "a0e0a4cd9b389ae824a6ce7297a85f034025486f08e23491645e984fd4ebaeef",
+  "sha256": "f1338e67ec2deb9a0c67ca6a28e558254036c3e5668fea8517bf241c54adc3fd",
   "music": "hype-love-love-love -6.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "behind_head/bold": {
-  "sha256": "c58c2fd82a8c36af39a1418a761ce829dacb693765ccba593e1fbcf1d6d7500a",
+  "sha256": "48b5f0eda2f7fbb244f4938a440e411849968b8d7567b37191d253a3e9362f47",
   "music": "hype-love-love-love -13.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.767-  9.767 e294.sfx         sfx        impact#2 +0dB",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition whip",
+   " 21.400- 21.400 t1.tr            transition zoom_through"
   ]
  },
  "behind_head/max": {
-  "sha256": "1e36839bdab53853f0c329706651d5bf247fc70af718b15b28509e112c015100",
+  "sha256": "6c92beea6a8070859a8fbd8760310c0f91c6dd0502aeea68caae81eec82f3fbc",
   "music": "hype-love-love-love -2.0/0.0",
   "grade": "punchy",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.733-  9.733 t0.tr.sfx        sfx        whoosh#5 -2dB",
-   "  9.800-  9.800 t0.tr            transition flash",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition light_leak",
+   " 21.400- 21.400 t1.tr            transition whip"
   ]
  },
  "stat_counter/off": {
-  "sha256": "5a19422ec5485424edd623c8d6491385140d4191b00c82c1b6b0ef2f4f350ca2",
+  "sha256": "a8f2d93955b50fc18622cb2e5834fa2fe9ed7eb2e6599aa5ef983911c01c3082",
   "music": null,
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "stat_counter/subtle": {
-  "sha256": "fc41d8073b74c3d49bfa94da92df0853ea9fe69f553a5357d7ec5586d94ac991",
+  "sha256": "96416d84e4f6c2d836f7ae4b3f504f40954bbea14fdadc3d565da8f56bfe82d0",
   "music": "hype-love-love-love -6.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "stat_counter/bold": {
-  "sha256": "4a2862f2eda0e2046d86e19f2504467234a5aff8c2ccc74363780302a7b9399d",
+  "sha256": "e5cc7a734d3a907b132925e79bd37b4656908dcc7268ecaaa69d48a509f1ff00",
   "music": "hype-love-love-love -13.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.767-  9.767 e294.sfx         sfx        impact#2 +0dB",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition whip",
+   " 21.400- 21.400 t1.tr            transition zoom_through"
   ]
  },
  "stat_counter/max": {
-  "sha256": "8248a38179f77e51dc781b6866cd55915acbf78244d3bfd808df34ff18e96076",
+  "sha256": "8439e3bea5b4fadb6560783160ee0aeab0c41b44112a618347b0c1b7e9c0c9d7",
   "music": "hype-love-love-love -2.0/0.0",
   "grade": "punchy",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.733-  9.733 t0.tr.sfx        sfx        whoosh#5 -2dB",
-   "  9.800-  9.800 t0.tr            transition flash",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition light_leak",
+   " 21.400- 21.400 t1.tr            transition whip"
   ]
  },
  "kinetic_stack/off": {
-  "sha256": "535d55572f0d23996059acce1142e8c4595615192113131d1d465a835cf990ce",
+  "sha256": "ac53d0f993601dfa5b7cc80bbaa9b20504982722ac8820fd3cbaf11550d7a41f",
   "music": null,
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "kinetic_stack/subtle": {
-  "sha256": "9d93d1e655bccf610ab9c442635103943bf90059132711c3e1ded547e9312834",
+  "sha256": "54cd1a8a230abb22777e9fa17f28e759d4a49ecf93315a9076f2d62d127d2723",
   "music": "hype-love-love-love -6.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "kinetic_stack/bold": {
-  "sha256": "66d04227822c1b9b249891a0de0c1909b17cfb05888ce46885a6b53c8ad8437a",
+  "sha256": "11cd45414bca8d158a8b9dc68978c323ecc979dfd79dbc9500de59b8b8910af4",
   "music": "hype-love-love-love -13.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.767-  9.767 e294.sfx         sfx        impact#2 +0dB",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition whip",
+   " 21.400- 21.400 t1.tr            transition zoom_through"
   ]
  },
  "kinetic_stack/max": {
-  "sha256": "3b608625a4c0cb0276e247117fa4f697c637ef859f0ea9b5bfbee8726d782e7d",
+  "sha256": "bb9e7f633163d190bd572ad2df23950984d00c3f2e980ee504d1f92f151cbeea",
   "music": "hype-love-love-love -2.0/0.0",
   "grade": "punchy",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.733-  9.733 t0.tr.sfx        sfx        whoosh#5 -2dB",
-   "  9.800-  9.800 t0.tr            transition flash",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition light_leak",
+   " 21.400- 21.400 t1.tr            transition whip"
   ]
  },
  "decode_glitch/off": {
-  "sha256": "b7f5ba452fe4fcec5d73b9cc27d24425d268fb34257760b724f87f040443b229",
+  "sha256": "ca2391eeb86665603006fbcbc53d2e9fe73df5a71efa7a179810ea0fd2d7a897",
   "music": null,
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "decode_glitch/subtle": {
-  "sha256": "079844af8570b8295630c4737e4ef835ee7a3d673d60e7b9408ddabba392a754",
+  "sha256": "0a5230a6fd3afb3026ac8131b0ec2c6f598fb67ad229184ec2f5c29f72754d84",
   "music": "hype-love-love-love -6.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "decode_glitch/bold": {
-  "sha256": "d210fc2929d3d2fdf53a098d33cd28a43ff08ea058a54d93fff299b4b94f2e69",
+  "sha256": "88d0dc7b16bf16a3eb5e8dc735e673790c3f28104cbe122a4029b78b2bc34030",
   "music": "hype-love-love-love -13.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.767-  9.767 e294.sfx         sfx        impact#2 +0dB",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition whip",
+   " 21.400- 21.400 t1.tr            transition zoom_through"
   ]
  },
  "decode_glitch/max": {
-  "sha256": "be39091ddefa07c16d3d8ba16445cbe3d7f8765666185ac2bbd96fa67dbaa3f8",
+  "sha256": "8d85bf8a58bf97d384fad102675a738a5865e0c2f05b2ee941dad3a4aeb75c94",
   "music": "hype-love-love-love -2.0/0.0",
   "grade": "punchy",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.733-  9.733 t0.tr.sfx        sfx        whoosh#5 -2dB",
-   "  9.800-  9.800 t0.tr            transition flash",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition light_leak",
+   " 21.400- 21.400 t1.tr            transition whip"
   ]
  },
  "highlighter_swipe/off": {
-  "sha256": "fa9a0682b61651eabb85daa03f96d8f6b8d3fdc4b84b4bdc0a763073365ed9c9",
+  "sha256": "09b8d469a66c8fed72e3816a86259927e0b972472e105f33ed5533dfd27d99cd",
   "music": null,
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "highlighter_swipe/subtle": {
-  "sha256": "d0c61d199779ba3b5faa91ca499963ac95dd650d4c2f2afab8f4457be722013a",
+  "sha256": "54dc49ae130f8704a315f7a5a1bcd52c241d42139c6bcdc50fe7bb480194a282",
   "music": "hype-love-love-love -6.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "highlighter_swipe/bold": {
-  "sha256": "6ad80989ce0922188dfd6a3ce6362bbb9806b52f3df126f735c42670165a1405",
+  "sha256": "1d5a31d443ce23d4b4b3a1325d3516550d4bee58845b1c441206b21722a39009",
   "music": "hype-love-love-love -13.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.767-  9.767 e294.sfx         sfx        impact#2 +0dB",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition whip",
+   " 21.400- 21.400 t1.tr            transition zoom_through"
   ]
  },
  "highlighter_swipe/max": {
-  "sha256": "43ea409662718ddfc71a8ddaa701c89d3b837b20332b48a514230f3ceb9c473e",
+  "sha256": "71290b4a97559049c08ad9c890b9a35ddd878be35cd37ccc419e5904fd14a9fb",
   "music": "hype-love-love-love -2.0/0.0",
   "grade": "punchy",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.733-  9.733 t0.tr.sfx        sfx        whoosh#5 -2dB",
-   "  9.800-  9.800 t0.tr            transition flash",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition light_leak",
+   " 21.400- 21.400 t1.tr            transition whip"
   ]
  },
  "face_doodles/off": {
-  "sha256": "6ea04fac3a3351fe7420c02821d1d110cee299860fe881a7104e4224adc081c6",
+  "sha256": "85f5fe21360959afcbb3c56dec780e3df3ea56a06f5bbacf01790db63fc2a58a",
   "music": null,
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "face_doodles/subtle": {
-  "sha256": "419b39863bda1fbec83e01723002ee5304fa48697fa56ae25691366fa51cc774",
+  "sha256": "0e1c7bcb11426965453bd4eec6d087aeb907d7e6209239bd02e195074e36d3aa",
   "music": "hype-love-love-love -6.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "face_doodles/bold": {
-  "sha256": "0d4d84ed7d37e1e2a20b3849ef64a21d5f15ab6f7d09f8755b89413978652cc6",
+  "sha256": "a73aa02cce07a0a62ece0887cce6d3130815a74582432acd30dcbf27a7a1c6cb",
   "music": "hype-love-love-love -13.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.767-  9.767 e294.sfx         sfx        impact#2 +0dB",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition whip",
+   " 21.400- 21.400 t1.tr            transition zoom_through"
   ]
  },
  "face_doodles/max": {
-  "sha256": "0b2b178793c9b983eeb6a766e60a7606b4deaa24bfe0a0e269b0f55a38bc97e2",
+  "sha256": "30e16daa0e02ba4aa42c491fd644c021f7a3694d6a6ce5f0429c9496dc2b0f68",
   "music": "hype-love-love-love -2.0/0.0",
   "grade": "punchy",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.733-  9.733 t0.tr.sfx        sfx        whoosh#5 -2dB",
-   "  9.800-  9.800 t0.tr            transition flash",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition light_leak",
+   " 21.400- 21.400 t1.tr            transition whip"
   ]
  },
  "default/subtle": {
-  "sha256": "d15c6e2a334883849172b4fec63ad2f6fed6115f492b41e4be976fffef4424af",
+  "sha256": "db6a599c5d7d27a75062e5b7525ee84957852e7cd23d1849fff0e590edb18904",
   "music": "hype-love-love-love -6.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": []
  },
  "default/bold": {
-  "sha256": "bacf4b9181cc1526c4e634b118b6062d6ce81f2308f0f99a6bc3f3f49930d479",
+  "sha256": "c5d6e1f857ab7a7a5a3dc99f0dd8fd9ac7dee1d87207ee253d90968c2ae7f17d",
   "music": "hype-love-love-love -13.0/0.0",
   "grade": "none",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.767-  9.767 e294.sfx         sfx        impact#2 +0dB",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition whip",
+   " 21.400- 21.400 t1.tr            transition zoom_through"
   ]
  },
  "default/max": {
-  "sha256": "6ac7af0287b9fd51feddf6c6f7727d7b9bc3b63c7bd7c9b669b965731f854dff",
+  "sha256": "10da368401a5157847117d32e94b8b302ca0547fe188f2a613052aa6d740c303",
   "music": "hype-love-love-love -2.0/0.0",
   "grade": "punchy",
   "hook_title_suppressed": false,
   "cues": [
-   "  9.733-  9.733 t0.tr.sfx        sfx        whoosh#5 -2dB",
-   "  9.800-  9.800 t0.tr            transition flash",
-   " 21.333- 21.333 t1.tr.sfx        sfx        whoosh#0 -2dB",
-   " 21.400- 21.400 t1.tr            transition flash"
+   "  9.800-  9.800 t0.tr            transition light_leak",
+   " 21.400- 21.400 t1.tr            transition whip"
   ]
  }
 }

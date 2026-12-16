@@ -13,7 +13,7 @@ from typing import Annotated, Literal, Optional, Union
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-EDIT_FX_VERSION = "fx-v2"     # bump when resolver output changes for the same inputs
+EDIT_FX_VERSION = "fx-v3"     # bump when resolver output changes for the same inputs
 BEATS_VERSION = "beats-v3"    # bump when the beat prompt, schema or validation changes (the cache key; EditBeats.version
                               # stays the stored schema version "beats-v1")
 FX_SCENE_VERSION = 1          # bump when FxScene (the P2 / browser contract) changes shape

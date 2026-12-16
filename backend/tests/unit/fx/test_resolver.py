@@ -103,12 +103,28 @@ def test_never_automatic_shake_hits_warp_risers_bursts_or_stickers(template, int
     plan = run(ALL_KINDS_BEATS, template=template, intensity=intensity, cuts=(15.0, 30.0),
                passage_breaks=(15.0,))
     kinds = {c.kind for c in plan.cues}
-    assert not kinds & {"shake", "flash", "glitch", "desaturate", "speed", "freeze", "sticker"}, kinds
+    assert not kinds & {"shake", "flash", "glitch", "desaturate", "sticker"}, kinds
+    if intensity == "subtle":
+        assert not kinds & {"speed", "freeze"}, kinds
     assert not {"riser", "tape_stop", "record_scratch", "cash_register", "stamp", "ticker", "slap"} & sounds(plan)
     assert not [c for c in cues(plan, "accent") if c.variant == "emoji_burst"]
     assert not [c for c in cues(plan, "zoom") if c.mode == "push"]
     transitions = cues(plan, "transition")
-    assert all(c.style in ("flash", "light_leak") for c in transitions)
+    assert all(c.style in ("flash", "light_leak", "whip", "zoom_through", "glitch", "spin") for c in transitions)
+
+
+def test_auto_speed_ramps_and_freezes_land_at_bold_and_max():
+    for intensity in ("bold", "max"):
+        plan = run(ALL_KINDS_BEATS, intensity=intensity)
+        speeds = cues(plan, "speed")
+        freezes = cues(plan, "freeze")
+        assert speeds and freezes, intensity
+        assert all(c.rate >= 1.0 for c in speeds)
+        assert all(c.id.endswith((".ramp", ".freeze")) for c in speeds + freezes)
+        assert all(c.beat for c in speeds + freezes)
+        assert all(0.2 <= c.hold <= 2.5 for c in freezes)
+    subtle = run(ALL_KINDS_BEATS, intensity="subtle")
+    assert not cues(subtle, "speed") and not cues(subtle, "freeze")
 
 
 # ============================================================================= fx-v2: reframes (spec §3.5)
@@ -185,14 +201,15 @@ def test_flash_transition_whoosh_two_frames_early_and_transition_rates():
     cuts = (8.0, 16.0, 24.0, 32.0)
     assert not cues(run([], intensity="subtle", cuts=cuts, passage_breaks=cuts), "transition")
     bold = run([], intensity="bold", cuts=cuts, passage_breaks=())
-    assert not cues(bold, "transition")                   # bold: passage breaks only
-    bold = run([], intensity="bold", cuts=cuts, passage_breaks=(16.0,))
-    assert [c.start for c in cues(bold, "transition")] == [16.0]
+    assert 1 <= len(cues(bold, "transition")) <= max(1, math.floor(DUR / 18 + 0.5))
+    bold_break = run([], intensity="bold", cuts=cuts, passage_breaks=(16.0,))
+    assert 16.0 in [c.start for c in cues(bold_break, "transition")]
     wild = run([], intensity="max", cuts=cuts, passage_breaks=())
-    assert 1 <= len(cues(wild, "transition")) <= max(1, math.floor(DUR / 20 + 0.5))
-    for tr in cues(wild, "transition") + cues(bold, "transition"):
+    assert 1 <= len(cues(wild, "transition")) <= max(1, math.floor(DUR / 9 + 0.5))
+    plans = (bold, bold_break, wild)
+    for tr in [c for p in plans for c in cues(p, "transition")]:
         if tr.style == "flash":
-            whoosh = [c for c in cues(wild, "sfx") + cues(bold, "sfx") if c.id == f"{tr.id}.sfx"]
+            whoosh = [c for p in plans for c in cues(p, "sfx") if c.id == f"{tr.id}.sfx"]
             assert whoosh and whoosh[0].start == pytest.approx(tr.start - 2 / 30, abs=0.02)
 
 
@@ -441,25 +458,30 @@ def test_rule6_transitions_only_at_cuts_never_inside_a_word():
     assert all(c.id.startswith("t") and c.id.endswith(".tr") for c in cues(plan, "transition"))
 
 
-def test_rule6_bold_only_on_passage_breaks_and_ranked_by_strongest_beat():
+def test_rule6_bold_may_use_any_cut_and_prefers_breaks_and_strongest_beat():
     cuts = (8.0, 16.0, 24.0)
     assert not cues(run([], intensity="subtle", cuts=cuts, passage_breaks=cuts), "transition")
-    assert not cues(run([], intensity="bold", cuts=cuts, passage_breaks=()), "transition")
-    assert len(cues(run([], intensity="bold", cuts=cuts, passage_breaks=(16.0, 24.0)), "transition")) == 1
+    bold = run([], intensity="bold", cuts=cuts, passage_breaks=())
+    assert cues(bold, "transition")                   # bold may now use any real cut
+    bold_break = run([], intensity="bold", cuts=cuts, passage_breaks=(16.0, 24.0))
+    break_starts = [c.start for c in cues(bold_break, "transition")]
+    assert 16.0 in break_starts and 24.0 in break_starts   # breaks are still preferred first
     strong = mid("He drove over", "payoff", strength=3)
     near = round(strong.start - 0.2, 3)          # in the sentence gap before the payoff
     plan = run([strong], intensity="bold", cuts=(9.0, near), passage_breaks=(9.0, near))
-    # bold allows one transition on this clip; the passage break near the strongest beat wins
     trs = cues(plan, "transition")
-    assert len(trs) == 1 and trs[0].start == near and trs[0].style == "flash"
+    assert any(c.start == near for c in trs)
+    assert all(c.style in ("flash", "whip", "zoom_through") for c in trs)
 
 
-def test_rule7_no_automatic_warp_and_user_warp_kept():
+def test_rule7_warp_only_at_bold_and_max_and_user_warp_kept():
     beats, kw = payoff_scene()
     beats.append(mid(BUILD, "build", strength=3))
-    for intensity in ("subtle", "bold", "max"):
+    subtle = run(beats, intensity="subtle", **kw)
+    assert not cues(subtle, "speed") and not cues(subtle, "freeze")
+    for intensity in ("bold", "max"):
         plan = run(beats, intensity=intensity, **kw)
-        assert not cues(plan, "speed") and not cues(plan, "freeze")
+        assert cues(plan, "speed") and cues(plan, "freeze"), intensity
     user = SpeedCue(id="u.speed", start=10.0, end=12.0, rate=1.3, origin="user")
     assert one(run(beats, intensity="max", user_cues=(user,), **kw), "u.speed") == user
 
@@ -788,13 +810,14 @@ def test_golden_sounds_are_the_reference_palette():
     assert {"impact", "boom", "pop", "whoosh"} <= heard <= set(SOUND_IDS) - {"riser", "record_scratch", "tape_stop"}
 
 
-def test_story_after_default_cleanup_never_warps_and_resets_reframes_at_cuts():
+def test_story_after_default_cleanup_warps_at_bold_and_resets_reframes_at_cuts():
     inp, seed = load_fixture("story")
     assert inp.cuts and inp.passage_breaks           # real cleanup cut long pauses and the 3.6 s gap
+    subtle = resolve(inp, EditStyle(intensity="subtle"), "default", seed)
+    assert not cues(subtle, "speed") and not cues(subtle, "freeze")
     for template in TEMPLATES:
         for intensity in ("bold", "max"):
             plan = resolve(inp, EditStyle(intensity=intensity), template, seed)
-            assert not cues(plan, "speed") and not cues(plan, "freeze"), template
             for z in cues(plan, "zoom"):
                 if z.mode == "punch":
                     assert not any(z.start + 1e-6 < c < z.end - 1e-6 for c in inp.cuts)
@@ -840,7 +863,7 @@ def test_loop_music_offset_uses_the_emitted_warp():
     user = SpeedCue(id="u.speed", start=10.0, end=12.0, rate=1.5, origin="user")
     plan = run(beats, style=EditStyle(intensity="max", loop_ending=True), user_cues=(user,), **kw)
     out = build_warp(plan.cues, plan.edit_duration).out_duration
-    assert out < plan.edit_duration
+    assert abs(out - plan.edit_duration) > 1e-3
     length = BED_LENGTHS[plan.music.bed]
     assert plan.music.offset == pytest.approx((length - out % length) % length, abs=1e-3)
 

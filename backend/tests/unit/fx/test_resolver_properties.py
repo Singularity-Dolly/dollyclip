@@ -27,6 +27,7 @@ from src.edit_fx.resolver import (
     REFRAME_RATE,
     REFRAME_SCALE,
     SERIOUS_DROP_SOUNDS,
+    TRANSITION_POOLS,
     ResolveInput,
     family_cap,
     per10_cap,
@@ -251,15 +252,14 @@ def check_plan(inp: ResolveInput, style: EditStyle, template: str, plan) -> None
         assert not [c for c in accents if c.variant in ("emoji", "emoji_burst", "doodle")]
         assert not get("reaction") and not get("freeze") and not get("speed")
 
-    # --- transitions: only at cuts, never inside a word, per-tier count; bold on passage breaks only
+    # --- transitions: only at cuts, never inside a word, per-tier count (bold/max prefer breaks, may use any cut)
     trs = get("transition")
     assert len(trs) <= (transition_cap(tier, dur) if style.transitions else 0)
+    allowed_transition_styles = set(TRANSITION_POOLS.get(tier, ())) if tier in ("bold", "max") else set()
     for c in trs:
-        assert c.style in ("flash", "light_leak")
+        assert c.style in allowed_transition_styles
         assert any(abs(c.start - cut) < 1e-3 for cut in inp.cuts)
         assert not any(w["start"] + 0.05 < c.start < w["end"] - 0.05 for w in inp.words)
-        if tier == "bold":
-            assert any(abs(c.start - p) < 1e-3 for p in inp.passage_breaks)
     if tier in ("style", "subtle"):
         assert not trs
 
@@ -271,8 +271,24 @@ def check_plan(inp: ResolveInput, style: EditStyle, template: str, plan) -> None
     full_frame += [(c.start, owner(c)) for c in accents if c.variant == "slam"]
     assert spaced(full_frame, 0.8)
 
-    # --- no automatic time warp
-    assert not get("freeze") and not get("speed")
+    # --- automatic time warp: speed ramps and freezes at bold/max only (never subtle/style or serious mode)
+    speeds = sorted(get("speed"), key=lambda c: c.start)
+    freezes = sorted(get("freeze"), key=lambda c: c.start)
+    if tier not in ("bold", "max") or inp.beats.sensitivity == "serious" or not style.speed:
+        assert not speeds and not freezes
+    assert len(speeds) <= cap("ramp", tier, dur)
+    assert spaced([(c.start, owner(c)) for c in speeds], gap("ramp", tier))
+    for c in speeds:
+        assert c.rate >= 1.0 - EPS
+        assert c.end > c.start and c.beat in beats and beats[c.beat].kind in ("build", "emphasis")
+    assert len(freezes) <= cap("freeze", tier, dur)
+    assert spaced([(c.start, owner(c)) for c in freezes], gap("freeze", tier))
+    for c in freezes:
+        assert 0.2 - EPS <= c.hold <= 2.5 + EPS
+        assert c.beat in beats and beats[c.beat].kind in ("punchline", "number", "payoff")
+    if inp.hook_window is not None:
+        for c in speeds + freezes:
+            assert not overlaps(c.start, max(c.end, c.start + EPS), inp.hook_window[0], inp.hook_window[1])
 
     # --- other per-clip counts
     assert len([c for c in accents if c.variant == "emoji_burst"]) <= cap("burst", tier, dur)

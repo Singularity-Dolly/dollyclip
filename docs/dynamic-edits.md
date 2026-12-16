@@ -46,9 +46,9 @@ Open **Settings** in the composer:
     one of seven, or pick aggressive, hype, chill, dramatic, inspiring, funny or dark yourself), zooms, transitions,
     the swearing treatment (leave, bleep, bleep and cover the mouth with a bar, bleep and pixelate the mouth; the
     captions show a bleeped word as `f***`), a progress bar, a loop ending, and GIF reactions where the server
-    offers them. Camera shake, speed ramps and
-    freezes and the "Wait for it" sticker are never placed automatically (no reference edit uses them); their stored
-    settings stay valid and hand-made cues of those kinds still render.
+    offers them. At Bold and Max, Dolly Clip also adds automatic speed-up ramps on build/emphasis beats and freeze
+    frames on punchline/number/payoff beats. Camera shake and the "Wait for it" sticker are never placed
+    automatically; stored settings and hand-made cues of any kind still render.
   - B-roll, where the server offers it, is a switch under the intensity cards and works at any intensity, Off included.
 - **Captions** tab: one grid of preview tiles, the classic styles first and then the
   [three animated styles](#animated-caption-styles). An animated tile is the real renderer drawing the Bold look
@@ -272,12 +272,15 @@ What the resolver can place (cue kinds in `backend/src/edit_fx/contracts.py`, dr
 - **Nudges** (`zoom` mode `nudge`): +6–10 % over 11 frames, nearly linear with a soft landing, held; between two
   reframes they alternate with an 11-frame ease back out (`pull`), so they never stack. Slow baseline pushes
   (`kb<n>`) only at Subtle and style-only.
-- **Transitions** at real cuts only: a 3-frame white flash (0.6, 0.95, 0.3) or a 6-frame warm light leak. Bold
-  places at most one per 40 s and only on passage breaks; Max one per 20 s. Whip, spin, zoom-through and glitch
-  transitions stay available by hand in the studio, never automatically.
-- **Not automatic**: camera shake, flash/glitch/desaturate hits, speed ramps, slow-motion tails, freezes, emoji
-  bursts, risers and the "Wait for it" sticker. Hand-made cues of those kinds still render (time warp needs
-  `FX_WARP=on`).
+- **Transitions** at real cuts only: Bold places up to one per 18 s (flash, whip or zoom-through); Max up to one
+  per 9 s (flash, light_leak, whip, glitch, zoom_through or spin). Passage breaks and strong nearby beats are
+  preferred, and any real cut may be used. No transition ever sits inside a word or B-roll.
+- **Speed ramps and freezes** (Bold and Max): speed-up ramps (1.28–1.9×) land on build and emphasis beats, freeze
+  frames (0.35–0.8 s) land on punchline, number and payoff beats. They stay out of the hook window, B-roll,
+  reactions and transition windows. Automatic time warp needs `FX_WARP=on`, is off in serious mode, and never
+  appears at Subtle or style-only.
+- **Not automatic**: camera shake, flash/glitch/desaturate hits, slow-motion tails, emoji bursts, risers and the
+  "Wait for it" sticker. Hand-made cues of those kinds still render (time warp needs `FX_WARP=on`).
 - **Sound effects** on visual events only: a short low hit or boom one frame before half of the Bold reframes and
   60 % of the Max ones, a pop with every third emoji, a boom with a behind-the-head word, a short whoosh two frames
   before a flash. Plain talking gets none. The sound ids (whoosh, impact, pop, riser, record scratch, boom, cash
@@ -321,7 +324,9 @@ only" is a listed caption style with intensity Off. The source of truth is the t
 | Behind-the-head words | 1 per 20 s | 1 per 30 s | 1 per 20 s | 1 per 12 s |
 | Hits on reframes and cuts | – | – | 50 % | 60 % |
 | Sound effects (cap / gap) | style sounds, 10 per min / 1.0 s | 6 per min / 2.5 s | 18 per min / 0.8 s | 36 per min / 0.35 s |
-| Transitions at real cuts | – | – | 1 per 40 s, passage breaks | 1 per 20 s |
+| Transitions at real cuts | – | – | 1 per 18 s (breaks preferred) | 1 per 9 s |
+| Speed-up ramps (on build/emphasis beats) | – | – | 8 per min / 7 s gap | 16 per min / 4 s gap |
+| Freezes (on punchline/number/payoff beats) | – | – | 1 per clip / 8 s gap | 2 per clip / 5 s gap |
 | Music bed under speech / duck (aggressive +4 dB, hype +2 dB) | – | about −11 dB / 0 | about −19 dB / 0 | about −6 dB / 7 dB |
 | SFX bus gain | −16 dB | −20 dB | −16 dB | −10 dB |
 | Grain (when on) | – | 0.15 | 0.20 | 0.30 |
@@ -654,7 +659,7 @@ ending and transitions).
 | 409 `CLIP_JOB_IN_PROGRESS` | Another edit of the same task's clips is queued or rendering; poll the `job_id` in the response, then retry |
 | Renders time out | `FX_RENDER_TIMEOUT_SECONDS`, CPU contention (each chain is three processes; `max_jobs` bounds them) |
 | Effects ignore the moments you'd expect | `edit_beats_fallback`: the beat model failed or has no key, so heuristic beats ran |
-| No speed ramps or freezes | Expected: they are never placed automatically. Hand-made ones need `FX_WARP=on` |
+| No speed ramps or freezes | Expected at Subtle/style-only or in serious mode. Bold/Max place them automatically on the matching beats; hand-made ones need `FX_WARP=on` |
 | No bleeps | Approximate timing, intensity Off, or censor set to "Leave as is" |
 | Preview sounds different from the render | Drop-in libraries differ between machines: compare `library_fingerprint` in `fx_render` |
 | A clip shows an old animated style (slam, counter, …) | It was made with an unlisted style; it keeps rendering, but the style can't be picked anew |

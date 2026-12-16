@@ -10,6 +10,7 @@ Add a line here when a pull request changes something a user can see. Use **New*
 - **New:** Selection strategies. `SELECTION_MODE=hybrid` runs one Astra 6.3 (`openai/gpt-6.3-astra`) taste-brief call per source with sampled frames, while Qwen 3.8 Omni Flash handles window analysis, visual reviews, edge review and reranking. `SELECTION_MODE=astra` additionally runs the final comparative rerank on Astra. Qwen thinking is capped at `medium` and stays `none`/`low` on high-volume roles.
 - **New:** The in-app agent can inspect a rendered clip's visuals on demand (`look_at_clip`).
 - **New:** OpenRouter transcription (`TRANSCRIPTION_PROVIDER=openrouter`). Uses OpenRouter's dedicated speech-to-text endpoint (`/api/v1/audio/transcriptions`, default `openai/whisper-large-v3-turbo`) with word/segment timestamps, chunking for long recordings, retries, and optional diarization for models that support it. Much faster than CPU-only local Whisper.
+- **Improved:** Dynamic edits at Bold and Max now include automatic speed-up ramps on build/emphasis beats, freeze frames on punchline/number/payoff beats, and broader transitions (six styles; up to 1 per 18 s at Bold and 1 per 9 s at Max, with passage breaks and strong beats preferred). Subtle and serious mode stay untouched.
 
 ## 2026-12-15
 

@@ -24,8 +24,9 @@ Order of work (§8.2, §8.5; fx-v2 follows the reference study, docs/dynamic-edi
   7. hidden templates' own accents (slam, counter, ...) per beat, and "wait for it" before a payoff
   8. sound effects on visual events only (reframes, graphic pop-ins, transitions), never on plain talking
   9. music (a steady bed under the voice), grade, grain, retention, hook band
-Shake, glitch/flash/desaturate hits, speed ramps, slow-motion tails, freezes, risers and emoji bursts are never placed
-automatically (none of the 26 reference clips used them); user cues of those kinds still render.
+Shake, glitch/flash/desaturate hits, slow-motion tails, risers and emoji bursts are never placed automatically;
+user cues of those kinds still render. Speed-up ramps (build/emphasis beats) and freeze frames (punchline/number/payoff
+beats) are placed automatically at bold and max intensity, on the ramp and freeze budgets below.
 """
 
 from __future__ import annotations
@@ -113,18 +114,22 @@ BUDGETS: dict[str, dict[str, Budget]] = {
     "sfx":      {"style": ("rate", 10, 1.0), "subtle": ("rate", 6, 2.5), "bold": ("rate", 18, 0.8),
                  "max": ("rate", 36, 0.35)},
     "hit":      {"style": _NONE, "subtle": _NONE, "bold": _NONE, "max": _NONE},
-    "freeze":   {"style": _NONE, "subtle": _NONE, "bold": _NONE, "max": _NONE},
-    "ramp":     {"style": _NONE, "subtle": _NONE, "bold": _NONE, "max": _NONE},
+    "freeze":   {"style": _NONE, "subtle": _NONE, "bold": ("count", 1, 8.0), "max": ("count", 2, 5.0)},
+    "ramp":     {"style": _NONE, "subtle": _NONE, "bold": ("rate", 8, 7.0), "max": ("rate", 16, 4.0)},
     "fast":     {"style": _NONE, "subtle": _NONE, "bold": _NONE, "max": _NONE},
     "slow":     {"style": _NONE, "subtle": _NONE, "bold": _NONE, "max": _NONE},
     "burst":    {"style": _NONE, "subtle": _NONE, "bold": _NONE, "max": _NONE},
     "reaction": {"style": _NONE, "subtle": _NONE, "bold": ("count", 1, 0), "max": ("count", 2, 0)},
     "wait":     {"style": _NONE, "subtle": _NONE, "bold": _NONE, "max": _NONE},
 }
-# Transitions at real cuts (spec §3.6): none at subtle; bold ≤ 1 per 40 s (0.25 per 10 s) on passage breaks only;
-# max ≤ 1 per 20 s (0.5 per 10 s).
-TRANSITION_EVERY: dict[str, float] = {"bold": 40.0, "max": 20.0}
-TRANSITION_POOLS: dict[str, tuple[str, ...]] = {"bold": ("flash",), "max": ("flash", "light_leak", "flash")}
+# Transitions at real cuts (spec §3.6): none at subtle; bold ≤ 1 per 18 s, max ≤ 1 per 9 s. Bold and max prefer
+# passage breaks and stronger nearby beats, and may use any hard cut. Calm moods and serious mode fall back to the
+# gentler flash / light_leak looks.
+TRANSITION_EVERY: dict[str, float] = {"bold": 18.0, "max": 9.0}
+TRANSITION_POOLS: dict[str, tuple[str, ...]] = {
+    "bold": ("flash", "whip", "zoom_through", "flash"),
+    "max": ("whip", "flash", "glitch", "zoom_through", "spin", "light_leak"),
+}
 
 # Reframes (spec §3.5): hard punch events per 10 s, minimum spacing, punch-in scale range. An "in" event steps to the
 # scale and holds it to the next event (the "out", back to the base framing) or the next real cut.
@@ -1315,9 +1320,9 @@ class _Planner:
                 self.reaction_windows.append((start, end))
 
     def place_transitions(self) -> None:
-        """Rule 6 (spec §3.6): hard cuts by default. Bold: at most one per 40 s, on passage breaks only, a 3-frame
-        flash; max: at most one per 20 s, a flash or a 6-frame light leak. Never inside a word or B-roll. A flash
-        carries a short whoosh-hit starting 2 frames before the cut."""
+        """Rule 6 (spec §3.6): hard cuts by default. Bold: up to 1 per 18 s; max: up to 1 per 9 s. Passage breaks
+        and stronger nearby beats are preferred, and any real cut is eligible. Never inside a word or B-roll. A
+        flash carries a short whoosh-hit starting 2 frames before the cut."""
         if self.tier in ("style", "subtle") or not self.style.transitions:
             return
         cap = transition_cap(self.tier, self.dur)
@@ -1333,8 +1338,6 @@ class _Planner:
         candidates = []
         for k, c in enumerate(self.inp.cuts):
             c = float(c)
-            if self.tier == "bold" and not is_break(c):
-                continue
             candidates.append((not is_break(c), tuple(-x for x in strength_near(c)), c, k))
         placed = 0
         for _brk, _strength, c, k in sorted(candidates):
@@ -1345,7 +1348,7 @@ class _Planner:
                 continue
             pool = list(TRANSITION_POOLS[self.tier])
             if self.serious or self.beats_meta.mood in CALM_MOODS:
-                pool = ["light_leak"] if self.tier == "max" else pool
+                pool = [style for style in pool if style in ("flash", "light_leak")] or ["flash"]
             style = pool[self.seed_of("", cue_id) % len(pool)]
             half = TRANSITION_HALF[style]
             if self.quiet(c, c, instant=True, hook_bound=False) is None or c < QUIET_HEAD:
@@ -1365,6 +1368,88 @@ class _Planner:
             self.transitions.append(c)
             if style == "flash":
                 self.sfx("", f"{cue_id}.sfx", "whoosh", _frame(max(0.0, c - 2 / FPS)), intrinsic=True)
+
+    def _time_zone_ok(self, start: float, end: float) -> bool:
+        """Exclusions shared by automatic time effects (speed ramps and freeze holds)."""
+        window = self.inp.hook_window
+        if window is not None and _overlaps(start, end, float(window[0]), float(window[1])):
+            return False
+        if self.in_excl(start, end) or not self.ffg_ok(start, end):
+            return False
+        for t in self.transitions:
+            if _interval_gap(start, end, t, t) < ZOOM_TRANSITION_GAP - EPS:
+                return False
+        for h_at, h_hold in self.holds:
+            if _overlaps(start, max(end, start + EPS), h_at, h_at + h_hold):
+                return False
+        for s0, s1, _delta in self.speeds:
+            if _overlaps(start, max(end, start + EPS), s0, s1):
+                return False
+        return True
+
+    def place_speed_ramps(self) -> None:
+        """Auto speed-up ramps on build and emphasis beats (bold and max; never in serious mode)."""
+        if self.tier not in ("bold", "max") or not self.style.speed or self.serious:
+            return
+        candidates = [b for b in self.beats if b.kind in ("build", "emphasis") and b.end > b.start]
+        candidates.sort(key=lambda b: (b.kind != "build", -b.strength, b.start, b.id))
+        min_len, max_len = (0.9, 1.8) if self.tier == "bold" else (0.8, 2.2)
+        rate_lo, rate_hi = (1.28, 1.6) if self.tier == "bold" else (1.45, 1.9)
+        ordered = sorted(self.beats, key=lambda b: b.start)
+        for b in candidates:
+            cue_id = f"{b.id}.ramp"
+            if cue_id in self.user_ids:
+                continue
+            start = max(0.0, b.start)
+            next_start = next((o.start for o in ordered if o.start > start + EPS), self.dur)
+            if next_start - start < min_len:
+                continue
+            length = min(max_len, max(min_len, b.end - b.start), next_start - start)
+            if length < min_len:
+                continue
+            span = self.quiet(start, start + length, instant=False, hook_bound=False, min_len=min_len)
+            if span is None:
+                continue
+            s0, s1 = span
+            if not self.family_ok("ramp", s0, b.id) or not self._time_zone_ok(s0, s1):
+                continue
+            if self.user_collides("speed", s0, s1):
+                continue
+            rate = round(self.rand(b.id, "speed", rate_lo, rate_hi), 2)
+            if not self.add(_Cand("speed", cue_id, s0, s1, b.id, {"rate": rate}, "ramp")):
+                continue
+            self.count("ramp", s0, b.id)
+            self.speeds.append((s0, s1, round((s1 - s0) / rate * FPS) / FPS - (s1 - s0)))
+
+    def place_freezes(self) -> None:
+        """Auto freeze frames on punchline, number and payoff beats (bold and max; never in serious mode)."""
+        if self.tier not in ("bold", "max") or not self.style.speed or self.serious:
+            return
+        candidates = [
+            b for b in self.beats
+            if b.kind in ("punchline", "number", "payoff") and b.strength >= 2
+        ]
+        candidates.sort(key=lambda b: (-PRIORITY[b.kind], -b.strength, b.start, b.id))
+        lo, hi = (0.35, 0.55) if self.tier == "bold" else (0.5, 0.8)
+        limit = self.dur if self.loop else self.dur - QUIET_TAIL
+        for b in candidates:
+            cue_id = f"{b.id}.freeze"
+            if cue_id in self.user_ids:
+                continue
+            hold = round(self.rand(b.id, "freeze", lo, hi), 2)
+            instant = min(max(0.0, b.end), self.dur)
+            if instant < QUIET_HEAD or instant + hold > limit + EPS:
+                continue
+            if self.quiet(instant, instant + hold, instant=False, hook_bound=False, min_len=hold) is None:
+                continue
+            if not self.family_ok("freeze", instant, b.id) or not self._time_zone_ok(instant, instant + hold):
+                continue
+            if self.user_collides("freeze", instant, instant):
+                continue
+            if not self.add(_Cand("freeze", cue_id, instant, instant, b.id, {"hold": hold, "label": ""}, "freeze")):
+                continue
+            self.count("freeze", instant, b.id)
+            self.holds.append((instant, hold))
 
     def hook_sentence(self, b: Beat, words: Sequence[dict]) -> Sequence[dict]:
         """The words kinetic_stack sets in big type for a hook beat: its sentence from the hook on, at most 12 words."""
@@ -1465,6 +1550,8 @@ class _Planner:
         self.kinetic = self.kinetic_windows()
         self.place_reframes()
         self.place_nudges()
+        self.place_speed_ramps()
+        self.place_freezes()
         self.place_kinetic_without_hook()      # stands in for the hook treatment, so it goes before the bundles
         order = sorted(self.beats, key=lambda o: (-PRIORITY[o.kind], -o.strength, o.start, o.id))
         for b in order:
