@@ -16,6 +16,10 @@ class Config:
         self.openai_api_key = self._get_runtime_setting("OPENAI_API_KEY")
         self.openrouter_api_key = self._get_runtime_setting("OPENROUTER_API_KEY")
         self.openrouter_fallback_model = self._get_optional_env("OPENROUTER_FALLBACK_MODEL") or "openai/gpt-6-luna"
+        # Multimodal model judging sampled frames during candidate rerank (empty disables).
+        self.clip_vision_model = self._get_optional_env("CLIP_VISION_MODEL") or "openrouter:qwen/qwen3.8-omni-flash"
+        self.clip_vision_frames = int(os.getenv("CLIP_VISION_FRAMES", "4") or 4)
+        self.clip_vision_max_candidates = int(os.getenv("CLIP_VISION_MAX_CANDIDATES", "10") or 10)
         self.anthropic_api_key = self._get_runtime_setting("ANTHROPIC_API_KEY")
         self.google_api_key = self._get_runtime_setting("GOOGLE_API_KEY")
         self.youtube_data_api_key = self._get_runtime_setting("YOUTUBE_DATA_API_KEY")

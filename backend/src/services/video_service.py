@@ -1525,6 +1525,7 @@ class VideoService:
         instructions: Optional[str] = None,
         *,
         source_duration: Optional[float] = None,
+        video_path: Optional[str] = None,
     ) -> Any:
         """
         Analyze transcript with AI to find relevant segments.
@@ -1540,6 +1541,7 @@ class VideoService:
             clip_length=clip_length,
             include_reserve=True,
             source_duration=source_duration,
+            video_path=video_path,
             **({"instructions": instructions} if instructions else {}),
         )
         logger.info(
@@ -2178,6 +2180,7 @@ class VideoService:
                 performance_context=performance_context,
                 clip_length=clip_length,
                 source_duration=file_duration,
+                video_path=video_path,
                 **({"instructions": instructions} if instructions else {}),
             )
 

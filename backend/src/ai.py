@@ -27,6 +27,7 @@ from pydantic_ai.providers.openrouter import OpenRouterProvider
 from pydantic import AliasChoices, BaseModel, Field, field_validator
 
 from .config import Config, get_config
+from .vision_review import evidence_suffix_for_segments
 from .clip_duration import clip_duration
 from .runtime_settings import apply_settings_to_process_env
 from .workflows.language import SENTENCE_END_RE
@@ -630,7 +631,7 @@ candidate_rerank_system_prompt = """You are a senior short-form video editor cho
 
 You receive candidate clips that were picked from different parts of the same video. Each one was scored in isolation, so those scores are not comparable. Your job is to compare the candidates against each other and produce one calibrated, best-first ranking.
 
-Judge each candidate only on its own transcript text:
+Judge each candidate on its transcript, and on the visual evidence block when one is provided:
 1. Hook: do the first one or two sentences make a scrolling viewer stop? Judge them apart from hook_title; lead-in banter, a lone one-word answer, or an opening conjunction ("But the main reason...") that leans on unseen context is a weak hook.
 2. Standalone: would a viewer understand and care without the rest of the video?
 3. Payoff: does it land a clear point, punchline, lesson, or story beat before it ends?
@@ -1717,6 +1718,7 @@ async def rerank_candidates(
     performance_context: str | None = None,
     *,
     instructions: str | None = None,
+    visual_suffix: str | None = None,
 ) -> List[TranscriptSegment]:
     """Compare all candidates in one call; keep first-pass order if that fails.
 
@@ -1727,11 +1729,14 @@ async def rerank_candidates(
         return candidates
     try:
         agent = get_rerank_agent()
+        prompt = build_candidate_rerank_prompt(
+            candidates, performance_context, **({"instructions": instructions} if instructions else {})
+        )
+        if visual_suffix:
+            prompt = f"{prompt}\n\n{visual_suffix}"
         result = await _run_transcript_analysis(
             agent,
-            build_candidate_rerank_prompt(
-                candidates, performance_context, **({"instructions": instructions} if instructions else {})
-            ),
+            prompt,
             timeout_seconds=RERANK_TIMEOUT_SECONDS,
         )
         reranked = apply_candidate_ranking(candidates, result.output)
@@ -2019,6 +2024,7 @@ async def get_most_relevant_parts_by_transcript(
     *,
     instructions: str | None = None,
     source_duration: float | None = None,
+    video_path: str | None = None,
 ) -> TranscriptAnalysis:
     """Get the most relevant parts of a transcript with virality scoring.
 
@@ -2092,7 +2098,14 @@ async def get_most_relevant_parts_by_transcript(
         # near-duplicates; then compare across windows in one rerank call.
         candidates = dedupe_overlapping_segments(candidates)
         if len(windows) > 1:
-            candidates = await rerank_candidates(candidates, performance_context, **steering)
+            visual_suffix = (
+                await evidence_suffix_for_segments(Path(video_path), candidates)
+                if video_path
+                else None
+            )
+            candidates = await rerank_candidates(
+                candidates, performance_context, visual_suffix=visual_suffix, **steering
+            )
 
         source_seconds = max(
             (line["end_seconds"] for line in transcript_lines), default=0
