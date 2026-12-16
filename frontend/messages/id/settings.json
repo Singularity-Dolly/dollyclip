@@ -4,11 +4,13 @@
   "about": {
     "title": "Tentang",
     "credit": "Berdasarkan SupoClip.",
-    "repository": "Repositori asli"
+    "repository": "Repositori asli",
+    "website": "Situs web resmi",
+    "fork": "Sumber daya Dolly Clip"
   },
   "title": "Pengaturan",
   "intro": "Bawaan untuk generasi baru, notifikasi, dan paketmu.",
-  "languageDescription": "Bahasa yang dipakai di seluruh SupoClip.",
+  "languageDescription": "Bahasa yang dipakai di seluruh Dolly Clip.",
   "signInRequired": {
     "title": "Perlu masuk",
     "body": "Kamu perlu masuk untuk mengakses pengaturan",
@@ -90,7 +92,7 @@
       "reasonRequired": "Tulis alasan singkat untuk melanjutkan.",
       "characters": "{count}/{limit}",
       "offerTitle": "Sebelum Anda pergi",
-      "offerBody": "Satu pilihan yang sesuai dengan cara Anda memakai SupoClip. Tidak ada yang berubah kecuali Anda mengonfirmasinya di Stripe.",
+      "offerBody": "Satu pilihan yang sesuai dengan cara Anda memakai Dolly Clip. Tidak ada yang berubah kecuali Anda mengonfirmasinya di Stripe.",
       "offerNote": "Meninjau akan membuka Stripe di tab ini. Tidak ada yang dibatalkan.",
       "confirmTitle": "Konfirmasi pembatalan",
       "confirmBody": "Inilah yang terjadi saat Anda membatalkan.",
@@ -125,7 +127,7 @@
     "socialTitle": "Akun sosial",
     "socialDescription": "Hubungkan YouTube, TikTok, dan Instagram untuk memublikasikan clip dan melacak performa",
     "creatorTitle": "Program kreator",
-    "creatorDescription": "Buat video tentang SupoClip, dapatkan Pro gratis dan kode untuk audiensmu",
+    "creatorDescription": "Buat video tentang Dolly Clip, dapatkan Pro gratis dan kode untuk audiensmu",
     "teamTitle": "Tim & ruang kerja",
     "teamDescription": "Gabungkan jam video bulanan, kelola kursi, dan undang editor ke ruang kerja bersama"
   },
@@ -148,7 +150,7 @@
   },
   "apiKeys": {
     "title": "Agen & API",
-    "intro": "Biarkan Claude, Cursor, dan agen AI lain membuat clip untukmu lewat <brand>server MCP SupoClip</brand>, atau panggil REST API dari kodemu sendiri. Perlakukan kunci seperti kata sandi; kunci memberi akses penuh ke akunmu.",
+    "intro": "Biarkan Claude, Cursor, dan agen AI lain membuat clip untukmu lewat <brand>server MCP Dolly Clip</brand>, atau panggil REST API dari kodemu sendiri. Perlakukan kunci seperti kata sandi; kunci memberi akses penuh ke akunmu.",
     "docsMcp": "Dokumentasi MCP",
     "docsRest": "Dokumentasi REST API",
     "keysTitle": "Kunci API",
@@ -198,7 +200,7 @@
     },
     "assistants": {
       "title": "Hubungkan Claude, ChatGPT, atau Grok",
-      "intro": "Tidak perlu menyalin kunci API: tambahkan SupoClip sebagai konektor kustom di asisten, lalu masuk ke SupoClip dan izinkan akses. Asisten mendapat kuncinya sendiri, yang tercantum di Kunci API.",
+      "intro": "Tidak perlu menyalin kunci API: tambahkan Dolly Clip sebagai konektor kustom di asisten, lalu masuk ke Dolly Clip dan izinkan akses. Asisten mendapat kuncinya sendiri, yang tercantum di Kunci API.",
       "urlLabel": "URL server",
       "pick": "Pilih asisten",
       "open": "Buka {name}",
@@ -208,9 +210,9 @@
       "claude": {
         "steps": {
           "1": "Di Claude, buka <b>Customize › Connectors</b>, pilih <b>Add</b>, lalu <b>Add custom connector</b>.",
-          "2": "Beri nama SupoClip, tempel URL server, lalu klik <b>Continue</b>.",
+          "2": "Beri nama Dolly Clip, tempel URL server, lalu klik <b>Continue</b>.",
           "3": "Biarkan pengaturan masuk yang ditandai Claude <b>Detected</b>. Jika ditanya bagaimana Claude mengidentifikasi diri, pilih <b>Register automatically</b>. Klik <b>Add</b>.",
-          "4": "Klik <b>Connect</b>, masuk ke SupoClip, lalu pilih <b>Allow</b>."
+          "4": "Klik <b>Connect</b>, masuk ke Dolly Clip, lalu pilih <b>Allow</b>."
         },
         "availability": "Anthropic mendukung konektor kustom di Free (satu konektor), Pro, Max, Ultra, Team, dan Enterprise. Di Team dan Enterprise, Owner menambahkannya di Organization settings › Connectors, lalu setiap anggota mengklik Connect.",
         "code": "Claude Code: jalankan perintah ini di terminal dan masuk saat browser terbuka.",
@@ -219,9 +221,9 @@
       "chatgpt": {
         "steps": {
           "1": "Di ChatGPT versi web, buka <b>Plugins</b>, pilih <b>+</b>, lalu <b>Add custom MCP server</b>.",
-          "2": "Beri nama SupoClip dan tempel URL server di <b>Connection</b>.",
+          "2": "Beri nama Dolly Clip dan tempel URL server di <b>Connection</b>.",
           "3": "Atur autentikasi ke <b>OAuth</b>, terima peringatan risiko, lalu pilih <b>Create as a plugin</b>.",
-          "4": "Instal plugin, masuk ke SupoClip, lalu pilih <b>Allow</b>. ChatGPT meminta konfirmasi untuk setiap tindakan yang membuat atau mengubah clip."
+          "4": "Instal plugin, masuk ke Dolly Clip, lalu pilih <b>Allow</b>. ChatGPT meminta konfirmasi untuk setiap tindakan yang membuat atau mengubah clip."
         },
         "availability": "OpenAI menyediakan server MCP kustom di ChatGPT web untuk Business, Enterprise, dan Edu; di Business, admin dan owner yang menambahkannya. Akun Pro hanya mendapat alat baca: ChatGPT bisa menampilkan clip-mu, tetapi tidak membuat yang baru. OpenAI tidak mendokumentasikannya untuk paket lain."
       },
@@ -229,7 +231,7 @@
         "steps": {
           "1": "Di grok.com, buka <b>Connectors</b>, pilih <b>New Connector</b>, lalu <b>Custom</b>.",
           "2": "Tempel URL server.",
-          "3": "Selesaikan proses masuk: masuk ke SupoClip, lalu pilih <b>Allow</b>."
+          "3": "Selesaikan proses masuk: masuk ke Dolly Clip, lalu pilih <b>Allow</b>."
         },
         "availability": "Menurut xAI, konektor tersedia untuk semua pengguna Grok; di Business dan Enterprise, admin menambahkan konektor di konsol xAI terlebih dahulu. xAI tidak mendokumentasikan metode masuk yang didukung konektor kustom, jadi alur ini belum terkonfirmasi untuk Grok. Jika gagal, hubungkan asisten lain atau gunakan kunci API di bawah."
       }
@@ -237,7 +239,7 @@
   },
   "creator": {
     "title": "Program kreator",
-    "intro": "Bikin video tentang SupoClip? Dapatkan kodemu sendiri: penontonmu dapat <em>diskon 20% untuk 3 bulan pertama</em>, kamu dapat SupoClip Pro gratis, dan kreator di AS, Inggris, Kanada, Swiss, dan Eropa dapat <em>{percent}% dari yang dibayar penontonnya selama {months} bulan</em>.",
+    "intro": "Bikin video tentang Dolly Clip? Dapatkan kodemu sendiri: penontonmu dapat <em>diskon 20% untuk 3 bulan pertama</em>, kamu dapat Dolly Clip Pro gratis, dan kreator di AS, Inggris, Kanada, Swiss, dan Eropa dapat <em>{percent}% dari yang dibayar penontonnya selama {months} bulan</em>.",
     "howItWorks": "Cara kerjanya",
     "signIn": "Buat akun gratis atau masuk untuk mendaftar program kreator.",
     "createAccount": "Buat akun",
@@ -288,14 +290,14 @@
     "countryHint": "Komisi dibayar ke kreator di AS, Inggris, Kanada, Swiss, dan Eropa. Kreator di tempat lain dapat Pro gratis dan kode untuk penontonnya.",
     "profileLabel": "Tautan profil",
     "profilePlaceholder": "https://www.tiktok.com/@you",
-    "videoLabel": "Video yang kamu buat tentang SupoClip",
+    "videoLabel": "Video yang kamu buat tentang Dolly Clip",
     "optional": "(opsional)",
     "videoPlaceholder": "https://",
-    "planLabel": "Bagaimana kamu akan mempromosikan SupoClip?",
+    "planLabel": "Bagaimana kamu akan mempromosikan Dolly Clip?",
     "termsTitle": "Ketentuan program",
     "termCommission": "Kreator di AS, Inggris, Kanada, Swiss, dan Eropa dapat {percent}% dari yang dibayar di web oleh pelanggan yang memakai kode mereka, di {months} bulan pertama. Komisi ditahan {days} hari dan dipotong kalau pembayaran di-refund atau di-chargeback.",
     "termSponsored": "Tandai postingan bersponsor sebagaimana mestinya (misalnya #ad).",
-    "termAds": "Jangan pasang iklan atas nama SupoClip atau posting kodemu di situs kupon atau diskon.",
+    "termAds": "Jangan pasang iklan atas nama Dolly Clip atau posting kodemu di situs kupon atau diskon.",
     "termOwn": "Jangan pakai kodemu sendiri.",
     "termTax": "Pembayaran lewat Stripe, yang memverifikasi identitasmu. Kamu bertanggung jawab atas pajak dari penghasilanmu.",
     "termEnd": "Kami bisa mengakhiri program atau mengeluarkan kreator kapan saja.",

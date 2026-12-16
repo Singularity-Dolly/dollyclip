@@ -75,7 +75,7 @@ export async function ensureConnectAccount(
       capabilities: connectCapabilities(input.country),
       business_profile: {
         url: input.profileUrl,
-        product_description: "Creates videos that promote SupoClip and earns referral commission.",
+        product_description: "Creates videos that promote Dolly Clip and earns referral commission.",
       },
       metadata: { supoclip_user_id: affiliate.user_id, supoclip_creator_code: affiliate.slug ?? "" },
     },
@@ -246,7 +246,7 @@ export async function sendPayout(
           currency: payout.currency,
           destination: payout.stripe_connect_account_id,
           transfer_group: payout.id,
-          description: "SupoClip creator commission",
+          description: "Dolly Clip creator commission",
           metadata: { supoclip_payout_id: payout.id, supoclip_user_id: payout.affiliate_user_id },
         },
         { idempotencyKey: `creator-payout-${payout.id}` },

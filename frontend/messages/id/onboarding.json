@@ -1,7 +1,7 @@
 {
   "intro": {
-    "hello": "Hai {name}! Aku Agent dari SupoClip!",
-    "helloNoName": "Hai! Aku Agent dari SupoClip!",
+    "hello": "Hai {name}! Aku Agent dari Dolly Clip!",
+    "helloNoName": "Hai! Aku Agent dari Dolly Clip!",
     "pitch": "Aku mengubah video panjang jadi klip pendek yang benar-benar ditonton orang. Ayo buat klip pertamamu.",
     "pitchFree": "Aku mengubah video panjang jadi klip pendek yang benar-benar ditonton orang. Klip pertamamu gratis, tanpa kartu.",
     "askMakes": "Jadi, kamu bikin konten apa?",
@@ -127,8 +127,8 @@
     "analytics": "Penayangan dan apa yang berhasil, supaya klip berikutnya makin kena.",
     "settingsTitle": "Pengaturan bawaanmu",
     "settings": "Pilih gaya teks sekali dan setiap klip baru akan memakainya.",
-    "assistantsTitle": "SupoClip di aplikasi lain",
-    "assistants": "Hubungkan Claude, ChatGPT, atau Cursor dan buat klip tanpa membuka SupoClip.",
+    "assistantsTitle": "Dolly Clip di aplikasi lain",
+    "assistants": "Hubungkan Claude, ChatGPT, atau Cursor dan buat klip tanpa membuka Dolly Clip.",
     "clipsTitle": "Klip-klipmu",
     "clips": "Angka di setiap klip adalah skornya: makin tinggi, makin besar peluangnya menyebar. Buka salah satu untuk menonton, mengunduh, atau merapikannya.",
     "studioTitle": "Studio",

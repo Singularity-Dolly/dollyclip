@@ -20,7 +20,6 @@ import { CreatorCountrySelect } from "@/components/settings/creator-country-sele
 import { CreatorEarnings } from "@/components/settings/creator-earnings";
 import { COMMISSION_HOLD_DAYS, COMMISSION_MONTHS, COMMISSION_PERCENT, isPayoutCountry } from "@/lib/creator-commission";
 import { useCopyText } from "@/lib/copy-text";
-import { appStoreRedeemUrl } from "@/lib/site";
 import {
   creatorProgramKeys,
   useCreatorProgram,
@@ -246,7 +245,6 @@ export default function CreatorProgramPage() {
           <CopyField label={t("creator.yourLink")} copyLabel={t("creator.copyLink")} value={`${origin}/?ref=${application.slug}`} />
           <CopyField label={t("creator.yourCode")} copyLabel={t("creator.copyCode")} value={application.slug.toUpperCase()} />
           {application.app_store_code_added_at ? (
-            <CopyField label={t("creator.iphoneLink")} copyLabel={t("creator.copyIphone")} value={appStoreRedeemUrl(application.slug)} />
           ) : (
             <p className="text-xs text-muted-foreground">{t("creator.iphonePending")}</p>
           )}

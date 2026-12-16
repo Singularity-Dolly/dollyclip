@@ -3,7 +3,7 @@ import type { ArticleClipGallery } from "@/lib/article-clips";
 import { getArticleClip } from "@/lib/article-clips";
 import { getClipExamplesChrome } from "@/lib/localized-guides";
 
-/** Full, locally hosted SupoClip renders with source and adaptation credits. */
+/** Full, locally hosted Dolly Clip renders with source and adaptation credits. */
 export function ArticleClipExamples({ gallery, locale = "en" }: { gallery: ArticleClipGallery; locale?: Locale }) {
   const chrome = getClipExamplesChrome(locale);
   const numberFormat = new Intl.NumberFormat(intlLocale(locale));

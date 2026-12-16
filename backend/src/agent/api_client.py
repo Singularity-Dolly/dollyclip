@@ -1,4 +1,4 @@
-"""The agent's hands: SupoClip's own HTTP API, called in-process as the user.
+"""The agent's hands: Dolly Clip's own HTTP API, called in-process as the user.
 
 Every action the agent takes goes through the same routes the web app and the
 MCP server use, signed exactly like the frontend signs them. Plan limits,

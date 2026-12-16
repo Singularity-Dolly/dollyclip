@@ -21,16 +21,16 @@ import {
   subscriptionNeedsPayment,
 } from "@/lib/subscription-status";
 import type Stripe from "stripe";
-import { HOSTED_APP_URL } from "@/lib/site";
+import { getSiteUrl } from "@/lib/site";
 import { pixPaymentMethodOptions } from "@/server/pix-mandate";
 import { checkoutSale, planChangeSale } from "@/server/sale-coupon";
 
-// The Stripe account (Yves Computer Company LLC) also sells other products, so SupoClip's look is set per session
+// The Stripe account (Yves Computer Company LLC) also sells other products, so Dolly Clip's look is set per session
 // instead of in the account's branding settings. The icon comes from the hosted site so Stripe can
 // always fetch it, including from local and self-hosted checkouts.
 const CHECKOUT_BRANDING: Stripe.Checkout.SessionCreateParams.BrandingSettings = {
-  display_name: "SupoClip",
-  icon: { type: "url", url: `${HOSTED_APP_URL}/logo.png` },
+  display_name: "Dolly Clip",
+  icon: { type: "url", url: `${getSiteUrl()}/logo.svg` },
   button_color: "#eb5116",
   background_color: "#ffffff",
   font_family: "inter",

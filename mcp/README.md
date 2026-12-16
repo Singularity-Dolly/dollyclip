@@ -1,11 +1,11 @@
-# SupoClip MCP Server
+# Dolly Clip MCP Server
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server for
-[SupoClip](https://supoclip.com) — turn long-form videos (YouTube links or
+[Dolly Clip](https://supoclip.com) — turn long-form videos (YouTube links or
 direct URLs) into short, vertical, subtitled viral clips from any MCP client
 (Claude Desktop, Claude Code, Cursor, etc.).
 
-By default it talks to the **official hosted SupoClip API** at
+By default it talks to the **official hosted Dolly Clip API** at
 `https://api.supoclip.com`. Point it at your own deployment by setting
 `SUPOCLIP_API_URL`.
 
@@ -138,7 +138,7 @@ Use `https://mcp.supoclip.com/sse` as the URL, with the same
 
 ### If it doesn't connect
 
-The server answers errors in plain words. `401` with "Missing SupoClip API
+The server answers errors in plain words. `401` with "Missing Dolly Clip API
 key" means the header didn't arrive; "placeholder" means `sk_...` (or
 `sk_your_supoclip_api_key`) was not replaced with a real key; "invalid or was
 revoked" means the key was deleted, so create a new one. Opening
@@ -151,7 +151,7 @@ download are saved on your machine (`SUPOCLIP_DOWNLOAD_DIR`).
 
 ```bash
 claude mcp add supoclip -e SUPOCLIP_API_KEY=sk_... \
-  -- uvx --from "git+https://github.com/FujiwaraChoki/supoclip#subdirectory=mcp" supoclip-mcp
+  -- uvx --from "git+https://github.com/Singularity-Dolly/dollyclip#subdirectory=mcp" supoclip-mcp
 ```
 
 Or in a client's JSON config:
@@ -161,7 +161,7 @@ Or in a client's JSON config:
   "mcpServers": {
     "supoclip": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/FujiwaraChoki/supoclip#subdirectory=mcp", "supoclip-mcp"],
+      "args": ["--from", "git+https://github.com/Singularity-Dolly/dollyclip#subdirectory=mcp", "supoclip-mcp"],
       "env": {
         "SUPOCLIP_API_KEY": "sk_..."
       }
@@ -228,7 +228,7 @@ supoclip-mcp
 ```
 
 With `SUPOCLIP_MCP_REQUIRE_BEARER_AUTH=true` every path except `/`, `/health`
-and the help pages needs a SupoClip API key (`Authorization: Bearer sk_...`,
+and the help pages needs a Dolly Clip API key (`Authorization: Bearer sk_...`,
 or `x-api-key`), checked against the backend the same way on both transports.
 Behind a reverse proxy, pass the `Authorization` header through and turn off
 response buffering (`proxy_buffering off` in nginx) so streams flush.

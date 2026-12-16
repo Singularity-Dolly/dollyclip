@@ -643,7 +643,7 @@ class Validate(unittest.TestCase):
     def test_fails_on_a_redis_without_any_supoclip_heartbeat(self):
         result = self.check("someone_else:health-check")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("no SupoClip worker heartbeat", result.stderr)
+        self.assertIn("no Dolly Clip worker heartbeat", result.stderr)
 
 
 class FailingOpener:

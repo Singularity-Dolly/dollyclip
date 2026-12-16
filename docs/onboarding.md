@@ -89,7 +89,7 @@ moments and an Unlock button. Debug builds open it without a server with `-Pebbl
 
 ## Showcase clips
 
-The intro and the agent welcome show four clips SupoClip made from real podcast episodes, in four
+The intro and the agent welcome show four clips Dolly Clip made from real podcast episodes, in four
 caption styles, two with dynamic edits (`components/onboarding/showcase-examples.tsx`, files in
 `frontend/public/onboarding/examples/`).
 

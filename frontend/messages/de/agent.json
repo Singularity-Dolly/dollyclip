@@ -268,7 +268,7 @@
   },
   "settings": {
     "title": "Startseite",
-    "description": "Was du siehst, wenn du SupoClip öffnest.",
+    "description": "Was du siehst, wenn du Dolly Clip öffnest.",
     "creatorOnly": "Dein eigener Producer: Sag ihm, was du willst, und er clippt, schneidet, plant und postet. Teil des Creator-Plans.",
     "agentHint": "Chatte mit deinem Agenten, um Clips zu erstellen, zu bearbeiten und zu posten",
     "manualHint": "Das Erstellformular mit allen Einstellungen",
@@ -346,15 +346,15 @@
     },
     "welcome": {
       "skip": "Erst mal überspringen",
-      "hello": "Hey {name}! Ich bin der Agent von SupoClip!",
-      "helloNoName": "Hey! Ich bin der Agent von SupoClip!",
+      "hello": "Hey {name}! Ich bin der Agent von Dolly Clip!",
+      "helloNoName": "Hey! Ich bin der Agent von Dolly Clip!",
       "intro": "Schick mir ein langes Video und sag mir, was du willst. Ich finde die besten Momente, schneide sie, schreibe die Beschreibungen und poste sie, wenn dein Publikum online ist. Womit willst du anfangen?",
       "choices": {
         "examples": "Zeig mir Beispiele",
         "abilities": "Was kannst du?",
         "start": "Los geht's"
       },
-      "examplesIntro": "Hier sind ein paar Clips, die SupoClip aus langen Videos gemacht hat. Jeder davon hat mit einem einzigen Link angefangen.",
+      "examplesIntro": "Hier sind ein paar Clips, die Dolly Clip aus langen Videos gemacht hat. Jeder davon hat mit einem einzigen Link angefangen.",
       "examplesOutro": "Bei jedem davon wurde der Moment gefunden, zugeschnitten und untertitelt, ohne dass jemand einen Editor angefasst hat. Als Nächstes sind deine dran.",
       "abilitiesIntro": "Sag's mir einfach in deinen eigenen Worten. Ein paar Sachen, um die mich Leute bitten:",
       "abilitiesOutro": "Tipp eins an, um es auszuprobieren, oder schreib unten selbst was.",

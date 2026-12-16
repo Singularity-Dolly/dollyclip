@@ -1,5 +1,5 @@
 """
-Configuration for the SupoClip MCP server.
+Configuration for the Dolly Clip MCP server.
 
 All settings come from environment variables so the same server binary works
 against the official hosted instance (the default) or any self-hosted backend.
@@ -11,11 +11,11 @@ import os
 from dataclasses import dataclass
 from typing import Optional
 
-# The official hosted SupoClip API. Override with SUPOCLIP_API_URL to point at
-# a self-hosted backend (e.g. http://localhost:8000).
-DEFAULT_API_URL = "https://api.supoclip.com"
+# Your Dolly Clip backend. Override with SUPOCLIP_API_URL (the docker-compose
+# setup points it at http://backend:8000).
+DEFAULT_API_URL = "http://localhost:8000"
 # The web app: where users create API keys and pick a plan.
-DEFAULT_APP_URL = "https://www.supoclip.com"
+DEFAULT_APP_URL = "https://dollysetgo.com"
 
 # "http" serves Streamable HTTP at /mcp and legacy SSE at /sse from one
 # process. "sse" and "streamable-http" are older names for the same thing.

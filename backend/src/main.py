@@ -1,5 +1,5 @@
 """
-SupoClip FastAPI application.
+Dolly Clip FastAPI application.
 
 This is the new main entry point with:
 - Separated concerns (routes, services, repositories, workers)
@@ -61,7 +61,7 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         """Application lifespan: startup and shutdown events."""
-        logger.info("🚀 Starting SupoClip API...")
+        logger.info("🚀 Starting Dolly Clip API...")
         try:
             await init_db()
             logger.info("✅ Database initialized")
@@ -106,7 +106,7 @@ def create_app(
             agent_runtime.start(app)
             yield
         finally:
-            logger.info("🛑 Shutting down SupoClip API...")
+            logger.info("🛑 Shutting down Dolly Clip API...")
             try:
                 from .agent import runtime as agent_runtime
 
@@ -118,8 +118,8 @@ def create_app(
             logger.info("✅ Cleanup complete")
 
     app = FastAPI(
-        title="SupoClip API",
-        description="SupoClip backend with async job processing",
+        title="Dolly Clip API",
+        description="Dolly Clip backend with async job processing",
         version="0.2.0",
         lifespan=lifespan,
     )
@@ -278,7 +278,7 @@ def create_app(
     def read_root():
         """Root endpoint."""
         return {
-            "name": "SupoClip API",
+            "name": "Dolly Clip API",
             "version": "0.2.0",
             "status": "running",
             "docs": "/docs",

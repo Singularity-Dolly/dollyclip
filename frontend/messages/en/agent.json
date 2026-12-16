@@ -268,7 +268,7 @@
   },
   "settings": {
     "title": "Home screen",
-    "description": "What you see when you open SupoClip.",
+    "description": "What you see when you open Dolly Clip.",
     "creatorOnly": "Your own producer: tell it what you want and it clips, edits, schedules and posts. Part of the Creator plan.",
     "agentHint": "Chat with your agent to make, edit and post clips",
     "manualHint": "The create form with every setting",
@@ -346,15 +346,15 @@
     },
     "welcome": {
       "skip": "Skip for now",
-      "hello": "Hey {name}! I'm SupoClip's Agent!",
-      "helloNoName": "Hey! I'm SupoClip's Agent!",
+      "hello": "Hey {name}! I'm Dolly Clip's Agent!",
+      "helloNoName": "Hey! I'm Dolly Clip's Agent!",
       "intro": "Send me a long video and tell me what you want. I'll find the best moments, edit them, write the captions and post them when your audience is around. What do you want to do first?",
       "choices": {
         "examples": "Show me examples",
         "abilities": "What can you do?",
         "start": "Let's start"
       },
-      "examplesIntro": "Here are a few clips SupoClip made from long videos. Each one started as a single link.",
+      "examplesIntro": "Here are a few clips Dolly Clip made from long videos. Each one started as a single link.",
       "examplesOutro": "Every one of these found its moment, got framed and captioned without anyone touching an editor. Yours are next.",
       "abilitiesIntro": "Just tell me in your own words. A few things people ask me:",
       "abilitiesOutro": "Tap one to try it, or write your own below.",

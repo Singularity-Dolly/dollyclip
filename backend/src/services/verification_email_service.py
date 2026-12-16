@@ -27,23 +27,23 @@ class VerificationEmailService:
             new_link=NEW_LINK_LINE,
         )
         content = EmailContent(
-            subject="Verify your SupoClip email address",
+            subject="Verify your Dolly Clip email address",
             html=(
                 f"<p>Hi {escape(name)},</p>"
-                "<p>Confirm this is your email address to use it with SupoClip.</p>"
+                "<p>Confirm this is your email address to use it with Dolly Clip.</p>"
                 + email_button(url, "Verify email address")
                 + "<p>Button not working? Copy this link into your browser:<br>"
                 f'<a href="{escape(url, quote=True)}">{escape(url)}</a></p>'
                 + footer_html
-                + "<p>If you did not sign up for SupoClip or request this, "
-                "you can ignore this email.</p><p>Team SupoClip</p>"
+                + "<p>If you did not sign up for Dolly Clip or request this, "
+                "you can ignore this email.</p><p>Team Dolly Clip</p>"
             ),
             text=(
-                f"Hi {name},\n\nConfirm this is your email address to use it with SupoClip.\n\n"
+                f"Hi {name},\n\nConfirm this is your email address to use it with Dolly Clip.\n\n"
                 f"Verify email address: {url}\n\n"
                 f"{footer_text}\n\n"
-                "If you did not sign up for SupoClip or request this, "
-                "you can ignore this email.\n\nTeam SupoClip"
+                "If you did not sign up for Dolly Clip or request this, "
+                "you can ignore this email.\n\nTeam Dolly Clip"
             ),
         )
         return await self.email_service.send_email(user.email, content)

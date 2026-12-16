@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducible, zero-private-data E2E pipeline & wire-bytes benchmark harness for SupoClip (NPW).
+"""Reproducible, zero-private-data E2E pipeline & wire-bytes benchmark harness for Dolly Clip (NPW).
 
 Measures:
   1. Every stage of clip generation on a deterministic synthetic 75s 1080p30 multi-scene video
@@ -1275,7 +1275,7 @@ def print_report(pipe: Dict[str, Any], wire: Dict[str, Any], baseline: Optional[
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="SupoClip NPW E2E Benchmark & Wire-Bytes Profiler")
+    parser = argparse.ArgumentParser(description="Dolly Clip NPW E2E Benchmark & Wire-Bytes Profiler")
     parser.add_argument(
         "--cache-dir",
         type=Path,

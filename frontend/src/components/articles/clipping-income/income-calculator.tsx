@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 
 import { Slider } from "@/components/ui/slider";
 
-/** Hosted SupoClip plans by monthly minutes of source video (mirrors billing-plans.ts defaults). */
+/** Hosted Dolly Clip plans by monthly minutes of source video (mirrors billing-plans.ts defaults). */
 const SOLO_PLANS = [
   { name: "Pro", minutes: 600, price: 9.99 },
   { name: "Creator", minutes: 1500, price: 24.99 },
@@ -254,7 +254,7 @@ export function ClippingIncomeCalculator() {
               max={30}
               step={1}
               onChange={setWhopSourceHours}
-              hint="Hosted SupoClip meters source video minutes. Solo clippers on authorized campaigns can also self-host for free."
+              hint="Hosted Dolly Clip meters source video minutes. Solo clippers on authorized campaigns can also self-host for free."
             />
           </div>
 
@@ -270,7 +270,7 @@ export function ClippingIncomeCalculator() {
               detail={whop.capped ? "Every clip hits the per-clip cap at this average." : `${usdCents.format(whop.grossPerClip)} gross before the 10% creator fee.`}
             />
             <Tile
-              label="After hosted SupoClip"
+              label="After hosted Dolly Clip"
               value={whop.netAfterPlan === null ? "Self-host" : usd.format(whop.netAfterPlan)}
               detail={
                 whop.plan
@@ -349,7 +349,7 @@ export function ClippingIncomeCalculator() {
               detail="Paid whether a clip gets 500 views or 500,000 views."
             />
             <Tile
-              label="After hosted SupoClip"
+              label="After hosted Dolly Clip"
               value={retainer.netAfterPlan === null ? "Custom" : usd.format(retainer.netAfterPlan)}
               detail={
                 retainer.plan

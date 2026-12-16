@@ -35,27 +35,27 @@ class ApiKeyEmailService:
         footer_html, footer_text = automatic_email_footer()
 
         return EmailContent(
-            subject="A new SupoClip API key was created",
+            subject="A new Dolly Clip API key was created",
             html=(
                 f"<p>Hi {escape(first_name)},</p>"
-                "<p>A new API key was created for your SupoClip account.</p>"
+                "<p>A new API key was created for your Dolly Clip account.</p>"
                 f"<p><strong>Name:</strong> {escape(key_name)}<br>"
                 f"<strong>Prefix:</strong> {escape(key_prefix)}</p>"
                 "<p>If you created this key, no action is needed. If you did not, "
-                "revoke it immediately from your SupoClip API key settings and secure your account.</p>"
+                "revoke it immediately from your Dolly Clip API key settings and secure your account.</p>"
                 "<p>For your security, the API key secret is not included in this email.</p>"
                 + footer_html
-                + "<p>Team SupoClip</p>"
+                + "<p>Team Dolly Clip</p>"
             ),
             text=(
                 f"Hi {first_name},\n\n"
-                "A new API key was created for your SupoClip account.\n\n"
+                "A new API key was created for your Dolly Clip account.\n\n"
                 f"Name: {key_name}\n"
                 f"Prefix: {key_prefix}\n\n"
                 "If you created this key, no action is needed. If you did not, revoke it "
-                "immediately from your SupoClip API key settings and secure your account.\n\n"
+                "immediately from your Dolly Clip API key settings and secure your account.\n\n"
                 "For your security, the API key secret is not included in this email.\n\n"
                 f"{footer_text}\n\n"
-                "Team SupoClip"
+                "Team Dolly Clip"
             ),
         )

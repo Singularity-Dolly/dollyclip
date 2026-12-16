@@ -1,6 +1,6 @@
 # Observability
 
-SupoClip reports errors and product analytics to **PostHog** and ships logs to
+Dolly Clip reports errors and product analytics to **PostHog** and ships logs to
 **Axiom**. Both are optional: with no tokens configured nothing is sent, which
 is the default for self-hosted installs.
 
@@ -11,7 +11,7 @@ is the default for self-hosted installs.
 | Desktop (Electron) | analytics, session replay, exceptions | — |
 | iOS | analytics, crashes | — |
 
-Production uses the PostHog project **SupoClip** (self-hosted at
+Production uses the PostHog project **Dolly Clip** (self-hosted at
 `https://ph.supoclip.com`, project id `1`) and the Axiom dataset **`supoclip-prod`**
 (org `supoclip-tjzv`). Data from before 2026-11-24 stays in the old EU cloud project
 `314504`.
@@ -166,7 +166,7 @@ docker compose up -d vector
 ### nginx
 
 On the production host nginx runs outside Docker and serves several sites into
-one shared `access.log`. The SupoClip vhosts (`www` and `api`, port 443) also
+one shared `access.log`. The Dolly Clip vhosts (`www` and `api`, port 443) also
 write their own files, which Vector picks up. They show what the backend never
 sees: 413s for oversized uploads, 502s while a container restarts, 504s on slow
 uploads, and frontend page/asset requests. Upload body size and the

@@ -11,7 +11,7 @@ from src.services.email_service import EmailContent, SesEmailService
 def sender(monkeypatch):
     service = SesEmailService(SimpleNamespace(
         aws_region="us-east-1", aws_access_key_id="test", aws_secret_access_key="test",
-        ses_from_email="SupoClip <support@example.com>",
+        ses_from_email="Dolly Clip <support@example.com>",
     ))
     service._send = MagicMock(return_value={"MessageId": "ses-message-1"})
     db = MagicMock()
@@ -56,7 +56,7 @@ async def test_operator_notice_in_both_email_formats_for_hosted_service(sender, 
     await service.send_email("user@example.com", EmailContent("Subject", "<p>Body</p>", "Body"))
 
     sent = service._send.call_args.args[1]
-    operator = "SupoClip is operated by Yves Computer Company LLC."
+    operator = "Dolly Clip is operated by Yves Computer Company LLC."
     assert (operator in sent.html) is (not self_host)
     assert (operator in sent.text) is (not self_host)
 
@@ -74,7 +74,7 @@ def test_ses_uses_per_message_reply_address_only_when_provided(monkeypatch):
     monkeypatch.setattr(email_service.boto3, "client", lambda *args, **kwargs: client)
     service = SesEmailService(SimpleNamespace(
         aws_region="us-east-1", aws_access_key_id="test", aws_secret_access_key="test",
-        ses_from_email="SupoClip <noreply@example.com>",
+        ses_from_email="Dolly Clip <noreply@example.com>",
     ))
 
     service._send("user@example.com", EmailContent(

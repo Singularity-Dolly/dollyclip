@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { HomeRouter } from "@/components/home-router";
 import { IntlScope } from "@/components/intl-scope";
 import { getLandingFaqs } from "@/lib/landing-faq";
-import { APP_STORE_URL, COMPANY_NAME, COMPANY_PHONE, getSiteUrl } from "@/lib/site";
+import { COMPANY_NAME, COMPANY_PHONE, GITHUB_URL, getSiteUrl } from "@/lib/site";
 
 const siteUrl = getSiteUrl();
 
@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description: t("metadata.openGraphDescription"),
       url: siteUrl,
-      siteName: "SupoClip",
+      siteName: "Dolly Clip",
       type: "website",
     },
     twitter: {
@@ -48,10 +48,10 @@ export default async function HomePage() {
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      name: "SupoClip",
+      name: "Dolly Clip",
       legalName: COMPANY_NAME,
       url: siteUrl,
-      logo: `${siteUrl}/logo.png`,
+      logo: `/logo.svg`,
       telephone: COMPANY_PHONE,
       address: {
         "@type": "PostalAddress",
@@ -61,12 +61,12 @@ export default async function HomePage() {
         postalCode: "19901",
         addressCountry: "US",
       },
-      sameAs: ["https://github.com/FujiwaraChoki/supoclip", APP_STORE_URL],
+      sameAs: [GITHUB_URL],
     },
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      name: "SupoClip",
+      name: "Dolly Clip",
       applicationCategory: "MultimediaApplication",
       operatingSystem: "Web, Docker",
       url: siteUrl,
@@ -87,23 +87,8 @@ export default async function HomePage() {
     },
     {
       "@context": "https://schema.org",
-      "@type": "MobileApplication",
-      name: "SupoClip",
-      applicationCategory: "MultimediaApplication",
-      operatingSystem: "iOS",
-      url: APP_STORE_URL,
-      installUrl: APP_STORE_URL,
-      description: t("metadata.structured.ios"),
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "WebSite",
-      name: "SupoClip",
+      name: "Dolly Clip",
       url: siteUrl,
       description: t("metadata.structured.website"),
     },

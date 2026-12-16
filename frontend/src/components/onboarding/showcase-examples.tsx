@@ -8,7 +8,7 @@ import { Wand2 } from "lucide-react";
 import { FilmClip } from "@/components/agent/onboarding/film";
 
 /**
- * Four clips SupoClip made from real podcast episodes, each in a different caption style, two with
+ * Four clips Dolly Clip made from real podcast episodes, each in a different caption style, two with
  * dynamic edits, so a new account sees the range in one row. Files in `public/onboarding/examples/`.
  */
 export const SHOWCASE_CLIPS = [

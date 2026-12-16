@@ -3,7 +3,7 @@
 ``creator`` already has live clipping. ``pro`` (a monthly Stripe subscriber) and ``free``
 get the Black Friday offer on Creator: ``/settings#plan`` upgrades a Pro subscriber through
 the plan change that carries the sale coupon, and starts a Free account's Creator checkout with
-it. ``pro_ios`` (Pro through the App Store) gets no offer: Stripe's coupon can't apply to an
+it. ``pro_ios`` (iOS-billed Pro) gets no offer: Stripe's coupon can't apply to an
 App Store subscription, so the email only says Creator has it and points at the app. Send it
 through ``ProductUpdateEmailService.send_product_update``, which fills ``{{first_name}}`` and
 ``{{unsubscribe_url}}`` and adds the one-click unsubscribe headers.
@@ -35,7 +35,7 @@ _LIVE = "#dc2626"
 HEADLINE = "Clip your stream while it's still live"
 INTRO = [
     "Live clipping was one of the most requested features, and it's here.",
-    "Paste a live stream link and SupoClip clips it while it's still live, so your best "
+    "Paste a live stream link and Dolly Clip clips it while it's still live, so your best "
     "moments are ready before you go offline.",
 ]
 POINTS = [
@@ -48,7 +48,6 @@ POINTS = [
 SALE_PRICE = "$14.99"
 REGULAR_PRICE = "$24.99"
 SALE_LABEL = "Black Friday · until December 6"
-APP_STORE_URL = "https://apps.apple.com/us/app/supoclip/id6784760040"
 
 # The still shows an excerpt of this CC BY 3.0 interview, cropped and shown inside our own layout.
 CREDIT_TITLE = "Interview: Ton Roosendaal introducing Project Gooseberry"
@@ -78,11 +77,9 @@ def _variant_copy(variant: str) -> dict:
             "plan": [
                 "Live clipping is part of Creator, the plan above Pro. Creator also gives you "
                 "1,500 minutes a month instead of 600.",
-                "Your subscription is billed through the App Store, so you can upgrade to "
-                "Creator in the SupoClip app.",
             ],
-            "cta": "Open SupoClip in the App Store",
-            "url": APP_STORE_URL,
+            "cta": "Open Dolly Clip",
+            "url": f"{HOSTED_SITE_URL}/",
         }
     plan = {
         "pro": "Live clipping is part of Creator, the plan above Pro. Creator also gives you "
@@ -188,7 +185,7 @@ def _footer() -> str:
     return (
         f'<p style="margin:24px 0 0;padding-top:16px;border-top:1px solid {_BORDER};'
         f'font-size:12px;line-height:18px;color:{_MUTED};">'
-        "You're getting this because you have a SupoClip account. "
+        "You're getting this because you have a Dolly Clip account. "
         f'<a style="color:{_MUTED};text-decoration:underline;" href="{{{{unsubscribe_url}}}}" '
         'target="_blank">Unsubscribe from product updates</a></p>'
         f'<p style="margin:10px 0 0;font-size:11px;line-height:16px;color:{_MUTED};">'
@@ -217,7 +214,7 @@ def build_live_clipping_email(variant: str) -> EmailContent:
         + "".join(_paragraph(escape(line)) for line in copy["plan"])
         + (_offer(offer) if offer else "")
         + email_button(copy["url"], copy["cta"])
-        + _paragraph("Team SupoClip", margin="0")
+        + _paragraph("Team Dolly Clip", margin="0")
         + _footer()
     )
     text = (
@@ -231,8 +228,8 @@ def build_live_clipping_email(variant: str) -> EmailContent:
         + (f"\n\n{SALE_LABEL}: Creator for {SALE_PRICE}/mo instead of {REGULAR_PRICE}. {offer}"
            if offer else "")
         + f"\n\n{copy['cta']}: {copy['url']}\n\n"
-        "Team SupoClip\n\n"
-        "You're getting this because you have a SupoClip account.\n"
+        "Team Dolly Clip\n\n"
+        "You're getting this because you have a Dolly Clip account.\n"
         "Unsubscribe from product updates: {{unsubscribe_url}}\n\n"
         f'Footage: "{CREDIT_TITLE}" by {CREDIT_AUTHOR} ({CREDIT_URL}), licensed '
         f"{LICENSE_NAME} ({LICENSE_URL}). Cropped and captioned.\n"

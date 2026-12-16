@@ -1,4 +1,4 @@
-"""One agent turn: Claude Sonnet 5.5 with SupoClip's tools, streamed to the page.
+"""One agent turn: Claude Sonnet 5.5 with Dolly Clip's tools, streamed to the page.
 
 The transcript in ``agent_messages`` is append-only and holds every content
 block exactly as Claude returned it (thinking and fallback blocks included),

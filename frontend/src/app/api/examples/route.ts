@@ -10,7 +10,7 @@ import { getExamplesCatalog } from "@/lib/examples";
 export const revalidate = 3600;
 
 /**
- * Lightweight cached feed of real SupoClip example clips for the upgrade modal gallery.
+ * Lightweight cached feed of real Dolly Clip example clips for the upgrade modal gallery.
  * Gracefully falls back to bundled local clips if the remote examples manifest is unreachable.
  */
 export async function GET() {

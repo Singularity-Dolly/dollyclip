@@ -1,6 +1,6 @@
 """Live streams: find a stream that is still going and the recording behind it.
 
-SupoClip clips live streams by processing a *part* of their recording
+Dolly Clip clips live streams by processing a *part* of their recording
 (``source_range.py``), never by recording on our side:
 
 * **Twitch**: a live channel keeps an in-progress VOD (``twitch.tv/videos/<id>``)

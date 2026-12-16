@@ -136,7 +136,7 @@ class SesEmailService:
         if not is_full_document(content.html):
             operator_notice = ""
             if not getattr(self.config, "self_host", True):
-                operator_notice = "SupoClip is operated by Yves Computer Company LLC."
+                operator_notice = "Dolly Clip is operated by Yves Computer Company LLC."
             content = replace(
                 content,
                 html=render_email_html(

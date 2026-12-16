@@ -268,7 +268,7 @@
   },
   "settings": {
     "title": "Beranda",
-    "description": "Yang kamu lihat saat membuka SupoClip.",
+    "description": "Yang kamu lihat saat membuka Dolly Clip.",
     "creatorOnly": "Produser pribadimu: bilang maumu, lalu ia membuat klip, mengedit, menjadwalkan, dan memposting. Bagian dari paket Creator.",
     "agentHint": "Chat dengan agenmu untuk membuat, mengedit, dan memposting clip",
     "manualHint": "Formulir pembuatan dengan semua pengaturan",
@@ -346,15 +346,15 @@
     },
     "welcome": {
       "skip": "Lewati dulu",
-      "hello": "Hai {name}! Aku Agent dari SupoClip!",
-      "helloNoName": "Hai! Aku Agent dari SupoClip!",
+      "hello": "Hai {name}! Aku Agent dari Dolly Clip!",
+      "helloNoName": "Hai! Aku Agent dari Dolly Clip!",
       "intro": "Kirim video panjang ke aku dan bilang apa yang kamu mau. Aku cari momen terbaiknya, edit, tulis caption-nya, lalu posting saat penontonmu lagi aktif. Mau mulai dari mana?",
       "choices": {
         "examples": "Tunjukkan contohnya",
         "abilities": "Kamu bisa apa saja?",
         "start": "Ayo mulai"
       },
-      "examplesIntro": "Ini beberapa clip yang dibuat SupoClip dari video panjang. Masing-masing berawal dari satu tautan saja.",
+      "examplesIntro": "Ini beberapa clip yang dibuat Dolly Clip dari video panjang. Masing-masing berawal dari satu tautan saja.",
       "examplesOutro": "Semuanya menemukan momennya, dibingkai, dan diberi caption tanpa ada yang menyentuh editor. Berikutnya giliran punyamu.",
       "abilitiesIntro": "Bilang aja pakai kata-katamu sendiri. Beberapa hal yang sering diminta ke aku:",
       "abilitiesOutro": "Ketuk salah satu untuk mencoba, atau tulis sendiri di bawah.",

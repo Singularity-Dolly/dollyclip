@@ -7,9 +7,9 @@ export const esGuideBundle: TranslatedGuideBundle = {
     faqTocLabel: "Preguntas frecuentes",
   },
   clipExamplesChrome: {
-    eyebrow: "Hecho con SupoClip",
+    eyebrow: "Hecho con Dolly Clip",
     fullClipMeta: (durationSeconds, sourceRange) => `Clip completo de ${durationSeconds}s · origen ${sourceRange}`,
-    videoAriaLabel: (clipTitle, sourceTitle) => `${clipTitle} — ejemplo de SupoClip tomado de ${sourceTitle}`,
+    videoAriaLabel: (clipTitle, sourceTitle) => `${clipTitle} — ejemplo de Dolly Clip tomado de ${sourceTitle}`,
     sourcePrefix: "Fuente:",
     watchOriginal: "Ver el momento original",
     detailsSummary: "Fuente, licencia y ediciones",
@@ -62,19 +62,19 @@ export const esGuideBundle: TranslatedGuideBundle = {
           "La política de videos de Rockstar Games permite videos de fans para uso no comercial y le da a Take-Two el derecho de retirar cualquier material en cualquier momento. Apunta de forma específica al final de la historia, grandes revelaciones, cinemáticas aisladas y material previo al lanzamiento. La monetización no se concede de forma explícita, así que lee la política y las reglas de tu campaña antes de contar con ese dinero.",
       },
       {
-        question: "¿Puede SupoClip recortar un stream de GTA 6 mientras está en vivo?",
+        question: "¿Puede Dolly Clip recortar un stream de GTA 6 mientras está en vivo?",
         answer:
           "En Creator y Team, sí: pega el enlace del canal mientras el directo sigue en vivo y recorta los últimos 15 minutos a 2 horas, o sigue recortando cada 30 minutos hasta que termine. Los demás planes trabajan con grabaciones: un VOD o clip de Twitch o Kick, un video de YouTube o un archivo que subas tú.",
       },
       {
         question: "¿La IA va a encontrar todos los buenos momentos de GTA 6?",
         answer:
-          "No. SupoClip elige momentos a partir de lo que se dice, así que persecuciones narradas, reacciones y opiniones aparecen en su preselección. Un choque evitado en silencio o un bug de físicas puede pasar desapercibido. Anota esas marcas de tiempo mientras miras y córtalas a mano.",
+          "No. Dolly Clip elige momentos a partir de lo que se dice, así que persecuciones narradas, reacciones y opiniones aparecen en su preselección. Un choque evitado en silencio o un bug de físicas puede pasar desapercibido. Anota esas marcas de tiempo mientras miras y córtalas a mano.",
       },
       {
         question: "¿Cuántos clips de GTA 6 salen de un solo stream?",
         answer:
-          "La preselección de SupoClip crece con la duración del video, alrededor de un candidato cada cinco minutos hasta un tope. Quédate solo con los que funcionan por sí solos; unos pocos clips bien terminados rinden más que veinte a medias.",
+          "La preselección de Dolly Clip crece con la duración del video, alrededor de un candidato cada cinco minutos hasta un tope. Quédate solo con los que funcionan por sí solos; unos pocos clips bien terminados rinden más que veinte a medias.",
       },
       {
         question: "¿Qué pasa con la música de la radio del juego?",
@@ -87,10 +87,10 @@ export const esGuideBundle: TranslatedGuideBundle = {
       body: "Pega un VOD terminado de Twitch, Kick o YouTube. Revisa la preselección, ajusta el encuadre y los subtítulos, y publica los clips que tú mismo verías completos.",
       label: "Recortar un VOD de GTA 6",
     },
-    heroCaption: "Ilustración original. SupoClip no está afiliado a Rockstar Games ni a Take-Two Interactive.",
+    heroCaption: "Ilustración original. Dolly Clip no está afiliado a Rockstar Games ni a Take-Two Interactive.",
     intro: [
       "Tu feed está lleno de ellos: la cara del streamer arriba, una persecución de GTA abajo, subtítulos saltando palabra por palabra y alguien en los comentarios preguntando cuánto le pagaron al clipper. Hacer clips de GTA 6 es la jugada obvia de la temporada, y sí le paga a algunas personas: le paga a quienes lo tratan como edición de verdad y no como un boleto de lotería.",
-      "Esta guía cubre el flujo completo: de dónde salen los clips, cuánto pagan realmente las campañas, qué reglas hacen que bajen un video y cómo pasar de un VOD de cuatro horas a un puñado de clips verticales con SupoClip. Las herramientas visuales de la página son interactivas; ajusta los números a tu caso.",
+      "Esta guía cubre el flujo completo: de dónde salen los clips, cuánto pagan realmente las campañas, qué reglas hacen que bajen un video y cómo pasar de un VOD de cuatro horas a un puñado de clips verticales con Dolly Clip. Las herramientas visuales de la página son interactivas; ajusta los números a tu caso.",
     ],
     whyNow: {
       heading: "Por qué todo el mundo está haciendo clips de GTA 6 ahora mismo",
@@ -119,7 +119,7 @@ export const esGuideBundle: TranslatedGuideBundle = {
       li2AfterLink:
         " excluyen contenido reutilizado sin comentario ni edición sustancial, así que resubir gameplay ajeno sin aportar nada es el plan equivocado.",
       mathIntro:
-        "La cuenta en campañas es simple y realista. A US$ 1 por cada 1.000 vistas, 100.000 vistas aprobadas son US$ 100. Prueba tus propios números abajo, incluyendo lo que cuesta el plan de SupoClip que necesitarías:",
+        "La cuenta en campañas es simple y realista. A US$ 1 por cada 1.000 vistas, 100.000 vistas aprobadas son US$ 100. Prueba tus propios números abajo, incluyendo lo que cuesta el plan de Dolly Clip que necesitarías:",
     },
     rules: {
       heading: "Las reglas por las que bajan clips de GTA 6",
@@ -133,16 +133,16 @@ export const esGuideBundle: TranslatedGuideBundle = {
     },
     workflow: {
       heading: "El flujo: de un VOD de GTA 6 a clips listos para publicar",
-      lead: "Aquí está todo el proceso de un vistazo. La división importa: SupoClip hace la parte repetitiva (transcribir, preseleccionar, reencuadrar y sincronizar subtítulos) para que tú dediques la atención a las decisiones que solo un editor puede tomar.",
+      lead: "Aquí está todo el proceso de un vistazo. La división importa: Dolly Clip hace la parte repetitiva (transcribir, preseleccionar, reencuadrar y sincronizar subtítulos) para que tú dediques la atención a las decisiones que solo un editor puede tomar.",
       s1Heading: "1. Elige un VOD que tengas permiso para recortar",
       s1Body:
         "Usa tu propio stream o los VODs que indique la campaña. En Creator y Team puedes recortar el directo mientras sigue en vivo; en los demás planes, espera a que termine la transmisión. Pega un enlace de VOD o clip de Twitch o Kick, un enlace de YouTube o sube el archivo. Los planes alojados se miden en minutos de video original, así que un VOD de cuatro horas consume 240 minutos, te quedes con tres clips o con diez.",
-      s2Heading: "2. Deja que SupoClip haga la preselección y busca lo que no puede oír",
+      s2Heading: "2. Deja que Dolly Clip haga la preselección y busca lo que no puede oír",
       s2Body:
-        "SupoClip transcribe el stream y propone momentos, cada uno con puntaje de gancho, interacción, valor y compartibilidad. Usa esos puntajes para decidir qué ver primero, no como pronóstico de vistas. Como la selección nace del audio hablado, destaca en persecuciones narradas, reacciones, opiniones y respuestas al chat, pero no detecta una jugada espectacular en silencio.",
+        "Dolly Clip transcribe el stream y propone momentos, cada uno con puntaje de gancho, interacción, valor y compartibilidad. Usa esos puntajes para decidir qué ver primero, no como pronóstico de vistas. Como la selección nace del audio hablado, destaca en persecuciones narradas, reacciones, opiniones y respuestas al chat, pero no detecta una jugada espectacular en silencio.",
       s3Heading: "3. Encuadra al streamer y al gameplay",
       s3BodyBefore:
-        "La mayoría de los streams de GTA colocan la webcam en una esquina. Si recortas a 9:16 sin pensar, terminas con una cara gigante o una franja mínima del juego. SupoClip detecta una webcam fija en una esquina y la coloca arriba del gameplay:",
+        "La mayoría de los streams de GTA colocan la webcam en una esquina. Si recortas a 9:16 sin pensar, terminas con una cara gigante o una franja mínima del juego. Dolly Clip detecta una webcam fija en una esquina y la coloca arriba del gameplay:",
       s3BodyAfter:
         "Aun así, mira el clip entero en tamaño de teléfono. Comprueba que el minimapa o el auto que persigues sigan dentro del encuadre y que los subtítulos no tapen la acción. Si el momento es puro gameplay, un plano más abierto funciona mejor que una cara enorme.",
       s4Heading: "4. Edita pensando en alguien que no vio el directo",
@@ -151,11 +151,11 @@ export const esGuideBundle: TranslatedGuideBundle = {
       s5Heading: "5. Corrige los subtítulos",
       s5Body:
         "Los subtítulos vienen sincronizados palabra por palabra, pero la transcripción nunca escuchó la mitad de los nombres de GTA 6. Corrige nombres de personajes y lugares (Lucia, Jason, Leonida, Vice City), usuarios y frases gritadas. Cada clip también incluye un título gancho breve arriba en los primeros segundos; asegúrate de que describa lo que ocurre de verdad, porque prometer algo que el clip no cumple hace perder retención y aprobación en campañas.",
-      editorAlt: "Editor de subtítulos de SupoClip con controles de estilo, transcripción palabra por palabra y vista previa de zona segura",
-      editorCaption: "El editor de SupoClip mostrado con un video de ejemplo: transcripción, estilo de subtítulos y vista previa lado a lado.",
+      editorAlt: "Editor de subtítulos de Dolly Clip con controles de estilo, transcripción palabra por palabra y vista previa de zona segura",
+      editorCaption: "El editor de Dolly Clip mostrado con un video de ejemplo: transcripción, estilo de subtítulos y vista previa lado a lado.",
       s6Heading: "6. Exporta, publica y envía el enlace",
       s6Body:
-        "Exporta en 9:16 para TikTok, Shorts o Reels, o publica directo en cuentas conectadas de TikTok y YouTube desde SupoClip. Con Creator puedes programar publicaciones con anticipación, lo que ayuda a mantener un ritmo constante toda la semana de estreno. En campañas, envía cada enlace apenas salga publicado y lleva un registro sencillo: VOD de origen, marca de tiempo, tipo de momento y vistas.",
+        "Exporta en 9:16 para TikTok, Shorts o Reels, o publica directo en cuentas conectadas de TikTok y YouTube desde Dolly Clip. Con Creator puedes programar publicaciones con anticipación, lo que ayuda a mantener un ritmo constante toda la semana de estreno. En campañas, envía cada enlace apenas salga publicado y lleva un registro sencillo: VOD de origen, marca de tiempo, tipo de momento y vistas.",
       scheduleLinkLabel: "Cómo crear y programar una semana de YouTube Shorts con una grabación",
     },
     launchWeek: {
@@ -221,13 +221,13 @@ export const esGuideBundle: TranslatedGuideBundle = {
       capHint: "Muchas campañas dejan de pagar un clip al llegar a un monto fijo. 0 significa sin tope.",
       vodHoursLabel: "Horas de stream que recortas al mes",
       vodHoursUnit: "h",
-      vodHoursHint: "SupoClip alojado mide minutos de video original, no cantidad de clips.",
+      vodHoursHint: "Dolly Clip alojado mide minutos de video original, no cantidad de clips.",
       payoutLabel: "Pago estimado",
       payoutDetail: (clipsPerMonth, formattedViews) => `${clipsPerMonth} clips · ${formattedViews} vistas al mes`,
       perClipLabel: "Por clip",
       cappedDetail: "Cada clip llega al tope con este nivel de vistas.",
       uncappedDetail: "Por debajo del tope por clip.",
-      afterPlanLabel: "Después del plan SupoClip",
+      afterPlanLabel: "Después del plan Dolly Clip",
       planFitsDetail: (minutes, planName, formattedPrice, planMinutes) =>
         `${minutes} min de origen entran en ${planName} (${formattedPrice}/mes, ${planMinutes} min).`,
       planOverDetail: (minutes) =>
@@ -239,9 +239,9 @@ export const esGuideBundle: TranslatedGuideBundle = {
         "Solo es un estimado, antes de impuestos y comisiones. No es una garantía de ingresos, y el presupuesto de una campaña puede agotarse antes de que cuenten tus vistas.",
     },
     workflowDiagram: {
-      caption: "El flujo de clipping para GTA 6 · tú decides, SupoClip hace lo repetitivo",
+      caption: "El flujo de clipping para GTA 6 · tú decides, Dolly Clip hace lo repetitivo",
       youLabel: "Tú",
-      appLabel: "SupoClip",
+      appLabel: "Dolly Clip",
       steps: [
         { title: "Elegir VOD", you: "Tu propio stream o uno autorizado por la campaña", app: "Importa enlaces de Twitch, Kick y YouTube o un archivo" },
         { title: "Preselección", you: "Miras candidatos y anotas jugadas silenciosas", app: "Transcribe el audio y ordena momentos hablados" },
@@ -260,7 +260,7 @@ export const esGuideBundle: TranslatedGuideBundle = {
       captionsHere: "aquí van los subtítulos",
       outputTitle: "Clip · 9:16 · 1080×1920",
       figcaption:
-        "Cuando SupoClip detecta un rostro estable en una esquina superior del plano, ubica al streamer en el tercio superior y el gameplay debajo. ¿No hay webcam fija o cambia de sitio? Usa sus otros diseños, así que revisa siempre el resultado.",
+        "Cuando Dolly Clip detecta un rostro estable en una esquina superior del plano, ubica al streamer en el tercio superior y el gameplay debajo. ¿No hay webcam fija o cambia de sitio? Usa sus otros diseños, así que revisa siempre el resultado.",
     },
     clipAnatomy: {
       eyebrow: "Anatomía de un clip",
@@ -342,7 +342,7 @@ export const esGuideBundle: TranslatedGuideBundle = {
       eyebrow: "Mapa de momentos · stream de ejemplo",
       title: "Un stream de cuatro horas de GTA 6, tres tipos de momento",
       description:
-        "Selecciona un marcador. SupoClip lee la transcripción, así que los momentos hablados entran en la preselección; las jugadas en silencio necesitan tus ojos y los spoilers quedan fuera.",
+        "Selecciona un marcador. Dolly Clip lee la transcripción, así que los momentos hablados entran en la preselección; las jugadas en silencio necesitan tus ojos y los spoilers quedan fuera.",
       legendAria: "Leyenda",
       momentsAria: "Momentos del stream",
       kinds: {
@@ -437,21 +437,21 @@ export const esGuideBundle: TranslatedGuideBundle = {
           id: "export",
           heading: "5. Exporta para TikTok o YouTube Shorts",
           paragraphs: [
-            "Elige el ajuste de exportación de la plataforma y descarga el video renderizado. Sube la versión de TikTok por tu cuenta o desde las conexiones activas de tu cuenta. En YouTube también puedes publicar desde SupoClip cuando la publicación esté habilitada para tu cuenta; programar publicaciones requiere el plan y acceso correspondientes.",
+            "Elige el ajuste de exportación de la plataforma y descarga el video renderizado. Sube la versión de TikTok por tu cuenta o desde las conexiones activas de tu cuenta. En YouTube también puedes publicar desde Dolly Clip cuando la publicación esté habilitada para tu cuenta; programar publicaciones requiere el plan y acceso correspondientes.",
             "Lleva un registro simple del VOD original, la marca de tiempo, el tema y el destino publicado. Compara por separado el rendimiento de historias, reacciones y explicaciones. Así sabrás qué tipo de momento de tus directos valora tu audiencia en lugar de tratar todos los clips como el mismo experimento.",
           ],
         },
       ],
       faqs: [
         {
-          question: "¿Puede SupoClip recortar mi stream de Twitch mientras estoy en directo?",
+          question: "¿Puede Dolly Clip recortar mi stream de Twitch mientras estoy en directo?",
           answer:
             "Sí, en Creator y Team. Pega el enlace de tu canal mientras estás en directo y recorta los últimos 15 minutos a 2 horas, o sigue recortando: una nueva tanda cada 30 minutos hasta que termine el stream. En los demás planes, usa un VOD o clip cuando termine la transmisión.",
         },
         {
           question: "¿La IA detectará todos los momentos destacados de gaming?",
           answer:
-            "No. SupoClip usa la transcripción para elegir momentos, así que jugadas silenciosas importantes pueden quedar fuera. Revisa los eventos visuales a mano y verifica el recorte final.",
+            "No. Dolly Clip usa la transcripción para elegir momentos, así que jugadas silenciosas importantes pueden quedar fuera. Revisa los eventos visuales a mano y verifica el recorte final.",
         },
         {
           question: "¿Este flujo publica los clips directamente en TikTok?",
@@ -478,14 +478,14 @@ export const esGuideBundle: TranslatedGuideBundle = {
       post: {
         title: "Cómo convertir un videopódcast en Shorts y Reels",
         description:
-          "Convierte un videopódcast en Shorts y Reels con subtítulos: elige momentos completos, ajusta el encuadre de quienes hablan, revisa los subtítulos y exporta clips con SupoClip.",
+          "Convierte un videopódcast en Shorts y Reels con subtítulos: elige momentos completos, ajusta el encuadre de quienes hablan, revisa los subtítulos y exporta clips con Dolly Clip.",
         eyebrow: "Flujo para creadores",
         category: "Guía",
         readingTime: "Lectura de 7 min",
         summary:
-          "Convierte un videopódcast en Shorts y Reels con subtítulos: elige momentos completos, ajusta el encuadre de quienes hablan, revisa los subtítulos y exporta clips con SupoClip.",
+          "Convierte un videopódcast en Shorts y Reels con subtítulos: elige momentos completos, ajusta el encuadre de quienes hablan, revisa los subtítulos y exporta clips con Dolly Clip.",
         keywords: ["pódcast a Shorts", "clips de pódcast", "pódcast a Reels", "recortador de videopódcast"],
-        imageAlt: "Ton Roosendaal en la entrevista original usada para el ejemplo de recorte de conversación en SupoClip",
+        imageAlt: "Ton Roosendaal en la entrevista original usada para el ejemplo de recorte de conversación en Dolly Clip",
       },
       intro:
         "Un buen clip de pódcast entrega una idea completa a alguien nuevo sin pedirle que vea primero el episodio entero. Empieza con una pregunta, una observación llamativa o una lección concreta, y conserva la explicación que sostiene el remate. Aquí tienes una forma repetible de lograrlo con un videopódcast, desde la grabación original hasta la exportación vertical.",
@@ -507,7 +507,7 @@ export const esGuideBundle: TranslatedGuideBundle = {
           id: "select",
           heading: "2. Genera candidatos y elige ideas completas",
           paragraphs: [
-            "Pega el enlace del episodio en SupoClip o sube el archivo. La app transcribe el habla y propone fragmentos cortos. Usa los puntajes como orden de revisión: un puntaje alto te dice qué candidato ver primero, no cuántas vistas va a conseguir.",
+            "Pega el enlace del episodio en Dolly Clip o sube el archivo. La app transcribe el habla y propone fragmentos cortos. Usa los puntajes como orden de revisión: un puntaje alto te dice qué candidato ver primero, no cuántas vistas va a conseguir.",
             "Reproduce cada candidato separado del resto de la charla. ¿Se identifica el tema desde la primera frase? ¿La respuesta entrega algo concreto? Un clip que arranca con “ese era el problema” necesita una frase previa o un punto de inicio distinto. Recorta saludos y rodeos repetidos, pero conserva cualquier matiz que cambie el sentido de lo que dijo quien habla.",
           ],
           links: [{ href: "/blog/find-best-moments-in-video", label: "Usa la lista de verificación para elegir momentos" }],
@@ -516,8 +516,8 @@ export const esGuideBundle: TranslatedGuideBundle = {
           id: "example",
           heading: "Ejemplo práctico: recortar una entrevista grabada",
           paragraphs: [
-            "Una entrevista grabada tiene el mismo problema de contexto que un videopódcast: una respuesta puede depender de una pregunta o de una charla anterior. Para los ejemplos de abajo procesamos en SupoClip una entrevista Creative Commons con Ton Roosendaal, fundador de Blender, y renderizamos fragmentos completos con subtítulos.",
-            "Usa los enlaces de origen para comparar cada corte con el original. Escucha si el tema queda claro, sigue la explicación y revisa qué quedó fuera del fragmento. Son ejemplos del flujo de recorte, no una afirmación de que el entrevistado use o recomiende SupoClip.",
+            "Una entrevista grabada tiene el mismo problema de contexto que un videopódcast: una respuesta puede depender de una pregunta o de una charla anterior. Para los ejemplos de abajo procesamos en Dolly Clip una entrevista Creative Commons con Ton Roosendaal, fundador de Blender, y renderizamos fragmentos completos con subtítulos.",
+            "Usa los enlaces de origen para comparar cada corte con el original. Escucha si el tema queda claro, sigue la explicación y revisa qué quedó fuera del fragmento. Son ejemplos del flujo de recorte, no una afirmación de que el entrevistado use o recomiende Dolly Clip.",
           ],
         },
         {
@@ -534,7 +534,7 @@ export const esGuideBundle: TranslatedGuideBundle = {
           heading: "4. Exporta cada clip con una razón clara para verlo",
           paragraphs: [
             "Exporta con el ajuste de tu plataforma destino. Ponle a cada clip un título que describa la idea real que se lleva quien lo ve. Evita un gancho exagerado que el invitado nunca sostiene: la gente debe encontrar la respuesta prometida dentro del clip.",
-            "Sube el archivo exportado a Reels o publica en YouTube desde SupoClip cuando la publicación esté habilitada en tu cuenta. La programación depende de tu plan y del acceso de publicación configurado. Deja el enlace al episodio completo en la descripción o en el perfil para que quien quiera siga viendo.",
+            "Sube el archivo exportado a Reels o publica en YouTube desde Dolly Clip cuando la publicación esté habilitada en tu cuenta. La programación depende de tu plan y del acceso de publicación configurado. Deja el enlace al episodio completo en la descripción o en el perfil para que quien quiera siga viendo.",
           ],
           bullets: [
             "Mira el archivo exportado completo, incluidos el primer y el último segundo.",
@@ -564,7 +564,7 @@ export const esGuideBundle: TranslatedGuideBundle = {
       ],
       cta: {
         title: "Convierte tu próximo episodio de pódcast en clips",
-        body: "Trae un episodio en video. Revisa los momentos sugeridos, corrige los subtítulos y exporta los clips que de verdad publicarías. SupoClip alojado es de pago; el autoalojamiento es otra opción.",
+        body: "Trae un episodio en video. Revisa los momentos sugeridos, corrige los subtítulos y exporta los clips que de verdad publicarías. Dolly Clip alojado es de pago; el autoalojamiento es otra opción.",
         label: "Recortar mi pódcast",
       },
       gallery: {
@@ -636,7 +636,7 @@ export const esGuideBundle: TranslatedGuideBundle = {
           id: "ai",
           heading: "Deja que la IA acorte la búsqueda y decide tú",
           paragraphs: [
-            "Un recortador de video con IA puede transcribir la grabación, proponer segmentos candidatos y ordenarlos para revisión. En SupoClip, los puntajes de gancho, interacción, valor y compartibilidad ayudan a ordenar esa lista corta. Son señales editoriales, no vistas pronosticadas.",
+            "Un recortador de video con IA puede transcribir la grabación, proponer segmentos candidatos y ordenarlos para revisión. En Dolly Clip, los puntajes de gancho, interacción, valor y compartibilidad ayudan a ordenar esa lista corta. Son señales editoriales, no vistas pronosticadas.",
             "El análisis basado en transcripción funciona mejor cuando el momento interesante se expresa con palabras. Una demostración silenciosa, una revelación visual o una jugada ganadora pueden valer mucho sin narrarse en voz alta. Revisa esos momentos por tu cuenta en lugar de asumir que la búsqueda por texto encontró todo.",
           ],
           links: [{ href: "/ai-video-clipper", label: "Mira qué automatiza el recortador de video con IA" }],
@@ -673,13 +673,13 @@ export const esGuideBundle: TranslatedGuideBundle = {
       ],
       cta: {
         title: "Encuentra tu preselección en tu propia grabación",
-        body: "Usa SupoClip para proponer momentos y luego aplica las revisiones de gancho, contexto, remate y límites antes de exportar.",
+        body: "Usa Dolly Clip para proponer momentos y luego aplica las revisiones de gancho, contexto, remate y límites antes de exportar.",
         label: "Encontrar momentos de mi video",
       },
       gallery: {
         heading: "Dos ideas distintas de la conocida charla de Andrew Price",
         intro:
-          "La charla original tenía 3,8 millones de vistas en YouTube al seleccionarla el 26 de octubre de 2026. Son renderizados nuevos de SupoClip, no capturas de Shorts ajenos. Mira los ejemplos completos y usa los enlaces originales para revisar sus cortes.",
+          "La charla original tenía 3,8 millones de vistas en YouTube al seleccionarla el 26 de octubre de 2026. Son renderizados nuevos de Dolly Clip, no capturas de Shorts ajenos. Mira los ejemplos completos y usa los enlaces originales para revisar sus cortes.",
         notes: {
           "price-1":
             "Aplica las cuatro revisiones: identifica la idea de inicio, el contexto que la hace precisa, la explicación que justifica el remate y el punto exacto donde termina.",
@@ -692,14 +692,14 @@ export const esGuideBundle: TranslatedGuideBundle = {
       post: {
         title: "Cómo agregar subtítulos palabra por palabra a videos cortos",
         description:
-          "Crea subtítulos palabra por palabra fáciles de leer para Shorts, Reels y TikTok. Corrige la transcripción, elige un estilo, revisa las zonas seguras y exporta con SupoClip.",
+          "Crea subtítulos palabra por palabra fáciles de leer para Shorts, Reels y TikTok. Corrige la transcripción, elige un estilo, revisa las zonas seguras y exporta con Dolly Clip.",
         eyebrow: "Flujo para creadores",
         category: "Guía",
         readingTime: "Lectura de 6 min",
         summary:
-          "Crea subtítulos palabra por palabra fáciles de leer para Shorts, Reels y TikTok. Corrige la transcripción, elige un estilo, revisa las zonas seguras y exporta con SupoClip.",
+          "Crea subtítulos palabra por palabra fáciles de leer para Shorts, Reels y TikTok. Corrige la transcripción, elige un estilo, revisa las zonas seguras y exporta con Dolly Clip.",
         keywords: ["subtítulos palabra por palabra", "subtítulos animados", "agregar subtítulos a Shorts", "subtítulos automáticos para video"],
-        imageAlt: "Editor de SupoClip con estilos de subtítulos, sincronización por palabra y vista previa de video vertical",
+        imageAlt: "Editor de Dolly Clip con estilos de subtítulos, sincronización por palabra y vista previa de video vertical",
       },
       intro:
         "Los subtítulos palabra por palabra resaltan lo que se dice al ritmo exacto de la voz. Solo suman cuando las palabras son precisas, se leen con facilidad y están donde quien mira puede verlas. Diseña el estilo alrededor de tu grabación en lugar de elegir primero la animación más llamativa.",
@@ -708,7 +708,7 @@ export const esGuideBundle: TranslatedGuideBundle = {
           id: "transcribe",
           heading: "1. Genera un clip y revisa su transcripción",
           paragraphs: [
-            "Importa un enlace compatible o sube un video a SupoClip. Cuando se genere el clip, ábrelo en el editor y revisa la transcripción mientras lo reproduces. Las marcas de tiempo por palabra conectan el texto con el audio.",
+            "Importa un enlace compatible o sube un video a Dolly Clip. Cuando se genere el clip, ábrelo en el editor y revisa la transcripción mientras lo reproduces. Las marcas de tiempo por palabra conectan el texto con el audio.",
             "Empieza por la precisión. Revisa nombres, números, términos de producto y palabras dichas sobre música u otra voz. Escucha cualquier frase dudosa dentro de su oración completa antes de cambiarla. Los subtítulos deben reflejar lo que se dijo de verdad, sin convertir una frase ambigua en una afirmación más tajante.",
           ],
         },
@@ -757,7 +757,7 @@ export const esGuideBundle: TranslatedGuideBundle = {
           id: "export",
           heading: "5. Exporta y mira el video sin sonido",
           paragraphs: [
-            "Elige el ajuste de destino y renderiza el clip. Los subtítulos renderizados por SupoClip forman parte de la imagen del video, así que siguen visibles al subir el archivo. Mira la versión exportada con sonido para revisar la sincronización y luego sin sonido para confirmar que el tema y el argumento siguen claros.",
+            "Elige el ajuste de destino y renderiza el clip. Los subtítulos renderizados por Dolly Clip forman parte de la imagen del video, así que siguen visibles al subir el archivo. Mira la versión exportada con sonido para revisar la sincronización y luego sin sonido para confirmar que el tema y el argumento siguen claros.",
             "Los subtítulos incrustados no pueden desactivarse como una pista de subtítulos separada. Tampoco reemplazan todas las funciones de accesibilidad que ofrece una plataforma. Si agregas subtítulos propios de la plataforma, verifica que ambos textos no se dupliquen de forma confusa.",
           ],
           links: [
@@ -791,7 +791,7 @@ export const esGuideBundle: TranslatedGuideBundle = {
       gallery: {
         heading: "Lee los subtítulos terminados mientras habla el ponente",
         intro:
-          "Estos clips completos se transcribieron y renderizaron con SupoClip. Reprodúcelos con sonido para verificar la sincronización y luego silencia el reproductor para evaluar la legibilidad frente al fondo cambiante.",
+          "Estos clips completos se transcribieron y renderizaron con Dolly Clip. Reprodúcelos con sonido para verificar la sincronización y luego silencia el reproductor para evaluar la legibilidad frente al fondo cambiante.",
         notes: {
           "price-1":
             "Sigue el resaltado de la palabra activa durante una oración completa. Evalúa el texto en el ancho de teléfono mostrado en lugar de agrandar el reproductor para que una letra pequeña parezca legible.",
@@ -800,8 +800,8 @@ export const esGuideBundle: TranslatedGuideBundle = {
         },
       },
       editorFigure: {
-        ariaLabel: "Abrir la captura a tamaño completo del editor de SupoClip",
-        alt: "Editor de subtítulos de SupoClip con controles de estilo, transcripción por palabra y vista previa de zona segura",
+        ariaLabel: "Abrir la captura a tamaño completo del editor de Dolly Clip",
+        alt: "Editor de subtítulos de Dolly Clip con controles de estilo, transcripción por palabra y vista previa de zona segura",
         caption:
           "Captura del editor con un video de ejemplo. Los controles de subtítulos y la transcripción aparecen junto a la vista previa; abre la imagen para verlos a tamaño completo.",
       },

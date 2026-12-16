@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "SupoClip 创作者计划：{months} 个月内赚取 {percent}% 佣金",
-    "description": "制作关于 SupoClip 的视频，你的观众在前 {months} 个月支付的金额中，你可获得 {percent}%，通过 Stripe 直接打到你的银行账户。你的观众前 3 个月享 8 折。"
+    "title": "Dolly Clip 创作者计划：{months} 个月内赚取 {percent}% 佣金",
+    "description": "制作关于 Dolly Clip 的视频，你的观众在前 {months} 个月支付的金额中，你可获得 {percent}%，通过 Stripe 直接打到你的银行账户。你的观众前 3 个月享 8 折。"
   },
   "badge": "创作者计划",
   "nav": {
@@ -10,21 +10,21 @@
     "apply": "申请"
   },
   "hero": {
-    "title": "做关于 SupoClip 的视频。{months} 个月内赚取 {percent}%。",
-    "body": "你在发布关于剪辑、播客或创作者工具的 Shorts、Reels 或 TikTok 吗？获取你自己的代码。你的观众省 20%，你获得他们前 {months} 个月付款的 {percent}%，并且在计划期间免费使用 SupoClip Pro。",
+    "title": "做关于 Dolly Clip 的视频。{months} 个月内赚取 {percent}%。",
+    "body": "你在发布关于剪辑、播客或创作者工具的 Shorts、Reels 或 TikTok 吗？获取你自己的代码。你的观众省 20%，你获得他们前 {months} 个月付款的 {percent}%，并且在计划期间免费使用 Dolly Clip Pro。",
     "apply": "立即申请",
     "noMinimum": "没有粉丝数量要求。"
   },
   "video": {
-    "name": "SupoClip 创作者计划如何运作",
-    "description": "申请、选定代码，观众前 3 个月享 20% 折扣。获批的创作者免费获得 SupoClip Pro。",
+    "name": "Dolly Clip 创作者计划如何运作",
+    "description": "申请、选定代码，观众前 3 个月享 20% 折扣。获批的创作者免费获得 Dolly Clip Pro。",
     "aria": "创作者计划说明：申请、选定代码，观众前 3 个月享 20% 折扣"
   },
   "offer": {
     "heading": "每个人能得到什么",
     "earnTitle": "{months} 个月内赚取 {percent}%",
     "earnDetail": "使用你的代码订阅的人，前 {months} 个月的每一笔付款都算。每位 Pro 订阅者约 ${pro}，每位 Creator 订阅者约 ${creator}。适用于美国、英国、加拿大、瑞士和欧洲的创作者。",
-    "youTitle": "你免费获得 SupoClip Pro",
+    "youTitle": "你免费获得 Dolly Clip Pro",
     "youDetail": "Pro 通常为每月 ${price}，每月包含 {limit} 小时视频。获批的创作者在参与计划期间可免费使用。",
     "youDetailNoLimit": "Pro 通常为每月 ${price}。获批的创作者在计划期间免费使用。",
     "audienceTitle": "你的观众享 20% 折扣",
@@ -54,7 +54,7 @@
   "rules": {
     "heading": "规则",
     "sponsored": "赞助内容请标明，例如使用 #ad。",
-    "ads": "不要用 SupoClip 的名称投放广告，也不要把代码发到优惠券或折扣网站。",
+    "ads": "不要用 Dolly Clip 的名称投放广告，也不要把代码发到优惠券或折扣网站。",
     "ownCode": "不要使用你自己的代码。",
     "incentive": "不要付钱或给奖励让别人用你的代码注册。",
     "end": "我们可以随时结束计划或移除创作者。"
@@ -71,7 +71,7 @@
     },
     "where": {
       "question": "我所在的地方能赚佣金吗？",
-      "answer": "佣金支付给居住在美国、英国、加拿大、瑞士和欧洲的创作者，因为 Stripe 只能向这些地方付款。其他地方的创作者也可以加入：你免费使用 SupoClip Pro，并获得一个让观众享 8 折的代码。"
+      "answer": "佣金支付给居住在美国、英国、加拿大、瑞士和欧洲的创作者，因为 Stripe 只能向这些地方付款。其他地方的创作者也可以加入：你免费使用 Dolly Clip Pro，并获得一个让观众享 8 折的代码。"
     },
     "iphone": {
       "question": "iPhone 上的订阅算吗？",
@@ -79,7 +79,7 @@
     },
     "followers": {
       "question": "有最低粉丝数吗？",
-      "answer": "没有。我们看你发布的内容，而不只是粉丝数量。已经在做 SupoClip 视频的小型创作者非常合适。"
+      "answer": "没有。我们看你发布的内容，而不只是粉丝数量。已经在做 Dolly Clip 视频的小型创作者非常合适。"
     },
     "audience": {
       "question": "我的观众能得到什么？",
@@ -94,12 +94,12 @@
       "answer": "你会收到一封邮件；如果有具体原因，我们会附上说明。30 天后可以再次申请。"
     },
     "account": {
-      "question": "需要 SupoClip 账号吗？",
+      "question": "需要 Dolly Clip 账号吗？",
       "answer": "需要。计划与你的账号绑定，所以申请前要先创建一个免费账号（或登录）。"
     }
   },
   "cta": {
-    "title": "已经在发关于 SupoClip 的内容？",
-    "body": "用你的主页链接申请，并选定代码。如果已经做过关于 SupoClip 的视频，请一并附上。"
+    "title": "已经在发关于 Dolly Clip 的内容？",
+    "body": "用你的主页链接申请，并选定代码。如果已经做过关于 Dolly Clip 的视频，请一并附上。"
   }
 }

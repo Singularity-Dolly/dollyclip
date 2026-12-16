@@ -268,7 +268,7 @@
   },
   "settings": {
     "title": "首页",
-    "description": "打开 SupoClip 时你会看到什么。",
+    "description": "打开 Dolly Clip 时你会看到什么。",
     "creatorOnly": "你的专属制作人：告诉它你想要什么，它就会剪辑、编辑、排期和发布。包含在 Creator 方案中。",
     "agentHint": "和你的智能体聊天，制作、编辑和发布片段",
     "manualHint": "包含所有设置的创建表单",
@@ -346,15 +346,15 @@
     },
     "welcome": {
       "skip": "先跳过",
-      "hello": "嗨，{name}！我是 SupoClip 的 Agent！",
-      "helloNoName": "嗨！我是 SupoClip 的 Agent！",
+      "hello": "嗨，{name}！我是 Dolly Clip 的 Agent！",
+      "helloNoName": "嗨！我是 Dolly Clip 的 Agent！",
       "intro": "发给我一段长视频，告诉我你想要什么。我会找出最精彩的时刻，剪好，写好文案，在你的观众在线时发出去。你想先做什么？",
       "choices": {
         "examples": "给我看看例子",
         "abilities": "你能做什么？",
         "start": "开始吧"
       },
-      "examplesIntro": "这是 SupoClip 用长视频做出来的几个片段。每一个都只从一个链接开始。",
+      "examplesIntro": "这是 Dolly Clip 用长视频做出来的几个片段。每一个都只从一个链接开始。",
       "examplesOutro": "每一个都自动找到了精彩时刻，完成构图并配上字幕，全程没人打开剪辑软件。接下来就轮到你的了。",
       "abilitiesIntro": "用你自己的话告诉我就行。大家常让我做这些：",
       "abilitiesOutro": "点一个试试，或者在下面写你自己的。",

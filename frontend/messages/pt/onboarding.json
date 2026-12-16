@@ -1,7 +1,7 @@
 {
   "intro": {
-    "hello": "Oi, {name}! Eu sou o Agent do SupoClip!",
-    "helloNoName": "Oi! Eu sou o Agent do SupoClip!",
+    "hello": "Oi, {name}! Eu sou o Agent do Dolly Clip!",
+    "helloNoName": "Oi! Eu sou o Agent do Dolly Clip!",
     "pitch": "Eu transformo vídeos longos em clipes curtos que as pessoas realmente assistem. Vamos fazer os seus primeiros.",
     "pitchFree": "Eu transformo vídeos longos em clipes curtos que as pessoas realmente assistem. O primeiro é por minha conta, sem cartão.",
     "askMakes": "Então, o que você cria?",
@@ -127,8 +127,8 @@
     "analytics": "Visualizações e o que está funcionando, para os próximos clipes irem ainda melhor.",
     "settingsTitle": "Seus padrões",
     "settings": "Escolha seu estilo de legenda uma vez e todo clipe novo vai usá-lo.",
-    "assistantsTitle": "SupoClip em outros apps",
-    "assistants": "Conecte o Claude, o ChatGPT ou o Cursor e crie clipes sem abrir o SupoClip.",
+    "assistantsTitle": "Dolly Clip em outros apps",
+    "assistants": "Conecte o Claude, o ChatGPT ou o Cursor e crie clipes sem abrir o Dolly Clip.",
     "clipsTitle": "Seus clipes",
     "clips": "O número em cada clipe é a nota dele: quanto maior, mais chance de viralizar. Abra um para assistir, baixar ou ajustar.",
     "studioTitle": "O estúdio",

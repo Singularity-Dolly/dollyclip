@@ -7,9 +7,9 @@ export const idGuideBundle: TranslatedGuideBundle = {
     faqTocLabel: "FAQ",
   },
   clipExamplesChrome: {
-    eyebrow: "Dibuat dengan SupoClip",
+    eyebrow: "Dibuat dengan Dolly Clip",
     fullClipMeta: (durationSeconds, sourceRange) => `Klip penuh ${durationSeconds} dtk · sumber ${sourceRange}`,
-    videoAriaLabel: (clipTitle, sourceTitle) => `${clipTitle} — contoh SupoClip dari ${sourceTitle}`,
+    videoAriaLabel: (clipTitle, sourceTitle) => `${clipTitle} — contoh Dolly Clip dari ${sourceTitle}`,
     sourcePrefix: "Sumber:",
     watchOriginal: "Tonton momen aslinya",
     detailsSummary: "Sumber, lisensi, dan editan",
@@ -62,19 +62,19 @@ export const idGuideBundle: TranslatedGuideBundle = {
           "Kebijakan video Rockstar Games mengizinkan video penggemar untuk penggunaan nonkomersial dan memberi Take-Two hak menghapus rekaman kapan saja. Aturan ini secara khusus menyorot akhir cerita, spoiler besar, cutscene yang dipotong terpisah, dan rekaman pra-rilis. Monetisasi tidak diberikan secara eksplisit, jadi baca kebijakan tersebut dan aturan kampanye sebelum mengandalkan penghasilannya.",
       },
       {
-        question: "Bisakah SupoClip memotong stream GTA 6 saat masih live?",
+        question: "Bisakah Dolly Clip memotong stream GTA 6 saat masih live?",
         answer:
           "Di Creator dan Team, bisa: tempel tautan channel saat stream masih live lalu potong 15 menit hingga 2 jam terakhir, atau terus meng-clip setiap 30 menit sampai stream selesai. Paket lain bekerja pada video rekaman: VOD atau klip Twitch maupun Kick, video YouTube, atau file yang kamu unggah.",
       },
       {
         question: "Apakah AI akan menemukan semua momen keren di GTA 6?",
         answer:
-          "Tidak. SupoClip memilih momen dari ucapan, jadi kejar-kejaran yang dinarasikan, reaksi, dan opini akan masuk daftar saran. Momen nyaris tabrakan tanpa suara atau bug fisika bisa terlewat. Catat stempel waktunya saat menonton lalu potong manual.",
+          "Tidak. Dolly Clip memilih momen dari ucapan, jadi kejar-kejaran yang dinarasikan, reaksi, dan opini akan masuk daftar saran. Momen nyaris tabrakan tanpa suara atau bug fisika bisa terlewat. Catat stempel waktunya saat menonton lalu potong manual.",
       },
       {
         question: "Berapa banyak klip GTA 6 yang didapat dari satu stream?",
         answer:
-          "Daftar saran SupoClip bertambah mengikuti durasi video, kira-kira satu kandidat per lima menit hingga batas tertentu. Ambil hanya yang kuat berdiri sendiri; beberapa klip yang rapi jauh lebih baik daripada dua puluh klip kasar.",
+          "Daftar saran Dolly Clip bertambah mengikuti durasi video, kira-kira satu kandidat per lima menit hingga batas tertentu. Ambil hanya yang kuat berdiri sendiri; beberapa klip yang rapi jauh lebih baik daripada dua puluh klip kasar.",
       },
       {
         question: "Bagaimana dengan musik radio di dalam game?",
@@ -87,10 +87,10 @@ export const idGuideBundle: TranslatedGuideBundle = {
       body: "Tempel VOD Twitch, Kick, atau YouTube yang sudah selesai. Tinjau daftar saran, rapikan framing dan subtitle, lalu posting klip yang kamu sendiri betah menontonnya.",
       label: "Potong VOD GTA 6",
     },
-    heroCaption: "Ilustrasi orisinal. SupoClip tidak berafiliasi dengan Rockstar Games atau Take-Two Interactive.",
+    heroCaption: "Ilustrasi orisinal. Dolly Clip tidak berafiliasi dengan Rockstar Games atau Take-Two Interactive.",
     intro: [
       "Feed kamu pasti penuh dengan video seperti ini: wajah streamer di atas, kejar-kejaran GTA di bawah, caption bergerak kata demi kata, dan di kolom komentar ada yang bertanya berapa bayaran clipper-nya. Membuat klip GTA 6 jelas jadi peluang paling ramai musim ini, dan memang membayar sebagian orang — terutama mereka yang memperlakukannya seperti pekerjaan editing, bukan tiket lotre.",
-      "Panduan ini membahas alur lengkapnya: dari mana bahan klip berasal, berapa bayaran kampanye yang sebenarnya, aturan apa yang membuat video diturunkan, dan cara mengubah VOD empat jam menjadi beberapa klip vertikal siap tayang dengan SupoClip. Alat visual di sepanjang halaman ini interaktif; ubah angkanya sesuai asumsimu sendiri.",
+      "Panduan ini membahas alur lengkapnya: dari mana bahan klip berasal, berapa bayaran kampanye yang sebenarnya, aturan apa yang membuat video diturunkan, dan cara mengubah VOD empat jam menjadi beberapa klip vertikal siap tayang dengan Dolly Clip. Alat visual di sepanjang halaman ini interaktif; ubah angkanya sesuai asumsimu sendiri.",
     ],
     whyNow: {
       heading: "Kenapa semua orang sedang membuat klip GTA 6 sekarang",
@@ -119,7 +119,7 @@ export const idGuideBundle: TranslatedGuideBundle = {
       li2AfterLink:
         " mengecualikan konten daur ulang tanpa komentar atau penyuntingan yang bermakna, jadi sekadar mengunggah ulang gameplay orang lain mentah-mentah bukan rencana yang tepat.",
       mathIntro:
-        "Hitungan kampanye cukup sederhana sekaligus realistis. Di tarif $1 per 1.000 tayangan, 100.000 tayangan yang disetujui bernilai $100. Coba masukkan angkamu di bawah ini, termasuk biaya paket SupoClip yang kamu perlukan:",
+        "Hitungan kampanye cukup sederhana sekaligus realistis. Di tarif $1 per 1.000 tayangan, 100.000 tayangan yang disetujui bernilai $100. Coba masukkan angkamu di bawah ini, termasuk biaya paket Dolly Clip yang kamu perlukan:",
     },
     rules: {
       heading: "Aturan yang membuat klip GTA 6 diturunkan",
@@ -133,16 +133,16 @@ export const idGuideBundle: TranslatedGuideBundle = {
     },
     workflow: {
       heading: "Alur kerja: dari VOD GTA 6 menjadi klip siap posting",
-      lead: "Ini gambaran utuh prosesnya. Pembagian kerjanya penting: SupoClip menangani bagian yang berulang (transkripsi, daftar saran, crop, dan timing subtitle) supaya fokusmu tertuju pada keputusan editorial yang hanya bisa kamu ambil.",
+      lead: "Ini gambaran utuh prosesnya. Pembagian kerjanya penting: Dolly Clip menangani bagian yang berulang (transkripsi, daftar saran, crop, dan timing subtitle) supaya fokusmu tertuju pada keputusan editorial yang hanya bisa kamu ambil.",
       s1Heading: "1. Pilih VOD yang boleh kamu potong",
       s1Body:
         "Pakai stream milikmu sendiri atau VOD yang ditentukan kampanye. Di Creator dan Team kamu bisa meng-clip stream saat masih live; di paket lain, tunggu sampai siaran selesai. Tempel tautan VOD atau klip Twitch maupun Kick, tautan YouTube, atau unggah filenya. Paket hosted dihitung berdasarkan menit video sumber, jadi VOD empat jam memakai 240 menit, entah kamu ambil tiga klip atau sepuluh.",
-      s2Heading: "2. Biarkan SupoClip membuat daftar saran, lalu cari momen yang tak terdengar",
+      s2Heading: "2. Biarkan Dolly Clip membuat daftar saran, lalu cari momen yang tak terdengar",
       s2Body:
-        "SupoClip mentranskripsi stream dan mengusulkan momen lengkap dengan skor hook, keterlibatan, nilai, dan daya bagi. Gunakan skor ini untuk menentukan urutan tonton, bukan ramalan jumlah tayangan. Karena daftar saran bersumber dari ucapan, hasilnya kuat untuk kejar-kejaran bernarasi, reaksi, opini, dan jawaban ke chat, tetapi tidak melihat momen nyaris celaka yang hening.",
+        "Dolly Clip mentranskripsi stream dan mengusulkan momen lengkap dengan skor hook, keterlibatan, nilai, dan daya bagi. Gunakan skor ini untuk menentukan urutan tonton, bukan ramalan jumlah tayangan. Karena daftar saran bersumber dari ucapan, hasilnya kuat untuk kejar-kejaran bernarasi, reaksi, opini, dan jawaban ke chat, tetapi tidak melihat momen nyaris celaka yang hening.",
       s3Heading: "3. Atur framing streamer dan gameplay",
       s3BodyBefore:
-        "Sebagian besar stream GTA menaruh webcam di sudut layar. Jika di-crop asal ke 9:16, hasilnya hanya wajah raksasa atau potongan kecil dari game. SupoClip mendeteksi webcam sudut yang stabil lalu menumpuknya di atas gameplay:",
+        "Sebagian besar stream GTA menaruh webcam di sudut layar. Jika di-crop asal ke 9:16, hasilnya hanya wajah raksasa atau potongan kecil dari game. Dolly Clip mendeteksi webcam sudut yang stabil lalu menumpuknya di atas gameplay:",
       s3BodyAfter:
         "Tetap tonton seluruh klip dalam ukuran layar ponsel. Pastikan minimap atau mobil yang dikejar tidak terpotong, dan subtitle tidak menutupi aksi utama. Jika momennya murni gameplay, framing yang lebih lebar lebih enak ditonton daripada wajah besar.",
       s4Heading: "4. Potong untuk penonton baru",
@@ -151,11 +151,11 @@ export const idGuideBundle: TranslatedGuideBundle = {
       s5Heading: "5. Perbaiki subtitle dan caption",
       s5Body:
         "Subtitle sudah sinkron per kata, tetapi transkripsi otomatis belum mengenal separuh nama di GTA 6. Perbaiki nama karakter dan lokasi (Lucia, Jason, Leonida, Vice City), username, serta teriakan. Setiap klip juga mendapat judul hook singkat di bagian atas pada detik-detik awal; pastikan isinya sesuai kejadian nyata, karena janji yang meleset bikin penonton pergi dan klip ditolak kampanye.",
-      editorAlt: "Editor subtitle SupoClip dengan kontrol gaya, transkrip per kata, dan pratinjau area aman",
-      editorCaption: "Editor SupoClip dengan video contoh: transkrip, gaya subtitle, dan pratinjau berdampingan.",
+      editorAlt: "Editor subtitle Dolly Clip dengan kontrol gaya, transkrip per kata, dan pratinjau area aman",
+      editorCaption: "Editor Dolly Clip dengan video contoh: transkrip, gaya subtitle, dan pratinjau berdampingan.",
       s6Heading: "6. Ekspor, publikasikan, dan kirim tautan",
       s6Body:
-        "Ekspor dalam 9:16 untuk TikTok, Shorts, atau Reels, atau publikasikan langsung ke akun TikTok dan YouTube yang terhubung dari SupoClip. Di paket Creator kamu bisa menjadwalkan unggahan lebih awal agar ritme tetap stabil sepanjang minggu rilis. Untuk kampanye, kirim tiap tautan segera setelah tayang dan buat catatan sederhana: VOD sumber, stempel waktu, jenis momen, dan tayangan.",
+        "Ekspor dalam 9:16 untuk TikTok, Shorts, atau Reels, atau publikasikan langsung ke akun TikTok dan YouTube yang terhubung dari Dolly Clip. Di paket Creator kamu bisa menjadwalkan unggahan lebih awal agar ritme tetap stabil sepanjang minggu rilis. Untuk kampanye, kirim tiap tautan segera setelah tayang dan buat catatan sederhana: VOD sumber, stempel waktu, jenis momen, dan tayangan.",
       scheduleLinkLabel: "Cara membuat dan menjadwalkan seminggu YouTube Shorts dari satu rekaman",
     },
     launchWeek: {
@@ -221,13 +221,13 @@ export const idGuideBundle: TranslatedGuideBundle = {
       capHint: "Banyak kampanye berhenti membayar satu klip setelah melewati angka tertentu. 0 berarti tanpa batas.",
       vodHoursLabel: "Jam stream yang kamu potong per bulan",
       vodHoursUnit: "jam",
-      vodHoursHint: "SupoClip hosted menghitung menit video sumber, bukan jumlah klip.",
+      vodHoursHint: "Dolly Clip hosted menghitung menit video sumber, bukan jumlah klip.",
       payoutLabel: "Perkiraan bayaran",
       payoutDetail: (clipsPerMonth, formattedViews) => `${clipsPerMonth} klip · ${formattedViews} tayangan/bulan`,
       perClipLabel: "Per klip",
       cappedDetail: "Setiap klip menyentuh batas maksimal di jumlah tayangan ini.",
       uncappedDetail: "Masih di bawah batas maksimal per klip.",
-      afterPlanLabel: "Setelah paket SupoClip",
+      afterPlanLabel: "Setelah paket Dolly Clip",
       planFitsDetail: (minutes, planName, formattedPrice, planMinutes) =>
         `${minutes} menit sumber masuk paket ${planName} (${formattedPrice}/bln, ${planMinutes} mnt).`,
       planOverDetail: (minutes) =>
@@ -239,9 +239,9 @@ export const idGuideBundle: TranslatedGuideBundle = {
         "Hanya perkiraan, sebelum pajak dan biaya. Ini bukan ramalan pendapatan, dan anggaran kampanye bisa habis sebelum tayanganmu dihitung.",
     },
     workflowDiagram: {
-      caption: "Alur clipping GTA 6 · kamu yang memutuskan, SupoClip mengerjakan bagian berulang",
+      caption: "Alur clipping GTA 6 · kamu yang memutuskan, Dolly Clip mengerjakan bagian berulang",
       youLabel: "Kamu",
-      appLabel: "SupoClip",
+      appLabel: "Dolly Clip",
       steps: [
         { title: "Pilih VOD", you: "Stream milikmu atau yang diizinkan kampanye", app: "Impor tautan Twitch, Kick, YouTube, atau file" },
         { title: "Daftar saran", you: "Tonton kandidat, catat aksi tanpa suara", app: "Transkripsi ucapan dan urutkan momen lisan" },
@@ -260,7 +260,7 @@ export const idGuideBundle: TranslatedGuideBundle = {
       captionsHere: "subtitle tampil di sini",
       outputTitle: "Klip · 9:16 · 1080×1920",
       figcaption:
-        "Saat SupoClip menemukan wajah stabil di sudut atas layar, streamer ditempatkan di sepertiga atas dan gameplay di bawahnya. Tidak ada webcam tetap, atau posisi webcam berpindah? SupoClip beralih ke tata letak lain, jadi selalu cek hasilnya.",
+        "Saat Dolly Clip menemukan wajah stabil di sudut atas layar, streamer ditempatkan di sepertiga atas dan gameplay di bawahnya. Tidak ada webcam tetap, atau posisi webcam berpindah? Dolly Clip beralih ke tata letak lain, jadi selalu cek hasilnya.",
     },
     clipAnatomy: {
       eyebrow: "Anatomi satu klip",
@@ -342,7 +342,7 @@ export const idGuideBundle: TranslatedGuideBundle = {
       eyebrow: "Peta momen · contoh stream",
       title: "Satu stream GTA 6 empat jam, tiga jenis momen",
       description:
-        "Pilih salah satu penanda. SupoClip membaca transkrip, jadi momen lisan masuk daftar saran; aksi hening perlu matamu sendiri, dan spoiler sebaiknya ditinggal.",
+        "Pilih salah satu penanda. Dolly Clip membaca transkrip, jadi momen lisan masuk daftar saran; aksi hening perlu matamu sendiri, dan spoiler sebaiknya ditinggal.",
       legendAria: "Legenda",
       momentsAria: "Momen di dalam stream",
       kinds: {
@@ -437,21 +437,21 @@ export const idGuideBundle: TranslatedGuideBundle = {
           id: "export",
           heading: "5. Ekspor untuk TikTok atau YouTube Shorts",
           paragraphs: [
-            "Pilih preset ekspor platform lalu unduh video hasil render. Unggah versi TikTok secara mandiri atau lewat koneksi akun yang tersedia. Untuk YouTube, kamu juga bisa memakai fitur publikasi SupoClip bila aktif di akunmu; penjadwalan membutuhkan paket dan akses yang sesuai.",
+            "Pilih preset ekspor platform lalu unduh video hasil render. Unggah versi TikTok secara mandiri atau lewat koneksi akun yang tersedia. Untuk YouTube, kamu juga bisa memakai fitur publikasi Dolly Clip bila aktif di akunmu; penjadwalan membutuhkan paket dan akses yang sesuai.",
             "Buat catatan sederhana berisi VOD sumber, stempel waktu, topik, dan tujuan unggah. Bandingkan hasil cerita, reaksi, dan penjelasan secara terpisah. Dengan begitu kamu tahu jenis momen stream apa yang paling disukai audiensmu alih-alih memperlakukan semua klip sebagai eksperimen yang sama.",
           ],
         },
       ],
       faqs: [
         {
-          question: "Bisakah SupoClip memotong stream Twitch saat saya sedang live?",
+          question: "Bisakah Dolly Clip memotong stream Twitch saat saya sedang live?",
           answer:
             "Bisa, di Creator dan Team. Tempel tautan channel-mu saat sedang live lalu potong 15 menit hingga 2 jam terakhir, atau terus meng-clip: satu batch baru setiap 30 menit sampai stream berakhir. Di paket lain, pakai VOD atau klip setelah siaran berakhir.",
         },
         {
           question: "Apakah AI akan mendeteksi setiap highlight gaming?",
           answer:
-            "Tidak. SupoClip memakai transkrip untuk memilih momen, jadi gameplay hening yang penting bisa terlewat. Tinjau momen visual secara manual dan periksa crop akhirnya.",
+            "Tidak. Dolly Clip memakai transkrip untuk memilih momen, jadi gameplay hening yang penting bisa terlewat. Tinjau momen visual secara manual dan periksa crop akhirnya.",
         },
         {
           question: "Apakah panduan ini langsung memposting klip ke TikTok?",
@@ -478,14 +478,14 @@ export const idGuideBundle: TranslatedGuideBundle = {
       post: {
         title: "Cara Mengubah Video Podcast Menjadi Shorts dan Reels",
         description:
-          "Ubah video podcast menjadi Shorts dan Reels ber-subtitle: pilih momen yang utuh, perbaiki framing pembicara, tinjau subtitle, dan ekspor klip dengan SupoClip.",
+          "Ubah video podcast menjadi Shorts dan Reels ber-subtitle: pilih momen yang utuh, perbaiki framing pembicara, tinjau subtitle, dan ekspor klip dengan Dolly Clip.",
         eyebrow: "Alur kerja kreator",
         category: "Panduan",
         readingTime: "7 mnt baca",
         summary:
-          "Ubah video podcast menjadi Shorts dan Reels ber-subtitle: pilih momen yang utuh, perbaiki framing pembicara, tinjau subtitle, dan ekspor klip dengan SupoClip.",
+          "Ubah video podcast menjadi Shorts dan Reels ber-subtitle: pilih momen yang utuh, perbaiki framing pembicara, tinjau subtitle, dan ekspor klip dengan Dolly Clip.",
         keywords: ["podcast ke Shorts", "klip podcast", "podcast ke Reels", "video podcast clipper"],
-        imageAlt: "Ton Roosendaal dalam wawancara sumber yang digunakan untuk contoh klip percakapan SupoClip",
+        imageAlt: "Ton Roosendaal dalam wawancara sumber yang digunakan untuk contoh klip percakapan Dolly Clip",
       },
       intro:
         "Klip podcast yang berguna memberi penonton baru satu gagasan utuh tanpa memaksa mereka menonton episode penuh terlebih dahulu. Mulai dengan pertanyaan, pengamatan mengejutkan, atau pelajaran spesifik; pertahankan penjelasan yang mengantarkan poinnya. Ini cara berulang untuk melakukannya pada video podcast, dari rekaman asli sampai ekspor vertikal.",
@@ -507,7 +507,7 @@ export const idGuideBundle: TranslatedGuideBundle = {
           id: "select",
           heading: "2. Buat kandidat, lalu pilih gagasan yang utuh",
           paragraphs: [
-            "Tempel tautan episode ke SupoClip atau unggah filenya. Aplikasi akan mentranskripsi ucapan dan mengusulkan segmen pendek. Perlakukan skornya sebagai urutan tinjauan: skor tinggi menunjukkan kandidat mana yang dicek duluan, bukan berapa banyak tayangan yang akan didapat.",
+            "Tempel tautan episode ke Dolly Clip atau unggah filenya. Aplikasi akan mentranskripsi ucapan dan mengusulkan segmen pendek. Perlakukan skornya sebagai urutan tinjauan: skor tinggi menunjukkan kandidat mana yang dicek duluan, bukan berapa banyak tayangan yang akan didapat.",
             "Putar tiap kandidat tanpa bagian percakapan lainnya. Apakah topiknya langsung jelas di kalimat pembuka? Apakah jawabannya memberi sesuatu yang konkret? Klip yang dibuka dengan “nah itu masalahnya” perlu kalimat sebelumnya atau titik mulai lain. Pangkas basa-basi dan pembukaan berulang, tetapi pertahankan syarat atau batasan yang menentukan makna ucapan pembicara.",
           ],
           links: [{ href: "/blog/find-best-moments-in-video", label: "Gunakan daftar cek pemilihan highlight" }],
@@ -516,8 +516,8 @@ export const idGuideBundle: TranslatedGuideBundle = {
           id: "example",
           heading: "Contoh nyata: memotong wawancara rekaman",
           paragraphs: [
-            "Wawancara rekaman punya tantangan konteks yang sama dengan video podcast: sebuah jawaban bisa bergantung pada pertanyaan atau obrolan sebelumnya. Untuk contoh di bawah, kami menjalankan wawancara Creative Commons bersama pendiri Blender Ton Roosendaal melalui SupoClip dan merender cuplikan utuh ber-subtitle.",
-            "Gunakan tautan sumber untuk membandingkan tiap potongan dengan aslinya. Dengarkan topiknya, ikuti penjelasannya, dan cek bagian apa yang ditinggalkan di luar cuplikan. Ini contoh alur kerja clipping, bukan klaim bahwa pembicara memakai atau merekomendasikan SupoClip.",
+            "Wawancara rekaman punya tantangan konteks yang sama dengan video podcast: sebuah jawaban bisa bergantung pada pertanyaan atau obrolan sebelumnya. Untuk contoh di bawah, kami menjalankan wawancara Creative Commons bersama pendiri Blender Ton Roosendaal melalui Dolly Clip dan merender cuplikan utuh ber-subtitle.",
+            "Gunakan tautan sumber untuk membandingkan tiap potongan dengan aslinya. Dengarkan topiknya, ikuti penjelasannya, dan cek bagian apa yang ditinggalkan di luar cuplikan. Ini contoh alur kerja clipping, bukan klaim bahwa pembicara memakai atau merekomendasikan Dolly Clip.",
           ],
         },
         {
@@ -534,7 +534,7 @@ export const idGuideBundle: TranslatedGuideBundle = {
           heading: "4. Ekspor tiap klip dengan alasan jelas untuk ditonton",
           paragraphs: [
             "Ekspor memakai preset tujuanmu. Beri tiap klip judul yang menjelaskan inti sebenarnya. Hindari hook dramatis yang tidak pernah dibuktikan narasumber: penonton harus menemukan jawaban yang dijanjikan di dalam klip.",
-            "Unggah file ekspor ke Reels, atau publikasikan ke YouTube lewat SupoClip bila fitur publikasi aktif di akunmu. Penjadwalan bergantung pada paket dan akses publikasi di instalasimu. Taruh tautan episode penuh di deskripsi atau profil agar penonton yang tertarik bisa lanjut menonton.",
+            "Unggah file ekspor ke Reels, atau publikasikan ke YouTube lewat Dolly Clip bila fitur publikasi aktif di akunmu. Penjadwalan bergantung pada paket dan akses publikasi di instalasimu. Taruh tautan episode penuh di deskripsi atau profil agar penonton yang tertarik bisa lanjut menonton.",
           ],
           bullets: [
             "Tonton file hasil ekspor secara penuh, termasuk detik pertama dan terakhir.",
@@ -564,7 +564,7 @@ export const idGuideBundle: TranslatedGuideBundle = {
       ],
       cta: {
         title: "Ubah episode podcast berikutnya jadi kumpulan klip",
-        body: "Bawa satu episode video. Tinjau momen yang disarankan, perbaiki subtitle-nya, dan ekspor klip yang benar-benar ingin kamu terbitkan. SupoClip hosted berbayar; host sendiri adalah opsi lain.",
+        body: "Bawa satu episode video. Tinjau momen yang disarankan, perbaiki subtitle-nya, dan ekspor klip yang benar-benar ingin kamu terbitkan. Dolly Clip hosted berbayar; host sendiri adalah opsi lain.",
         label: "Potong podcast saya",
       },
       gallery: {
@@ -636,7 +636,7 @@ export const idGuideBundle: TranslatedGuideBundle = {
           id: "ai",
           heading: "Biarkan AI mempercepat pencarian, lalu kamu yang memutuskan",
           paragraphs: [
-            "AI video clipper bisa mentranskripsi rekaman, mengusulkan segmen kandidat, dan mengurutkannya untuk ditinjau. Di SupoClip, skor hook, keterlibatan, nilai, dan daya bagi membantu menyusun daftar pendek tersebut. Itu adalah sinyal editorial, bukan ramalan jumlah tayangan.",
+            "AI video clipper bisa mentranskripsi rekaman, mengusulkan segmen kandidat, dan mengurutkannya untuk ditinjau. Di Dolly Clip, skor hook, keterlibatan, nilai, dan daya bagi membantu menyusun daftar pendek tersebut. Itu adalah sinyal editorial, bukan ramalan jumlah tayangan.",
             "Analisis berbasis transkrip paling efektif saat momen menarik disampaikan lewat ucapan. Demo produk tanpa suara, kejutan visual, atau aksi penentu kemenangan bisa sangat berharga tanpa diceritakan keras-keras. Tinjau momen seperti itu secara manual alih-alih menganggap pencarian transkrip menemukan semuanya.",
           ],
           links: [{ href: "/ai-video-clipper", label: "Lihat apa saja yang diotomatisasi AI video clipper" }],
@@ -673,13 +673,13 @@ export const idGuideBundle: TranslatedGuideBundle = {
       ],
       cta: {
         title: "Temukan daftar momen terbaik dari rekamanmu sendiri",
-        body: "Gunakan SupoClip untuk mengusulkan momen, lalu terapkan cek hook, konteks, klimaks, dan batas potong sebelum ekspor.",
+        body: "Gunakan Dolly Clip untuk mengusulkan momen, lalu terapkan cek hook, konteks, klimaks, dan batas potong sebelum ekspor.",
         label: "Temukan highlight video saya",
       },
       gallery: {
         heading: "Dua gagasan berbeda dari presentasi populer Andrew Price",
         intro:
-          "Presentasi aslinya memiliki 3,8 juta tayangan YouTube saat dipilih pada 26 Oktober 2026. Ini adalah render baru dari SupoClip, bukan tangkapan layar Shorts milik orang lain. Putar contoh lengkapnya dan pakai tautan sumber untuk memeriksa batas potongnya.",
+          "Presentasi aslinya memiliki 3,8 juta tayangan YouTube saat dipilih pada 26 Oktober 2026. Ini adalah render baru dari Dolly Clip, bukan tangkapan layar Shorts milik orang lain. Putar contoh lengkapnya dan pakai tautan sumber untuk memeriksa batas potongnya.",
         notes: {
           "price-1":
             "Terapkan keempat cek: kenali gagasan pembuka, konteks yang membuatnya akurat, penjelasan yang mengantar klimaks, dan titik akhir cuplikannya.",
@@ -692,14 +692,14 @@ export const idGuideBundle: TranslatedGuideBundle = {
       post: {
         title: "Cara Menambahkan Subtitle Kata per Kata pada Video Pendek",
         description:
-          "Buat subtitle kata per kata yang mudah dibaca untuk Shorts, Reels, dan TikTok. Perbaiki transkrip, pilih gaya, cek area aman, dan ekspor dengan SupoClip.",
+          "Buat subtitle kata per kata yang mudah dibaca untuk Shorts, Reels, dan TikTok. Perbaiki transkrip, pilih gaya, cek area aman, dan ekspor dengan Dolly Clip.",
         eyebrow: "Alur kerja kreator",
         category: "Panduan",
         readingTime: "6 mnt baca",
         summary:
-          "Buat subtitle kata per kata yang mudah dibaca untuk Shorts, Reels, dan TikTok. Perbaiki transkrip, pilih gaya, cek area aman, dan ekspor dengan SupoClip.",
+          "Buat subtitle kata per kata yang mudah dibaca untuk Shorts, Reels, dan TikTok. Perbaiki transkrip, pilih gaya, cek area aman, dan ekspor dengan Dolly Clip.",
         keywords: ["subtitle kata per kata", "caption animasi video", "tambah subtitle ke Shorts", "subtitle video otomatis"],
-        imageAlt: "Editor SupoClip dengan gaya subtitle, waktu per kata, dan pratinjau video vertikal",
+        imageAlt: "Editor Dolly Clip dengan gaya subtitle, waktu per kata, dan pratinjau video vertikal",
       },
       intro:
         "Subtitle kata per kata menyorot ucapan tepat saat kata diucapkan. Fitur ini baru benar-benar membantu bila kata-katanya akurat, mudah dibaca, dan diletakkan di tempat yang terlihat jelas. Rancang gayanya mengikuti rekamanmu daripada langsung memilih animasi yang paling ramai.",
@@ -708,7 +708,7 @@ export const idGuideBundle: TranslatedGuideBundle = {
           id: "transcribe",
           heading: "1. Buat klip dan periksa transkripnya",
           paragraphs: [
-            "Impor tautan video yang didukung atau unggah video ke SupoClip. Setelah klip selesai dibuat, buka di editor dan cek transkripnya sambil memutar video. Stempel waktu tingkat kata menghubungkan teks dengan audio ucapan.",
+            "Impor tautan video yang didukung atau unggah video ke Dolly Clip. Setelah klip selesai dibuat, buka di editor dan cek transkripnya sambil memutar video. Stempel waktu tingkat kata menghubungkan teks dengan audio ucapan.",
             "Mulai dari akurasi. Cek nama, angka, istilah produk, dan kata yang diucapkan di atas musik atau suara lain. Dengarkan frasa yang meragukan dalam konteks satu kalimat sebelum mengubahnya. Subtitle harus mencerminkan apa yang benar-benar diucapkan, bukan diam-diam mengubah pernyataan ragu menjadi klaim pasti.",
           ],
         },
@@ -757,7 +757,7 @@ export const idGuideBundle: TranslatedGuideBundle = {
           id: "export",
           heading: "5. Ekspor dan tonton tanpa suara",
           paragraphs: [
-            "Pilih preset tujuan dan render klipnya. Subtitle yang dirender SupoClip menyatu dengan gambar video, sehingga tetap tampil saat file diunggah. Tonton hasil ekspor dengan suara untuk mengecek sinkronisasi, lalu tanpa suara untuk memastikan topik dan argumennya tetap mudah dipahami.",
+            "Pilih preset tujuan dan render klipnya. Subtitle yang dirender Dolly Clip menyatu dengan gambar video, sehingga tetap tampil saat file diunggah. Tonton hasil ekspor dengan suara untuk mengecek sinkronisasi, lalu tanpa suara untuk memastikan topik dan argumennya tetap mudah dipahami.",
             "Subtitle yang menyatu di video tidak bisa dimatikan penonton seperti track subtitle terpisah. Itu juga tidak menggantikan semua fitur aksesibilitas yang mungkin disediakan platform. Bila kamu menambahkan subtitle bawaan platform juga, pastikan keduanya tidak menciptakan teks ganda yang membingungkan.",
           ],
           links: [
@@ -791,7 +791,7 @@ export const idGuideBundle: TranslatedGuideBundle = {
       gallery: {
         heading: "Baca subtitle jadinya saat pembicara berbicara",
         intro:
-          "Klip utuh ini ditranskripsi dan dirender melalui SupoClip. Putar dengan suara untuk mengecek sinkronisasi, lalu bisukan pemutar dan nilai keterbacaannya di atas latar yang berubah-ubah.",
+          "Klip utuh ini ditranskripsi dan dirender melalui Dolly Clip. Putar dengan suara untuk mengecek sinkronisasi, lalu bisukan pemutar dan nilai keterbacaannya di atas latar yang berubah-ubah.",
         notes: {
           "price-1":
             "Ikuti sorotan kata aktif sepanjang satu kalimat penuh. Nilai teks pada lebar tampilan ponsel yang ditampilkan daripada memperbesar pemutar agar font kecil tampak terbaca.",
@@ -800,8 +800,8 @@ export const idGuideBundle: TranslatedGuideBundle = {
         },
       },
       editorFigure: {
-        ariaLabel: "Buka tangkapan layar penuh editor SupoClip",
-        alt: "Editor subtitle SupoClip yang menampilkan kontrol gaya, transkrip per kata, dan pratinjau area aman",
+        ariaLabel: "Buka tangkapan layar penuh editor Dolly Clip",
+        alt: "Editor subtitle Dolly Clip yang menampilkan kontrol gaya, transkrip per kata, dan pratinjau area aman",
         caption:
           "Tangkapan layar editor dengan video contoh. Kontrol subtitle dan transkrip berada di samping pratinjau; buka gambar untuk melihatnya dalam ukuran penuh.",
       },

@@ -13,7 +13,7 @@ const FAQS: ArticleFaq[] = [
   {
     question: "What is the best free alternative to OpusClip?",
     answer:
-      "It depends on what \"free\" has to mean for you. For the most hosted minutes without paying, Reap and Quso give an hour or more a month, with a watermark and 720p exports. For no watermark, no minute cap and full control, self-host an open-source clipper such as SupoClip or OpenShorts on your own computer.",
+      "It depends on what \"free\" has to mean for you. For the most hosted minutes without paying, Reap and Quso give an hour or more a month, with a watermark and 720p exports. For no watermark, no minute cap and full control, self-host an open-source clipper such as Dolly Clip or OpenShorts on your own computer.",
   },
   {
     question: "Is there a free OpusClip alternative with no watermark?",
@@ -21,14 +21,14 @@ const FAQS: ArticleFaq[] = [
       "Among hosted tools, most free plans we checked add a watermark, keep exports at 720p, or both. YouTube Studio's built-in Shorts tool doesn't add one, but it only works on your own uploads and doesn't reframe. Self-hosted open-source clippers never add a watermark, because you run the renderer yourself.",
   },
   {
-    question: "Does SupoClip have a free plan?",
+    question: "Does Dolly Clip have a free plan?",
     answer:
-      "Hosted SupoClip doesn't. Processing needs a Pro or Creator plan. The source code is free to self-host for noncommercial use and for individual creators, including monetized channels; you pay for your own computer and any AI services you choose.",
+      "Hosted Dolly Clip doesn't. Processing needs a Pro or Creator plan. The source code is free to self-host for noncommercial use and for individual creators, including monetized channels; you pay for your own computer and any AI services you choose.",
   },
   {
     question: "Can I use a free clipper for client work?",
     answer:
-      "Check each license and plan. MIT-licensed projects like OpenShorts and FunClip allow commercial use. SupoClip's source license doesn't cover companies, agencies or client work without written permission. Hosted free plans usually allow commercial use but carry the vendor's watermark.",
+      "Check each license and plan. MIT-licensed projects like OpenShorts and FunClip allow commercial use. Dolly Clip's source license doesn't cover companies, agencies or client work without written permission. Hosted free plans usually allow commercial use but carry the vendor's watermark.",
   },
   {
     question: "Do free AI clippers make worse clips than OpusClip?",
@@ -56,7 +56,7 @@ export function FreeOpusClipAlternativesArticle({ post }: { post: BlogPost }) {
       faqs={FAQS}
       cta={{
         title: "Run a clipper with no plan limits",
-        body: "Self-host SupoClip with Docker for free as an individual creator, or let us run it for you on a hosted plan.",
+        body: "Self-host Dolly Clip with Docker for free as an individual creator, or let us run it for you on a hosted plan.",
         label: "Read the self-hosting guide",
         href: SELF_HOSTING_GUIDE_HREF,
       }}
@@ -69,7 +69,7 @@ export function FreeOpusClipAlternativesArticle({ post }: { post: BlogPost }) {
       </p>
       <p>
         We checked the pricing and help pages of every tool below on {FREE_ALTERNATIVES_CHECKED}, and read the
-        GitHub repositories of the open-source ones. We build SupoClip, so it&apos;s on this list, and we say plainly
+        GitHub repositories of the open-source ones. We build Dolly Clip, so it&apos;s on this list, and we say plainly
         where it isn&apos;t free. We didn&apos;t run a controlled quality test, so nothing here ranks whose clips are
         &ldquo;best&rdquo;; this is about what each free option actually gives you.
       </p>
@@ -89,7 +89,7 @@ export function FreeOpusClipAlternativesArticle({ post }: { post: BlogPost }) {
           </li>
           <li>
             <strong>No watermark, no minute cap:</strong> a self-hosted open-source clipper.{" "}
-            <Link href="/open-source-video-clipper">SupoClip</Link> gives you a full browser app with an editor;{" "}
+            <Link href="/open-source-video-clipper">Dolly Clip</Link> gives you a full browser app with an editor;{" "}
             <a href={S.openshorts.repo}>OpenShorts</a> is MIT-licensed and fully free for commercial use. Both need
             your own computer and some setup.
           </li>
@@ -157,8 +157,8 @@ export function FreeOpusClipAlternativesArticle({ post }: { post: BlogPost }) {
           has no free plan: you can run one video and preview the clips, but downloading them needs a subscription.
         </p>
         <p>
-          We compare those three with SupoClip on features, pricing and workflow in{" "}
-          <Link href="/blog/supoclip-vs-opusclip-klap-vizard">SupoClip vs OpusClip vs Klap vs Vizard</Link>.
+          We compare those three with Dolly Clip on features, pricing and workflow in{" "}
+          <Link href="/blog/supoclip-vs-opusclip-klap-vizard">Dolly Clip vs OpusClip vs Klap vs Vizard</Link>.
         </p>
 
         <h3>Reap: the most generous free minutes</h3>
@@ -225,7 +225,7 @@ export function FreeOpusClipAlternativesArticle({ post }: { post: BlogPost }) {
           headers={["Project", "What you get", "License", "Needs"]}
           minWidth={720}
           rows={[
-            [<a key="supoclip" href={S.supoclip.repo}>SupoClip</a>, "Browser app: clip picks with scores, 9:16 face tracking, word-synced captions, full editor, publishing to YouTube and TikTok", "Noncommercial source license; individual creators may monetize", "Docker; AssemblyAI or local Whisper; any major LLM or local Ollama"],
+            [<a key="supoclip" href={S.supoclip.repo}>Dolly Clip</a>, "Browser app: clip picks with scores, 9:16 face tracking, word-synced captions, full editor, publishing to YouTube and TikTok", "Noncommercial source license; individual creators may monetize", "Docker; AssemblyAI or local Whisper; any major LLM or local Ollama"],
             [<a key="openshorts" href={S.openshorts.repo}>OpenShorts</a>, "Web dashboard, CLI, API and MCP: 3 to 15 clips per video, word-level captions, face-tracked 9:16 and split-screen", "MIT", "Docker; Gemini key or a local LLM; GPU optional"],
             [<a key="funclip" href={S.funclip.repo}>FunClip</a>, "Local web UI: transcribe, clip by text or speaker, optional LLM picks, burned subtitles. No 9:16 reframing", "MIT", "Python and PyTorch; Chinese by default, English with a flag"],
             [<a key="aiyt" href={S.aiShorts.repo}>AI-Youtube-Shorts-Generator</a>, "Command line: Whisper, LLM ranking, vertical crop with face tracking", "MIT", "ffmpeg plus an OpenAI or Gemini key (or a paid API in default mode)"],
@@ -234,9 +234,9 @@ export function FreeOpusClipAlternativesArticle({ post }: { post: BlogPost }) {
           ]}
         />
 
-        <h3>SupoClip: a complete clipping app you can host yourself</h3>
+        <h3>Dolly Clip: a complete clipping app you can host yourself</h3>
         <p>
-          SupoClip is our project, and the closest thing on this list to OpusClip&apos;s full workflow. Paste a
+          Dolly Clip is our project, and the closest thing on this list to OpusClip&apos;s full workflow. Paste a
           YouTube, Twitch or Kick link or upload a file; it transcribes the video, proposes moments with hook,
           engagement, value and shareability scores, reframes them to 9:16 around faces, and adds word-synced
           captions. You then trim, fix captions and framing in an editor, and export or publish. Rendered clips have
@@ -248,7 +248,7 @@ export function FreeOpusClipAlternativesArticle({ post }: { post: BlogPost }) {
           you, an MIT project like OpenShorts is the cleaner free option. You can run it fully locally with Whisper
           and Ollama, or plug in hosted AI. The <Link href={SELF_HOSTING_GUIDE_HREF}>Docker guide</Link> covers setup,
           and <Link href="/blog/best-free-opusclip-alternative">what self-hosting really costs</Link> covers the
-          bill. If you&apos;d rather not run it, hosted SupoClip starts at ${pro.priceMonthly} a month; there is no
+          bill. If you&apos;d rather not run it, hosted Dolly Clip starts at ${pro.priceMonthly} a month; there is no
           free hosted plan.
         </p>
 
@@ -281,9 +281,9 @@ export function FreeOpusClipAlternativesArticle({ post }: { post: BlogPost }) {
           rows={[
             ["Want to try AI clipping on one video", "Reap or Quso", "The most free hosted minutes, no setup"],
             ["Only post on YouTube", "YouTube Studio", "Free, no watermark, already where your videos are"],
-            ["Clip every week and hate watermarks", "SupoClip or OpenShorts, self-hosted", "No minute cap and no watermark"],
+            ["Clip every week and hate watermarks", "Dolly Clip or OpenShorts, self-hosted", "No minute cap and no watermark"],
             ["Do client or agency work for free", "OpenShorts or FunClip", "MIT licenses allow commercial use"],
-            ["Clip gaming streams", "Eklipse, Spikes Studio, or SupoClip", "Twitch and Kick VOD input"],
+            ["Clip gaming streams", "Eklipse, Spikes Studio, or Dolly Clip", "Twitch and Kick VOD input"],
             ["Want to build your own pipeline", "Clips AI or FunClip", "Library and CLI building blocks"],
           ]}
         />
@@ -310,7 +310,7 @@ export function FreeOpusClipAlternativesArticle({ post }: { post: BlogPost }) {
         </ol>
         <p>
           <Link href="/blog/find-best-moments-in-video">How to find the best moments in a long video</Link> has a
-          checklist for judging what the AI picked, and the <Link href="/demo">SupoClip demo</Link> shows real output
+          checklist for judging what the AI picked, and the <Link href="/demo">Dolly Clip demo</Link> shows real output
           next to its source.
         </p>
       </section>
@@ -320,11 +320,11 @@ export function FreeOpusClipAlternativesArticle({ post }: { post: BlogPost }) {
         <ul>
           <li>Pricing and plan pages: <a href={S.opusclip.pricing}>OpusClip</a>, <a href={S.klap.pricing}>Klap</a>, <a href={S.vizard.pricing}>Vizard</a>, <a href={S.reap.pricing}>Reap</a>, <a href={S.quso.pricing}>Quso</a>, <a href={S.choppity.pricing}>Choppity</a>, <a href={S.twoShort.pricing}>2short.ai</a>, <a href={S.spikes.pricing}>Spikes Studio</a>, <a href={S.kapwing.pricing}>Kapwing</a>, <a href={S.descript.pricing}>Descript</a>, <a href={S.riverside.pricing}>Riverside</a>, <a href={S.eklipse.pricing}>Eklipse</a>, <a href={S.munch.pricing}>Munch Studio</a>, <a href={S.submagic.pricing}>Submagic</a></li>
           <li>Feature pages: <a href={S.capcut.longToShorts}>CapCut long video to shorts</a>, <a href={S.youtube.clips}>YouTube Help: clips and Shorts</a>, <a href={S.eklipse.limits}>Eklipse free vs premium</a>, <a href={S.kapwing.clipMaker}>Kapwing Clip Maker</a>, <a href={S.riverside.magicClips}>Riverside Magic Clips</a>, <a href={S.clipchamp.compare}>Clipchamp feature comparison</a></li>
-          <li>Repositories: <a href={S.supoclip.repo}>SupoClip</a>, <a href={S.openshorts.repo}>OpenShorts</a>, <a href={S.funclip.repo}>FunClip</a>, <a href={S.aiShorts.repo}>AI-Youtube-Shorts-Generator</a>, <a href={S.viralCutter.repo}>ViralCutter</a>, <a href={S.clipsai.repo}>Clips AI</a></li>
+          <li>Repositories: <a href={S.supoclip.repo}>Dolly Clip</a>, <a href={S.openshorts.repo}>OpenShorts</a>, <a href={S.funclip.repo}>FunClip</a>, <a href={S.aiShorts.repo}>AI-Youtube-Shorts-Generator</a>, <a href={S.viralCutter.repo}>ViralCutter</a>, <a href={S.clipsai.repo}>Clips AI</a></li>
         </ul>
         <p>
           Checked {FREE_ALTERNATIVES_CHECKED}. Free plans change often; if a number here is out of date, the
-          vendor&apos;s page wins. We build SupoClip.
+          vendor&apos;s page wins. We build Dolly Clip.
         </p>
       </section>
     </ArticleShell>

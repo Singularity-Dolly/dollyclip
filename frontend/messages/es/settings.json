@@ -4,11 +4,13 @@
   "about": {
     "title": "Acerca de",
     "credit": "Basado en SupoClip.",
-    "repository": "Repositorio original"
+    "repository": "Repositorio original",
+    "website": "Sitio web oficial",
+    "fork": "Código fuente de Dolly Clip"
   },
   "title": "Ajustes",
   "intro": "Valores predeterminados para las nuevas generaciones, las notificaciones y tu plan.",
-  "languageDescription": "El idioma de SupoClip.",
+  "languageDescription": "El idioma de Dolly Clip.",
   "signInRequired": {
     "title": "Necesitas iniciar sesión",
     "body": "Inicia sesión para ver tus ajustes",
@@ -90,7 +92,7 @@
       "reasonRequired": "Escribe un motivo breve para continuar.",
       "characters": "{count}/{limit}",
       "offerTitle": "Antes de irte",
-      "offerBody": "Una opción que se ajusta a cómo usas SupoClip. No cambia nada a menos que la confirmes en Stripe.",
+      "offerBody": "Una opción que se ajusta a cómo usas Dolly Clip. No cambia nada a menos que la confirmes en Stripe.",
       "offerNote": "Revisar abre Stripe en esta pestaña. No cancela nada.",
       "confirmTitle": "Confirmar cancelación",
       "confirmBody": "Esto es lo que pasa al cancelar.",
@@ -125,7 +127,7 @@
     "socialTitle": "Cuentas sociales",
     "socialDescription": "Conecta YouTube, TikTok e Instagram para publicar clips y ver el rendimiento",
     "creatorTitle": "Programa de creadores",
-    "creatorDescription": "Haz videos sobre SupoClip, obtén Pro gratis y un código para tu audiencia",
+    "creatorDescription": "Haz videos sobre Dolly Clip, obtén Pro gratis y un código para tu audiencia",
     "teamTitle": "Equipo y espacios de trabajo",
     "teamDescription": "Comparte horas de video mensuales, gestiona puestos e invita editores a un espacio conjunto"
   },
@@ -148,7 +150,7 @@
   },
   "apiKeys": {
     "title": "Agentes y API",
-    "intro": "Deja que Claude, Cursor y otros agentes de IA recorten videos por ti con el <brand>servidor MCP de SupoClip</brand>, o llama a la API REST desde tu código. Trata las claves como contraseñas: dan acceso total a tu cuenta.",
+    "intro": "Deja que Claude, Cursor y otros agentes de IA recorten videos por ti con el <brand>servidor MCP de Dolly Clip</brand>, o llama a la API REST desde tu código. Trata las claves como contraseñas: dan acceso total a tu cuenta.",
     "docsMcp": "Docs de MCP",
     "docsRest": "Docs de la API REST",
     "keysTitle": "Claves de API",
@@ -198,7 +200,7 @@
     },
     "assistants": {
       "title": "Conecta Claude, ChatGPT o Grok",
-      "intro": "Sin clave de API que copiar: añade SupoClip como conector personalizado en el asistente, inicia sesión en SupoClip y permite el acceso. El asistente recibe su propia clave, que aparece en Claves de API.",
+      "intro": "Sin clave de API que copiar: añade Dolly Clip como conector personalizado en el asistente, inicia sesión en Dolly Clip y permite el acceso. El asistente recibe su propia clave, que aparece en Claves de API.",
       "urlLabel": "URL del servidor",
       "pick": "Elige un asistente",
       "open": "Abrir {name}",
@@ -208,9 +210,9 @@
       "claude": {
         "steps": {
           "1": "En Claude, abre <b>Customize › Connectors</b>, selecciona <b>Add</b> y luego <b>Add custom connector</b>.",
-          "2": "Llámalo SupoClip, pega la URL del servidor y haz clic en <b>Continue</b>.",
+          "2": "Llámalo Dolly Clip, pega la URL del servidor y haz clic en <b>Continue</b>.",
           "3": "Mantén los ajustes de inicio de sesión que Claude marca como <b>Detected</b>. Si pregunta cómo se identifica Claude, elige <b>Register automatically</b>. Haz clic en <b>Add</b>.",
-          "4": "Haz clic en <b>Connect</b>, inicia sesión en SupoClip y selecciona <b>Allow</b>."
+          "4": "Haz clic en <b>Connect</b>, inicia sesión en Dolly Clip y selecciona <b>Allow</b>."
         },
         "availability": "Anthropic admite conectores personalizados en Free (un conector), Pro, Max, Ultra, Team y Enterprise. En Team y Enterprise, un Owner lo añade en Organization settings › Connectors y luego cada miembro hace clic en Connect.",
         "code": "Claude Code: ejecuta estos comandos en una terminal e inicia sesión cuando se abra el navegador.",
@@ -219,9 +221,9 @@
       "chatgpt": {
         "steps": {
           "1": "En ChatGPT web, abre <b>Plugins</b>, selecciona <b>+</b> y luego <b>Add custom MCP server</b>.",
-          "2": "Llámalo SupoClip y pega la URL del servidor en <b>Connection</b>.",
+          "2": "Llámalo Dolly Clip y pega la URL del servidor en <b>Connection</b>.",
           "3": "Elige <b>OAuth</b> como autenticación, acepta el aviso de riesgo y selecciona <b>Create as a plugin</b>.",
-          "4": "Instala el plugin, inicia sesión en SupoClip y selecciona <b>Allow</b>. ChatGPT te pide confirmar cada acción que crea o cambia clips."
+          "4": "Instala el plugin, inicia sesión en Dolly Clip y selecciona <b>Allow</b>. ChatGPT te pide confirmar cada acción que crea o cambia clips."
         },
         "availability": "OpenAI ofrece servidores MCP personalizados en ChatGPT web para Business, Enterprise y Edu; en Business los añaden administradores y propietarios. Las cuentas Pro solo tienen herramientas de lectura: ChatGPT puede listar tus clips, pero no crear nuevos. OpenAI no lo documenta para otros planes."
       },
@@ -229,7 +231,7 @@
         "steps": {
           "1": "En grok.com, abre <b>Connectors</b>, selecciona <b>New Connector</b> y luego <b>Custom</b>.",
           "2": "Pega la URL del servidor.",
-          "3": "Completa el inicio de sesión: entra en SupoClip y selecciona <b>Allow</b>."
+          "3": "Completa el inicio de sesión: entra en Dolly Clip y selecciona <b>Allow</b>."
         },
         "availability": "Según xAI, los conectores están disponibles para todos los usuarios de Grok; en Business y Enterprise un administrador añade antes el conector en la consola de xAI. xAI no documenta qué métodos de inicio de sesión admiten los conectores personalizados, así que este flujo no está confirmado para Grok. Si falla, conecta otro asistente o usa una clave de API abajo."
       }
@@ -237,7 +239,7 @@
   },
   "creator": {
     "title": "Programa de creadores",
-    "intro": "¿Haces videos sobre SupoClip? Consigue tu propio código: tu audiencia obtiene <em>un 20 % de descuento en sus primeros 3 meses</em>, tú recibes SupoClip Pro gratis, y los creadores en EE. UU., Reino Unido, Canadá, Suiza y Europa ganan <em>el {percent} % de lo que paga su audiencia durante {months} meses</em>.",
+    "intro": "¿Haces videos sobre Dolly Clip? Consigue tu propio código: tu audiencia obtiene <em>un 20 % de descuento en sus primeros 3 meses</em>, tú recibes Dolly Clip Pro gratis, y los creadores en EE. UU., Reino Unido, Canadá, Suiza y Europa ganan <em>el {percent} % de lo que paga su audiencia durante {months} meses</em>.",
     "howItWorks": "Cómo funciona",
     "signIn": "Crea una cuenta gratis o inicia sesión para postularte al programa de creadores.",
     "createAccount": "Crear cuenta",
@@ -288,14 +290,14 @@
     "countryHint": "La comisión se paga a creadores en EE. UU., Reino Unido, Canadá, Suiza y Europa. Los creadores de otros lugares reciben Pro gratis y un código para su audiencia.",
     "profileLabel": "Enlace del perfil",
     "profilePlaceholder": "https://www.tiktok.com/@you",
-    "videoLabel": "Un video que hiciste sobre SupoClip",
+    "videoLabel": "Un video que hiciste sobre Dolly Clip",
     "optional": "(opcional)",
     "videoPlaceholder": "https://",
-    "planLabel": "¿Cómo vas a promover SupoClip?",
+    "planLabel": "¿Cómo vas a promover Dolly Clip?",
     "termsTitle": "Términos del programa",
     "termCommission": "Los creadores en EE. UU., Reino Unido, Canadá, Suiza y Europa ganan el {percent} % de lo que pagan en la web los clientes que usan su código, durante sus primeros {months} meses. La comisión se retiene {days} días y se descuenta si un pago se reembolsa o tiene contracargo.",
     "termSponsored": "Marca las publicaciones patrocinadas (por ejemplo #ad).",
-    "termAds": "No hagas anuncios con el nombre SupoClip ni publiques tu código en sitios de cupones u ofertas.",
+    "termAds": "No hagas anuncios con el nombre Dolly Clip ni publiques tu código en sitios de cupones u ofertas.",
     "termOwn": "No uses tu propio código.",
     "termTax": "Los pagos se hacen con Stripe, que verifica tu identidad. Tú eres responsable de los impuestos sobre lo que ganes.",
     "termEnd": "Podemos terminar el programa o dar de baja a un creador en cualquier momento.",

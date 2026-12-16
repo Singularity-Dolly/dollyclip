@@ -1,7 +1,7 @@
 """The agent home screen: conversations, turns, approvals and the live event stream.
 
 Session auth only (the signed headers the web app sends): an API key drives
-SupoClip through the REST API or MCP, not through this chat.
+Dolly Clip through the REST API or MCP, not through this chat.
 """
 
 from __future__ import annotations

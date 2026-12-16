@@ -1,7 +1,7 @@
 {
   "intro": {
-    "hello": "Hey {name}! I'm SupoClip's Agent!",
-    "helloNoName": "Hey! I'm SupoClip's Agent!",
+    "hello": "Hey {name}! I'm Dolly Clip's Agent!",
+    "helloNoName": "Hey! I'm Dolly Clip's Agent!",
     "pitch": "I turn long videos into short clips people actually watch. Let's get your first ones made.",
     "pitchFree": "I turn long videos into short clips people actually watch. Your first one's on me, no card needed.",
     "askMakes": "So, what do you make?",
@@ -127,8 +127,8 @@
     "analytics": "Views and what's working, so your next clips land even better.",
     "settingsTitle": "Your defaults",
     "settings": "Pick your caption style once and every new clip uses it.",
-    "assistantsTitle": "SupoClip in other apps",
-    "assistants": "Connect Claude, ChatGPT or Cursor and make clips without opening SupoClip.",
+    "assistantsTitle": "Dolly Clip in other apps",
+    "assistants": "Connect Claude, ChatGPT or Cursor and make clips without opening Dolly Clip.",
     "clipsTitle": "Your clips",
     "clips": "The number on each clip is its score: the higher, the more likely it travels. Open one to watch, download or polish it.",
     "studioTitle": "The studio",

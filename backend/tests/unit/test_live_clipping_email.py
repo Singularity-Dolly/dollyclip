@@ -62,7 +62,7 @@ def test_app_store_pro_gets_no_stripe_offer_and_is_pointed_at_the_app():
     body = content.html + content.text
     for claim in ("$14.99", "$24.99", "40%", "Black Friday", "Dec 6", "December 6", "discount", "checkout", "Stripe"):
         assert claim not in body and claim not in content.subject
-    assert "App Store" in content.text and "upgrade to Creator in the SupoClip app" in content.text
+    assert "App Store" in content.text and "upgrade to Creator in the Dolly Clip app" in content.text
     assert "https://apps.apple.com/us/app/supoclip/id6784760040" in content.html
     assert "/settings" not in body
     assert "1,500 minutes a month instead of 600" in content.text

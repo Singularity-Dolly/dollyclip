@@ -35,13 +35,13 @@ describe("client-messages", () => {
   it("merges route-scoped namespaces onto parent client messages without dropping core keys", () => {
     render(
       <NextIntlClientProvider locale="en" messages={{ common: { cancel: "Cancel" } }}>
-        <MergeIntlMessages locale="en" messages={{ share: { brand: "SupoClip" } }}>
+        <MergeIntlMessages locale="en" messages={{ share: { brand: "Dolly Clip" } }}>
           <Probe />
         </MergeIntlMessages>
       </NextIntlClientProvider>,
     );
 
     expect(screen.getByTestId("core")).toHaveTextContent("Cancel");
-    expect(screen.getByTestId("extra")).toHaveTextContent("SupoClip");
+    expect(screen.getByTestId("extra")).toHaveTextContent("Dolly Clip");
   });
 });

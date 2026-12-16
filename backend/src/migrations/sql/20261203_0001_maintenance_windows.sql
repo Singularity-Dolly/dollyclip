@@ -24,7 +24,7 @@ INSERT INTO "maintenance_windows" ("id", "title", "description", "starts_at", "e
 VALUES (
     'server-updates-2026-12-06',
     'Scheduled maintenance: server updates',
-    'SupoClip will be briefly unavailable while we update our servers. Clips that are already rendering finish first. Videos you submit during the window may take longer than usual to start.',
+    'Dolly Clip will be briefly unavailable while we update our servers. Clips that are already rendering finish first. Videos you submit during the window may take longer than usual to start.',
     '2026-12-06T15:00:00Z',
     '2026-12-06T16:00:00Z',
     true,

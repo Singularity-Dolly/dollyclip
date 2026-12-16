@@ -4,7 +4,7 @@ import { server } from "@/test/setup";
 import { MaintenanceBanner } from "./maintenance-banner";
 
 const sunday = {
-  id: "server-updates", title: "Server updates", description: "SupoClip will be briefly unavailable while we update our servers.",
+  id: "server-updates", title: "Server updates", description: "Dolly Clip will be briefly unavailable while we update our servers.",
   startsAt: "2026-12-06T15:00:00Z", endsAt: "2026-12-06T16:00:00Z",
 };
 

@@ -3,7 +3,7 @@
 Raw content blocks hold context blocks, thinking and tool plumbing the person
 never sees. This turns them into a short list of items: what the person said,
 what the agent said, each step it took (with its card), and notices from
-SupoClip (a project finished).
+Dolly Clip (a project finished).
 """
 
 from __future__ import annotations

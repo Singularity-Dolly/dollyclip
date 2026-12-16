@@ -1,9 +1,9 @@
 /**
- * Chat assistants that can add the hosted SupoClip MCP server as a connector.
+ * Chat assistants that can add the hosted Dolly Clip MCP server as a connector.
  *
  * Every link here comes from the provider's own documentation (checked 2026-11-15) and opens
  * the provider's own connector page. None of them can prefill a server URL, so nothing about
- * the user ever goes into one: the user pastes the MCP URL, then signs in on supoclip.com
+ * the user ever goes into one: the user pastes the MCP URL, then signs in on your configured MCP host
  * (OAuth), which creates a revocable key named after the app. No key is copied by hand.
  */
 export type AssistantId = "claude" | "chatgpt" | "grok";
@@ -50,5 +50,5 @@ export const ASSISTANT_CONNECTORS: readonly AssistantConnector[] = [
 
 /** Claude Code signs in with the same OAuth flow when no Authorization header is configured. */
 export function claudeCodeOAuthCommands(url: string) {
-  return `claude mcp add --transport http supoclip ${url}\nclaude mcp login supoclip`;
+  return `claude mcp add --transport http dollyclip ${url}\nclaude mcp login dollyclip`;
 }

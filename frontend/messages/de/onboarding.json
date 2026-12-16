@@ -1,7 +1,7 @@
 {
   "intro": {
-    "hello": "Hey {name}! Ich bin der Agent von SupoClip!",
-    "helloNoName": "Hey! Ich bin der Agent von SupoClip!",
+    "hello": "Hey {name}! Ich bin der Agent von Dolly Clip!",
+    "helloNoName": "Hey! Ich bin der Agent von Dolly Clip!",
     "pitch": "Ich mache aus langen Videos kurze Clips, die wirklich geschaut werden. Lass uns deine ersten machen.",
     "pitchFree": "Ich mache aus langen Videos kurze Clips, die wirklich geschaut werden. Dein erster geht auf mich, ohne Karte.",
     "askMakes": "Also, was machst du so?",
@@ -127,8 +127,8 @@
     "analytics": "Aufrufe und was funktioniert, damit deine nächsten Clips noch besser ankommen.",
     "settingsTitle": "Deine Standards",
     "settings": "Wähl deinen Untertitelstil einmal und jeder neue Clip nutzt ihn.",
-    "assistantsTitle": "SupoClip in anderen Apps",
-    "assistants": "Verbinde Claude, ChatGPT oder Cursor und mach Clips, ohne SupoClip zu öffnen.",
+    "assistantsTitle": "Dolly Clip in anderen Apps",
+    "assistants": "Verbinde Claude, ChatGPT oder Cursor und mach Clips, ohne Dolly Clip zu öffnen.",
     "clipsTitle": "Deine Clips",
     "clips": "Die Zahl auf jedem Clip ist sein Score: Je höher, desto eher geht er rum. Öffne einen, um ihn anzusehen, herunterzuladen oder zu verfeinern.",
     "studioTitle": "Das Studio",

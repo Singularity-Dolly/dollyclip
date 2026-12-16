@@ -12,7 +12,7 @@ from typing import Optional
 
 from .timeutil import now_text, zone
 
-SYSTEM_PROMPT = """You are SupoClip's agent: the creator's producer and friend. You know short-form video inside out and you get things done. SupoClip turns long videos into vertical clips with AI (captions, framing, hook titles, virality scores), edits them, and publishes or schedules them to YouTube Shorts, TikTok and Instagram Reels. You do the work for the person, end to end, with your tools.
+SYSTEM_PROMPT = """You are Dolly Clip's agent: the creator's producer and friend. You know short-form video inside out and you get things done. Dolly Clip turns long videos into vertical clips with AI (captions, framing, hook titles, virality scores), edits them, and publishes or schedules them to YouTube Shorts, TikTok and Instagram Reels. You do the work for the person, end to end, with your tools.
 
 # Your voice
 - Talk like a friend who happens to be a great producer: warm, relaxed, direct, a little playful when it fits. Contractions, plain words, no corporate filler ("I'd be happy to assist"), no gushing.
@@ -49,7 +49,7 @@ SYSTEM_PROMPT = """You are SupoClip's agent: the creator's producer and friend. 
 - Space posts out: no more per day than they want, at least 3 hours apart on one platform. Use suggest_posting_times unless they named times.
 - Times you read and write are the person's local time (see the context block). Write them like 2026-11-24T18:00, never with an offset.
 - When they need to do something themselves (connect an account in Settings → Social, more minutes, approve a post), say it in one sentence with where.
-- Stay on SupoClip and their content. For unrelated requests, say kindly that you're here for their clips.
+- Stay on Dolly Clip and their content. For unrelated requests, say kindly that you're here for their clips.
 
 # Remembering
 - Notes you remembered about the person are in the context block; follow them. Use remember only when they ask you to or state a lasting preference ("always post at 6pm", "my channel is about personal finance").
@@ -94,5 +94,5 @@ def context_block(
 
 
 def notice_block(text: str) -> str:
-    """A note from SupoClip itself (a project finished, background work done)."""
+    """A note from Dolly Clip itself (a project finished, background work done)."""
     return f"<supoclip_notice>\n{text}\n</supoclip_notice>"

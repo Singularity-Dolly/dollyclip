@@ -34,25 +34,25 @@ class PasswordResetEmailService:
         )
 
         return EmailContent(
-            subject="Reset your SupoClip password",
+            subject="Reset your Dolly Clip password",
             html=(
                 f"<p>Hi {escape(first_name)},</p>"
-                "<p>We received a request to reset the password for your SupoClip account.</p>"
+                "<p>We received a request to reset the password for your Dolly Clip account.</p>"
                 + email_button(reset_url, "Reset your password")
                 + "<p>Button not working? Copy this link into your browser:<br>"
                 f'<a href="{escape(reset_url, quote=True)}">{escape(reset_url)}</a></p>'
                 + footer_html
                 + "<p>If you did not request a password reset, "
                 "you can ignore this email; your password will not change.</p>"
-                "<p>Team SupoClip</p>"
+                "<p>Team Dolly Clip</p>"
             ),
             text=(
                 f"Hi {first_name},\n\n"
-                "We received a request to reset the password for your SupoClip account.\n\n"
+                "We received a request to reset the password for your Dolly Clip account.\n\n"
                 f"Reset your password: {reset_url}\n\n"
                 f"{footer_text}\n\n"
                 "If you did not request a password reset, "
                 "you can ignore this email; your password will not change.\n\n"
-                "Team SupoClip"
+                "Team Dolly Clip"
             ),
         )

@@ -96,10 +96,10 @@ describe("/api/billing/checkout", () => {
       expect.objectContaining({
         line_items: [{ price: "price_scale", quantity: 1 }],
         metadata: { app: "supoclip", userId: "user-1", plan: "scale", interval: "month" },
-        // The Stripe account is shared with Shiori, so SupoClip's branding rides on the session.
+        // The Stripe account is shared with Shiori, so Dolly Clip's branding rides on the session.
         branding_settings: expect.objectContaining({
-          display_name: "SupoClip",
-          icon: { type: "url", url: "https://www.supoclip.com/logo.png" },
+          display_name: "Dolly Clip",
+          icon: { type: "url", url: "https://dollysetgo.com/logo.svg" },
         }),
       }),
     );

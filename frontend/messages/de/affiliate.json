@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "SupoClip Creator-Programm: {percent} % Provision für {months} Monate",
-    "description": "Mach Videos über SupoClip und verdiene {percent} % von dem, was deine Zuschauer in ihren ersten {months} Monaten zahlen, per Stripe direkt auf dein Bankkonto. Deine Zuschauer bekommen 20 % Rabatt auf ihre ersten 3 Monate."
+    "title": "Dolly Clip Creator-Programm: {percent} % Provision für {months} Monate",
+    "description": "Mach Videos über Dolly Clip und verdiene {percent} % von dem, was deine Zuschauer in ihren ersten {months} Monaten zahlen, per Stripe direkt auf dein Bankkonto. Deine Zuschauer bekommen 20 % Rabatt auf ihre ersten 3 Monate."
   },
   "badge": "Creator-Programm",
   "nav": {
@@ -10,21 +10,21 @@
     "apply": "Bewerben"
   },
   "hero": {
-    "title": "Mach Videos über SupoClip. Verdiene {percent} % für {months} Monate.",
-    "body": "Du postest Shorts, Reels oder TikToks über Clipping, Podcasts oder Creator-Tools? Hol dir deinen eigenen Code. Deine Zuschauer sparen 20 %, du verdienst {percent} % von dem, was sie in ihren ersten {months} Monaten zahlen, und bekommst SupoClip Pro kostenlos, solange du im Programm bist.",
+    "title": "Mach Videos über Dolly Clip. Verdiene {percent} % für {months} Monate.",
+    "body": "Du postest Shorts, Reels oder TikToks über Clipping, Podcasts oder Creator-Tools? Hol dir deinen eigenen Code. Deine Zuschauer sparen 20 %, du verdienst {percent} % von dem, was sie in ihren ersten {months} Monaten zahlen, und bekommst Dolly Clip Pro kostenlos, solange du im Programm bist.",
     "apply": "Jetzt bewerben",
     "noMinimum": "Keine Mindestzahl an Followern."
   },
   "video": {
-    "name": "So funktioniert das SupoClip-Creator-Programm",
-    "description": "Bewirb dich, wähl deinen Code, und dein Publikum bekommt 20% auf die ersten 3 Monate. Freigegebene Creator bekommen SupoClip Pro kostenlos.",
+    "name": "So funktioniert das Dolly Clip-Creator-Programm",
+    "description": "Bewirb dich, wähl deinen Code, und dein Publikum bekommt 20% auf die ersten 3 Monate. Freigegebene Creator bekommen Dolly Clip Pro kostenlos.",
     "aria": "Erklärung zum Creator-Programm: Bewirb dich, wähl deinen Code, und dein Publikum bekommt 20% auf die ersten 3 Monate"
   },
   "offer": {
     "heading": "Was alle bekommen",
     "earnTitle": "Du verdienst {percent} % für {months} Monate",
     "earnDetail": "Von jeder Zahlung der Leute, die mit deinem Code abonnieren, in ihren ersten {months} Monaten. Das sind etwa ${pro} pro Pro-Abonnent und ${creator} pro Creator-Abonnent. Für Creator in den USA, Großbritannien, Kanada, der Schweiz und Europa.",
-    "youTitle": "Du bekommst SupoClip Pro, kostenlos",
+    "youTitle": "Du bekommst Dolly Clip Pro, kostenlos",
     "youDetail": "Pro kostet normalerweise ${price}/Monat und enthält {limit} Stunden Video pro Monat. Freigeschaltete Creator erhalten es kostenlos, solange sie im Programm sind.",
     "youDetailNoLimit": "Pro kostet normalerweise ${price}/Monat. Freigegebene Creator bekommen es kostenlos, solange sie im Programm sind.",
     "audienceTitle": "Dein Publikum bekommt 20% Rabatt",
@@ -54,7 +54,7 @@
   "rules": {
     "heading": "Die Regeln",
     "sponsored": "Kennzeichne gesponserte Posts, zum Beispiel mit #ad.",
-    "ads": "Schalt keine Anzeigen auf den Namen SupoClip und poste deinen Code nicht auf Coupon- oder Deal-Seiten.",
+    "ads": "Schalt keine Anzeigen auf den Namen Dolly Clip und poste deinen Code nicht auf Coupon- oder Deal-Seiten.",
     "ownCode": "Nutze nicht deinen eigenen Code.",
     "incentive": "Bezahl oder belohn niemanden dafür, sich mit deinem Code anzumelden.",
     "end": "Wir können das Programm beenden oder einen Creator jederzeit entfernen."
@@ -71,7 +71,7 @@
     },
     "where": {
       "question": "Kann ich dort, wo ich wohne, Provision verdienen?",
-      "answer": "Provision gibt es für Creator, die in den USA, Großbritannien, Kanada, der Schweiz oder Europa wohnen, weil Stripe sie nur dorthin auszahlen kann. Creator anderswo können trotzdem mitmachen: Du bekommst SupoClip Pro kostenlos und einen Code, mit dem deine Zuschauer 20 % sparen."
+      "answer": "Provision gibt es für Creator, die in den USA, Großbritannien, Kanada, der Schweiz oder Europa wohnen, weil Stripe sie nur dorthin auszahlen kann. Creator anderswo können trotzdem mitmachen: Du bekommst Dolly Clip Pro kostenlos und einen Code, mit dem deine Zuschauer 20 % sparen."
     },
     "iphone": {
       "question": "Zählen Abos auf dem iPhone?",
@@ -79,7 +79,7 @@
     },
     "followers": {
       "question": "Gibt es eine Mindestzahl an Followern?",
-      "answer": "Nein. Wir schauen darauf, was du postest, nicht nur darauf, wie viele Leute dir folgen. Kleine Creator, die schon Videos über SupoClip machen, passen sehr gut."
+      "answer": "Nein. Wir schauen darauf, was du postest, nicht nur darauf, wie viele Leute dir folgen. Kleine Creator, die schon Videos über Dolly Clip machen, passen sehr gut."
     },
     "audience": {
       "question": "Was bekommt mein Publikum?",
@@ -94,12 +94,12 @@
       "answer": "Du bekommst eine E-Mail, mit einer Notiz von uns, wenn es etwas Konkretes gibt. Du kannst dich nach 30 Tagen erneut bewerben."
     },
     "account": {
-      "question": "Brauche ich ein SupoClip-Konto?",
+      "question": "Brauche ich ein Dolly Clip-Konto?",
       "answer": "Ja. Das Programm hängt an deinem Konto, also erstellst du vorher ein kostenloses (oder meldest dich an)."
     }
   },
   "cta": {
-    "title": "Postest du schon über SupoClip?",
-    "body": "Bewirb dich mit einem Link zu deinem Profil und wähl deinen Code. Wenn du schon ein Video über SupoClip gemacht hast, füg es hinzu."
+    "title": "Postest du schon über Dolly Clip?",
+    "body": "Bewirb dich mit einem Link zu deinem Profil und wähl deinen Code. Wenn du schon ein Video über Dolly Clip gemacht hast, füg es hinzu."
   }
 }

@@ -49,9 +49,9 @@ const FAQS: ArticleFaq[] = [
       "Market rates generally run $300–$1,000/month for entry-level freelance packages (around 10–20 clips a month), $1,000–$3,000/month for dedicated retainers delivering 20–90 finished clips with moment selection and captions, and $1,500–$6,500+/month for full-service podcast post-production and multi-platform publishing.",
   },
   {
-    question: "Can I self-host SupoClip for free if I am clipping for Whop campaigns?",
+    question: "Can I self-host Dolly Clip for free if I am clipping for Whop campaigns?",
     answer:
-      "Yes, if you are an individual creator posting to your own channels under an Authorized Clipping Campaign—SupoClip's Noncommercial Source License explicitly covers that under Permitted Monetized Use. If you clip for paying clients, manage someone else's channels, or run a clipping agency, use hosted SupoClip (Pro, Creator, or Team) or request written commercial permission.",
+      "Yes, if you are an individual creator posting to your own channels under an Authorized Clipping Campaign—Dolly Clip's Noncommercial Source License explicitly covers that under Permitted Monetized Use. If you clip for paying clients, manage someone else's channels, or run a clipping agency, use hosted Dolly Clip (Pro, Creator, or Team) or request written commercial permission.",
   },
 ];
 
@@ -73,8 +73,8 @@ export function MakeMoneyClippingArticle({ post }: { post: BlogPost }) {
       faqs={FAQS}
       cta={{
         title: "Build a repeatable clipping pipeline",
-        body: "Paste a YouTube, Twitch, or Kick link—or upload a podcast recording. Let SupoClip transcribe, shortlist, reframe, and caption without watermarks so you can focus on hooks and distribution.",
-        label: "Start clipping with SupoClip",
+        body: "Paste a YouTube, Twitch, or Kick link—or upload a podcast recording. Let Dolly Clip transcribe, shortlist, reframe, and caption without watermarks so you can focus on hooks and distribution.",
+        label: "Start clipping with Dolly Clip",
       }}
     >
       <figure className="not-prose space-y-3">
@@ -259,7 +259,7 @@ export function MakeMoneyClippingArticle({ post }: { post: BlogPost }) {
       </section>
 
       <section aria-labelledby="workflow" className="space-y-5">
-        <h2 id="workflow">A repeatable clipping workflow (and where SupoClip fits)</h2>
+        <h2 id="workflow">A repeatable clipping workflow (and where Dolly Clip fits)</h2>
         <p>
           Clipping only pays when your turnaround time is fast enough to make the hourly math work, without turning your
           exports into generic AI slop that gets skipped in two seconds. Split the job down the middle: let software
@@ -291,7 +291,7 @@ export function MakeMoneyClippingArticle({ post }: { post: BlogPost }) {
         <h3>3. Fix framing, captions, and safe zones—and never ship a watermark</h3>
         <p>
           Most clipping campaigns instantly reject clips with third-party app watermarks, and automated captions still
-          misspell guest names, brands, and slang. In SupoClip, every export is watermark-free on both hosted and
+          misspell guest names, brands, and slang. In Dolly Clip, every export is watermark-free on both hosted and
           self-hosted installs, face-aware reframing tracks speakers (or stacks a corner webcam above gameplay), and the
           built-in editor lets you fix misheard words, tweak caption styling, and check UI safe zones before rendering.
         </p>
@@ -299,14 +299,14 @@ export function MakeMoneyClippingArticle({ post }: { post: BlogPost }) {
         <figure className="not-prose space-y-3">
           <Image
             src="/blog/supoclip-editor.webp"
-            alt="SupoClip caption editor with style controls, word-level transcript, and vertical safe-area preview"
+            alt="Dolly Clip caption editor with style controls, word-level transcript, and vertical safe-area preview"
             width={1800}
             height={1109}
             sizes="(max-width: 768px) 100vw, 768px"
             className="h-auto w-full rounded-xl border"
           />
           <figcaption className="text-sm leading-6 text-muted-foreground">
-            Inside the SupoClip editor (shown with sample footage): fix misheard names in the word-level transcript,
+            Inside the Dolly Clip editor (shown with sample footage): fix misheard names in the word-level transcript,
             check vertical framing, and keep captions clear of TikTok, Reels, and Shorts overlays.
           </figcaption>
         </figure>
@@ -315,28 +315,28 @@ export function MakeMoneyClippingArticle({ post }: { post: BlogPost }) {
         <p>
           One strong clip is an asset you can distribute across TikTok, YouTube Shorts, and Instagram Reels (as long as
           the campaign allows multi-platform submissions and you upload clean, non-watermarked files to each platform).
-          On hosted SupoClip, you can{" "}
+          On hosted Dolly Clip, you can{" "}
           <Link href="/blog/tiktok-publishing-is-live">publish directly to TikTok and YouTube together</Link> and
           schedule batches ahead on Creator, then download clean 9:16 exports for Reels. Keep a simple spreadsheet:
           campaign, source video, hook style, views at 48 hours, approval status, and net payout.
         </p>
 
-        <h3>A transparent note on SupoClip&apos;s license for clippers</h3>
+        <h3>A transparent note on Dolly Clip&apos;s license for clippers</h3>
         <p>
-          Before you choose between hosted SupoClip and self-hosting, check which bucket you are in under the{" "}
+          Before you choose between hosted Dolly Clip and self-hosting, check which bucket you are in under the{" "}
           <a href={CLIPPING_INCOME_SOURCES.supoclipLicense}>SupoClip Noncommercial Source License</a>:
         </p>
         <ul>
           <li>
             <strong>Solo clippers on Whop / Content Rewards:</strong> Participating as an individual creator in an
             Authorized Clipping Campaign and posting to your own channels is explicitly permitted on a free{" "}
-            <Link href="/blog/self-host-supoclip-docker">self-hosted SupoClip install</Link> (you only pay for your own
+            <Link href="/blog/self-host-supoclip-docker">self-hosted Dolly Clip install</Link> (you only pay for your own
             compute and any cloud transcription/LLM keys, or run local Whisper + Ollama). If you prefer zero setup,
             hosted Pro ($9.99/mo for 10 hours) and Creator ($24.99/mo for 25 hours + scheduling) handle everything.
           </li>
           <li>
             <strong>Freelance client editors and clipping agencies:</strong> Cutting clips for paying clients, managing
-            a client&apos;s channels, or running a multi-editor crew is commercial use. Use a hosted SupoClip plan (Pro,
+            a client&apos;s channels, or running a multi-editor crew is commercial use. Use a hosted Dolly Clip plan (Pro,
             Creator, or Team) or email <code>support@supoclip.com</code> for written commercial self-hosting permission.
           </li>
         </ul>

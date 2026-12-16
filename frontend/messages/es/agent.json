@@ -268,7 +268,7 @@
   },
   "settings": {
     "title": "Pantalla de inicio",
-    "description": "Lo que ves al abrir SupoClip.",
+    "description": "Lo que ves al abrir Dolly Clip.",
     "creatorOnly": "Tu propio productor: dile lo que quieres y recorta, edita, programa y publica. Parte del plan Creator.",
     "agentHint": "Chatea con tu agente para crear, editar y publicar clips",
     "manualHint": "El formulario de creación con todos los ajustes",
@@ -346,15 +346,15 @@
     },
     "welcome": {
       "skip": "Saltar por ahora",
-      "hello": "¡Hola, {name}! ¡Soy el Agent de SupoClip!",
-      "helloNoName": "¡Hola! ¡Soy el Agent de SupoClip!",
+      "hello": "¡Hola, {name}! ¡Soy el Agent de Dolly Clip!",
+      "helloNoName": "¡Hola! ¡Soy el Agent de Dolly Clip!",
       "intro": "Mándame un video largo y dime qué quieres. Encuentro los mejores momentos, los edito, escribo las descripciones y los publico cuando tu audiencia está conectada. ¿Qué quieres hacer primero?",
       "choices": {
         "examples": "Muéstrame ejemplos",
         "abilities": "¿Qué sabes hacer?",
         "start": "Empecemos"
       },
-      "examplesIntro": "Aquí tienes algunos clips que SupoClip sacó de videos largos. Cada uno empezó con un solo enlace.",
+      "examplesIntro": "Aquí tienes algunos clips que Dolly Clip sacó de videos largos. Cada uno empezó con un solo enlace.",
       "examplesOutro": "Cada uno encontró su momento, se encuadró y se subtituló sin que nadie tocara un editor. Los tuyos son los siguientes.",
       "abilitiesIntro": "Dímelo con tus propias palabras. Algunas cosas que me piden:",
       "abilitiesOutro": "Toca una para probarla o escribe la tuya abajo.",

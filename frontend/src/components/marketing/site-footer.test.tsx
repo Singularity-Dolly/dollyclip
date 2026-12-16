@@ -14,7 +14,7 @@ describe("SiteFooter", () => {
       </NextIntlClientProvider>,
     );
 
-    expect(screen.getByText(`SupoClip is operated by ${COMPANY_NAME}.`)).toBeVisible();
+    expect(screen.getByText(`Dolly Clip is operated by ${COMPANY_NAME}.`)).toBeVisible();
     expect(screen.getByText(COMPANY_REGISTERED_ADDRESS)).toBeVisible();
     expect(screen.getByText(COMPANY_PHONE)).toBeVisible();
   });

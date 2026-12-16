@@ -4,7 +4,7 @@ import { getGta6Copy, type Gta6RuleStatus, type GuideLocale } from "@/lib/locali
 
 const STEP_ICONS = [Film, ListChecks, Crop, Scissors, Captions, Download] as const;
 
-/** The six-step workflow: what you decide versus what SupoClip automates. */
+/** The six-step workflow: what you decide versus what Dolly Clip automates. */
 export function WorkflowDiagram({ locale = "en" }: { locale?: GuideLocale }) {
   const copy = getGta6Copy(locale).workflowDiagram;
 

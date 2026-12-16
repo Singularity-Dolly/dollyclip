@@ -36,10 +36,10 @@
   "maybeLater": "Vielleicht später",
   "prorated": "Du bestätigst die Änderung bei Stripe und zahlst nur den anteiligen Unterschied.",
   "cancelAnytime": "Jederzeit kündbar · Sicherer Checkout mit Stripe",
-  "appStore": "Dein Abo läuft über den App Store. Den Plan änderst du in der SupoClip-App für iOS.",
+  "appStore": "Dein Abo läuft über den App Store. Den Plan änderst du in der Dolly Clip-App für iOS.",
   "selfHosted": {
     "title": "Selbst gehostet",
-    "body": "SupoClip läuft auf deinem eigenen Computer, ohne Abo und ohne monatliches Videolimit. Du musst es einrichten und stellst die Hardware und alle kostenpflichtigen KI-Dienste selbst.",
+    "body": "Dolly Clip läuft auf deinem eigenen Computer, ohne Abo und ohne monatliches Videolimit. Du musst es einrichten und stellst die Hardware und alle kostenpflichtigen KI-Dienste selbst.",
     "guide": "Anleitung zum Selbst-Hosten"
   },
   "upgrade": {
@@ -154,7 +154,7 @@
   "manageTeamSeats": "Team & Plätze verwalten",
   "teamAskOwner": "{team} nutzt ein gemeinsames Team-Abo. Bitte den Team-Eigentümer, den Tarif zu starten oder Plätze hinzuzufügen.",
   "gallery": {
-    "regionLabel": "Beispiel-Clips erstellt mit SupoClip",
+    "regionLabel": "Beispiel-Clips erstellt mit Dolly Clip",
     "viewAll": "Mehr Beispiele"
   }
 }

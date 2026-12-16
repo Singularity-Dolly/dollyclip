@@ -1,7 +1,7 @@
 {
   "intro": {
-    "hello": "嗨，{name}！我是 SupoClip 的 Agent！",
-    "helloNoName": "嗨！我是 SupoClip 的 Agent！",
+    "hello": "嗨，{name}！我是 Dolly Clip 的 Agent！",
+    "helloNoName": "嗨！我是 Dolly Clip 的 Agent！",
     "pitch": "我能把长视频变成大家真正会看的短片段。我们来做你的第一批吧。",
     "pitchFree": "我能把长视频变成大家真正会看的短片段。第一个我请客，无需绑卡。",
     "askMakes": "那么，你做什么内容？",
@@ -127,8 +127,8 @@
     "analytics": "查看播放量和有效内容，让下一批片段表现更好。",
     "settingsTitle": "你的默认设置",
     "settings": "选一次字幕样式，之后每个新片段都会使用它。",
-    "assistantsTitle": "在其他应用中使用 SupoClip",
-    "assistants": "连接 Claude、ChatGPT 或 Cursor，无需打开 SupoClip 就能做片段。",
+    "assistantsTitle": "在其他应用中使用 Dolly Clip",
+    "assistants": "连接 Claude、ChatGPT 或 Cursor，无需打开 Dolly Clip 就能做片段。",
     "clipsTitle": "你的片段",
     "clips": "每个片段上的数字是它的得分：越高越容易传播。打开一个即可观看、下载或精修。",
     "studioTitle": "工作室",

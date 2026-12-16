@@ -398,7 +398,7 @@ export function ClippingPipelineDiagram() {
   return (
     <figure className="not-prose space-y-4" aria-labelledby="clipping-pipeline-title">
       <figcaption id="clipping-pipeline-title" className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-        Repeatable clipping workflow · editorial taste stays with you, repetitive prep goes to SupoClip
+        Repeatable clipping workflow · editorial taste stays with you, repetitive prep goes to Dolly Clip
       </figcaption>
       <div role="list" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {PIPELINE_STEPS.map(({ Icon, title, you, app }, index) => (
@@ -416,7 +416,7 @@ export function ClippingPipelineDiagram() {
                 <dd className="mt-0.5 text-foreground">{you}</dd>
               </div>
               <div>
-                <dt className="font-semibold uppercase tracking-wider text-muted-foreground">SupoClip</dt>
+                <dt className="font-semibold uppercase tracking-wider text-muted-foreground">Dolly Clip</dt>
                 <dd className="mt-0.5 text-muted-foreground">{app}</dd>
               </div>
             </dl>
@@ -458,7 +458,7 @@ const STAGES = [
     bullets: [
       "Lock 2–3 recurring clients on $1,000–$2,000/mo retainers",
       "Add view-milestone bonuses or affiliate splits on products their clips sell",
-      "Use a shared workspace (like SupoClip Team) if you hire a second editor",
+      "Use a shared workspace (like Dolly Clip Team) if you hire a second editor",
     ],
   },
 ] as const;

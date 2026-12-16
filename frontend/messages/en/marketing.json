@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "SupoClip – Turn Long Videos into Captioned Shorts & TikToks",
-    "description": "Paste a YouTube, Twitch, or Kick link or upload a video. SupoClip cuts vertical 9:16 clips with speaker tracking, word-by-word captions, and zero watermarks. First clip free.",
+    "title": "Dolly Clip – Turn Long Videos into Captioned Shorts & TikToks",
+    "description": "Paste a YouTube, Twitch, or Kick link or upload a video. Dolly Clip cuts vertical 9:16 clips with speaker tracking, word-by-word captions, and zero watermarks. First clip free.",
     "openGraphDescription": "Turn long YouTube videos, Twitch/Kick VODs, and uploads into captioned 9:16 clips with zero watermarks. First clip free, or self-host with Docker.",
     "twitterDescription": "Turn long videos into captioned 9:16 Shorts and TikToks with zero watermarks. First clip free, or self-host with Docker.",
     "keywords": {
@@ -19,13 +19,13 @@
       "featureExports": "YouTube Shorts, TikTok, and Instagram Reels exports",
       "featureSelfHost": "Self-host free for noncommercial use and individual creators",
       "offerCategory": "Self-hosting for noncommercial use and individual creators",
-      "ios": "The SupoClip iOS app: clip long videos into captioned vertical shorts from your iPhone.",
+      "ios": "The Dolly Clip iOS app: clip long videos into captioned vertical shorts from your iPhone.",
       "website": "Open-source AI video clipping for short-form content."
     }
   },
   "community": {
-    "eyebrow": "SupoClip Discord",
-    "title": "Where SupoClip creators hang out",
+    "eyebrow": "Dolly Clip Discord",
+    "title": "Where Dolly Clip creators hang out",
     "body": "Drop a clip for feedback, see how other creators style captions and hooks, or tell the builders directly what we should ship next.",
     "join": "Join the Discord",
     "activities": {
@@ -46,7 +46,7 @@
       "product": "Product"
     },
     "columnLinks": "{heading} links",
-    "operator": "SupoClip is operated by {company}."
+    "operator": "Dolly Clip is operated by {company}."
   },
   "creator": {
     "codeLead": "Code",
@@ -67,27 +67,27 @@
   "related": {
     "continueExploring": "Continue exploring",
     "keepReading": "Keep reading",
-    "relatedGuides": "Related SupoClip guides",
+    "relatedGuides": "Related Dolly Clip guides",
     "read": "Read"
   },
   "links": {
     "blog_tiktok_publishing_is_live": {
       "eyebrow": "Product update",
-      "title": "TikTok publishing is now live in SupoClip",
+      "title": "TikTok publishing is now live in Dolly Clip",
       "label": "TikTok publishing",
       "description": "Connect TikTok, publish to TikTok and YouTube together on the web, and schedule ahead on Creator."
     },
     "demo": {
       "label": "Demo",
       "eyebrow": "Demo",
-      "title": "See real clips SupoClip made from a long video",
+      "title": "See real clips Dolly Clip made from a long video",
       "description": "Watch the output, then jump to each moment in the original source video."
     },
     "ai_video_clipper": {
       "label": "AI video clipper",
       "eyebrow": "AI video clipping",
       "title": "AI video clipper for Shorts, Reels, and TikTok",
-      "description": "How SupoClip finds moments, scores candidates, reframes faces, and adds captions."
+      "description": "How Dolly Clip finds moments, scores candidates, reframes faces, and adds captions."
     },
     "youtube_shorts_clipper": {
       "label": "YouTube Shorts clipper",
@@ -104,13 +104,13 @@
     "blog_self_host_supoclip_docker": {
       "label": "Self-hosting guide",
       "eyebrow": "Self-hosting guide",
-      "title": "Self-host SupoClip with Docker Compose",
+      "title": "Self-host Dolly Clip with Docker Compose",
       "description": "Requirements, environment variables, first boot, a fully local setup, and production checks."
     },
     "blog_supoclip_vs_opusclip_klap_vizard": {
       "eyebrow": "Comparison",
-      "title": "SupoClip vs OpusClip vs Klap vs Vizard",
-      "label": "SupoClip vs OpusClip, Klap, Vizard",
+      "title": "Dolly Clip vs OpusClip vs Klap vs Vizard",
+      "label": "Dolly Clip vs OpusClip, Klap, Vizard",
       "description": "Free plans, price per hour or clip, exports and publishing across four AI clippers."
     },
     "blog_free_opusclip_alternatives": {
@@ -120,9 +120,9 @@
       "description": "What the free tiers of hosted clippers include, and open-source tools with no watermark."
     },
     "blog_supoclip_vs_opusclip": {
-      "label": "SupoClip vs OpusClip",
+      "label": "Dolly Clip vs OpusClip",
       "eyebrow": "Comparison",
-      "title": "SupoClip vs OpusClip: a sourced comparison",
+      "title": "Dolly Clip vs OpusClip: a sourced comparison",
       "description": "Pricing model, deployment, watermarks, and workflow, with every claim linked to a source."
     },
     "blog_best_free_opusclip_alternative": {
@@ -132,9 +132,9 @@
       "description": "Understand the compute, provider costs, and maintenance behind a self-hosted workflow."
     },
     "blog_supoclip_vs_supo_live": {
-      "label": "SupoClip vs supo.live",
+      "label": "Dolly Clip vs supo.live",
       "eyebrow": "Comparison",
-      "title": "SupoClip vs supo.live: open-source control",
+      "title": "Dolly Clip vs supo.live: open-source control",
       "description": "Compare self-hosting, AI clipping, and editing workflows before choosing a video tool."
     },
     "sign_up": {
@@ -211,7 +211,7 @@
     },
     "blog_open_source_video_clippers": {
       "eyebrow": "Open-source comparison",
-      "title": "Compare SupoClip, Clips AI, and Auto-Editor",
+      "title": "Compare Dolly Clip, Clips AI, and Auto-Editor",
       "label": "Open-source video clippers",
       "description": "Choose an app, Python library, or command-line tool for the editing job you need."
     },
@@ -243,13 +243,13 @@
     "badge": "First clip free, no card needed · Never watermarked · Also on iPhone",
     "titleLine1": "Long videos into",
     "titleLine2": "ready-to-post clips.",
-    "body": "Paste a YouTube, Twitch, or Kick link, or upload your own file. SupoClip finds the best moments, crops around the speaker in 9:16, adds word-by-word captions, and posts straight to YouTube Shorts and TikTok.",
+    "body": "Paste a YouTube, Twitch, or Kick link, or upload your own file. Dolly Clip finds the best moments, crops around the speaker in 9:16, adds word-by-word captions, and posts straight to YouTube Shorts and TikTok.",
     "startClipping": "Make your first clip free",
     "useHosted": "Try the hosted app",
     "viewSource": "Self-host on GitHub",
-    "appStoreAria": "Download SupoClip on the App Store",
+    "appStoreAria": "Download Dolly Clip on the App Store",
     "appStoreAlt": "Download on the App Store",
-    "productHuntAlt": "SupoClip - Turn long videos into captioned vertical clips | Product Hunt",
+    "productHuntAlt": "Dolly Clip - Turn long videos into captioned vertical clips | Product Hunt",
     "sources": {
       "upload": "Your own files",
       "label": "Works with"
@@ -282,7 +282,7 @@
         "description": "Drop in a YouTube video, Twitch or Kick VOD, or upload your own recording up to 3 hours long."
       },
       "gold": {
-        "title": "SupoClip cuts and ranks every moment",
+        "title": "Dolly Clip cuts and ranks every moment",
         "description": "It transcribes every word, picks complete thoughts that start and end on full sentences, crops to 9:16, and scores each clip out of 100."
       },
       "export": {
@@ -307,7 +307,7 @@
   "features": {
     "title": "The slow parts of clipping, handled properly",
     "body": "Cuts, speaker framing, captions, and exports happen automatically, so you spend your time picking the best clips instead of scrubbing timelines.",
-    "eyebrow": "What SupoClip does",
+    "eyebrow": "What Dolly Clip does",
     "captionSample": "Captions timed to every spoken word",
     "ownFonts": "+ Upload your font",
     "scores": {
@@ -345,14 +345,14 @@
       },
       "export": {
         "title": "Ready for every platform, zero watermarks",
-        "description": "Export clean 9:16 MP4s sized for Shorts, TikTok, and Reels, with optional Pexels B-roll and never a SupoClip watermark."
+        "description": "Export clean 9:16 MP4s sized for Shorts, TikTok, and Reels, with optional Pexels B-roll and never a Dolly Clip watermark."
       }
     }
   },
   "dynamicEdits": {
     "eyebrow": "Dynamic edits",
     "title": "From clean podcast cuts to high-energy edits",
-    "body": "Pick how heavily you want your clips edited: Off, Subtle, Bold, or Max. SupoClip adds punch-ins, animated captions, sound effects, and background music to match. Switch levels below while the clip plays.",
+    "body": "Pick how heavily you want your clips edited: Off, Subtle, Bold, or Max. Dolly Clip adds punch-ins, animated captions, sound effects, and background music to match. Switch levels below while the clip plays.",
     "switcherLabel": "Edit intensity",
     "intensity": {
       "off": {
@@ -391,7 +391,7 @@
       },
       "motion": {
         "title": "Punch-ins on the lines that hit",
-        "description": "SupoClip spots the key lines in the transcript and pushes in, cuts tighter, or flashes right on the delivery."
+        "description": "Dolly Clip spots the key lines in the transcript and pushes in, cuts tighter, or flashes right on the delivery."
       },
       "sound": {
         "title": "Sound effects and matched music",
@@ -402,12 +402,12 @@
         "description": "Switch intensity on any finished clip without starting over, or tweak individual zooms, captions, and audio in the editor."
       }
     },
-    "source": "Both clips above were made by SupoClip from <link>{title}</link>."
+    "source": "Both clips above were made by Dolly Clip from <link>{title}</link>."
   },
   "editor": {
     "eyebrow": "Built-in studio",
     "title": "Edit every clip without switching apps",
-    "body": "Most AI clippers hand you an almost-good clip you still have to fix in CapCut or Premiere. Every SupoClip output opens in a browser studio where you can fix a word, adjust the trim, change framing, and re-export in seconds.",
+    "body": "Most AI clippers hand you an almost-good clip you still have to fix in CapCut or Premiere. Every Dolly Clip output opens in a browser studio where you can fix a word, adjust the trim, change framing, and re-export in seconds.",
     "tryIt": "Interactive preview. Click the tabs, switch aspect ratios, or drag the sliders.",
     "points": {
       "timeline": {
@@ -447,7 +447,7 @@
   "live": {
     "eyebrow": "Live clipping",
     "title": "Clip your stream while it's still live.",
-    "body": "Paste your channel link mid-stream. SupoClip finds the best moments in what has aired so far, so your clips are ready before you go offline.",
+    "body": "Paste your channel link mid-stream. Dolly Clip finds the best moments in what has aired so far, so your clips are ready before you go offline.",
     "points": {
       "newest": "Clips the newest part of the stream: the last 15 minutes to 2 hours, or everything so far",
       "follow": "Turn on keep clipping and a new batch of clips arrives every 30 minutes until the stream ends",
@@ -466,7 +466,7 @@
   "publish": {
     "eyebrow": "Publishing & scheduling",
     "title": "Schedule a week of clips in one sitting",
-    "body": "Connect your YouTube channel and TikTok account once. Review the AI-drafted title and caption, drop each clip onto the calendar, and SupoClip posts them on time even with your laptop closed.",
+    "body": "Connect your YouTube channel and TikTok account once. Review the AI-drafted title and caption, drop each clip onto the calendar, and Dolly Clip posts them on time even with your laptop closed.",
     "platforms": {
       "youtube": "YouTube Shorts",
       "tiktok": "TikTok",
@@ -483,11 +483,11 @@
       },
       "drafts": {
         "title": "Titles and descriptions pre-written",
-        "description": "SupoClip drafts a title, caption, and hashtags from the transcript so you edit a finished draft instead of starting from scratch."
+        "description": "Dolly Clip drafts a title, caption, and hashtags from the transcript so you edit a finished draft instead of starting from scratch."
       },
       "learn": {
         "title": "Learns from your real views",
-        "description": "View counts sync back from your channel so SupoClip sees which hooks and topics actually perform for your audience."
+        "description": "View counts sync back from your channel so Dolly Clip sees which hooks and topics actually perform for your audience."
       }
     },
     "plan": "Direct publishing to YouTube Shorts and TikTok is included on Pro. Scheduled posting and the calendar come with Creator and Team.",
@@ -509,7 +509,7 @@
     },
     "generationsPerMonth": "{count} generations per month",
     "selfHost": {
-      "description": "Run SupoClip on your own machine with Docker. Free for personal use and solo creators.",
+      "description": "Run Dolly Clip on your own machine with Docker. Free for personal use and solo creators.",
       "features": {
         "crop": "Face-centered cropping",
         "subtitles": "Word-synced subtitles",
@@ -537,7 +537,7 @@
       "priority": "Priority processing",
       "earlyAccess": "Early access to new features"
     },
-    "clipsNote": "A 1-hour video uses 1 hour of your monthly allowance, whether SupoClip finds 4 clips or 15. Never watermarked.",
+    "clipsNote": "A 1-hour video uses 1 hour of your monthly allowance, whether Dolly Clip finds 4 clips or 15. Never watermarked.",
     "selfHostNote": "Want to run it on your own server or laptop?",
     "selfHostGuide": "Read the Docker self-hosting guide",
     "billedYearly": "${price}/mo, billed yearly",
@@ -579,27 +579,27 @@
         "answer": "Paste any YouTube link, Twitch or Kick VOD or clip, or upload your own video file (up to 60 GB on Pro and 90 GB on Creator or Team). On Creator and Team you can also clip a stream while it's still live. It works with podcasts, interviews, livestreams, vlogs, gameplay, and webinars."
       },
       "selection": {
-        "question": "How does SupoClip decide where to cut?",
+        "question": "How does Dolly Clip decide where to cut?",
         "answer": "It transcribes the audio word by word, finds complete stories and standalone takes that start and end on full sentences, and scores each clip out of 100 for hook, engagement, value, and shareability. You can still trim, split, or merge any clip in the editor."
       },
       "minutes": {
         "question": "How do monthly hours work? Do you charge per clip?",
-        "answer": "No. Plans count minutes of source video, never the number of clips generated. Pro includes {proHours} hours a month and Creator includes {creatorHours} hours, resetting monthly on annual plans too. A 30-minute video uses 30 minutes whether SupoClip pulls 3 clips or 15. Single videos can be up to {proMinutes} minutes on Pro and {creatorMinutes} minutes on Creator."
+        "answer": "No. Plans count minutes of source video, never the number of clips generated. Pro includes {proHours} hours a month and Creator includes {creatorHours} hours, resetting monthly on annual plans too. A 30-minute video uses 30 minutes whether Dolly Clip pulls 3 clips or 15. Single videos can be up to {proMinutes} minutes on Pro and {creatorMinutes} minutes on Creator."
       },
       "publishing": {
-        "question": "Can SupoClip post directly to YouTube, TikTok, and Instagram?",
+        "question": "Can Dolly Clip post directly to YouTube, TikTok, and Instagram?",
         "answer": "Direct publishing to YouTube Shorts and TikTok is live on Pro, and scheduled posting with the calendar is included on Creator and Team. Instagram Reels publishing is coming soon. Until then, export with the Reels preset and upload it yourself."
       },
       "watermark": {
-        "question": "Will my clips have a SupoClip watermark?",
+        "question": "Will my clips have a Dolly Clip watermark?",
         "answer": "Never. Not on your free first clip, not on Pro or Creator, and not when you self-host. There is no watermark step in the render pipeline."
       },
       "languages": {
-        "question": "Which languages does SupoClip support?",
-        "answer": "SupoClip supports 99+ spoken languages via AssemblyAI Universal-2, including English, Spanish, Portuguese, German, French, Chinese, Japanese, Hindi, Arabic, and Indonesian. The language is detected automatically, and clips and captions stay in your video's spoken language."
+        "question": "Which languages does Dolly Clip support?",
+        "answer": "Dolly Clip supports 99+ spoken languages via AssemblyAI Universal-2, including English, Spanish, Portuguese, German, French, Chinese, Japanese, Hindi, Arabic, and Indonesian. The language is detected automatically, and clips and captions stay in your video's spoken language."
       },
       "selfHost": {
-        "question": "Can I really self-host SupoClip for free?",
+        "question": "Can I really self-host Dolly Clip for free?",
         "answer": "Yes for noncommercial use, forks, and individual creators making clips for their own monetized channels. You bring your own hardware and API keys (or local Ollama and Whisper models). Companies, agencies, client work, and paid hosting require prior written permission from Yves Computer Company LLC."
       },
       "cancel": {
@@ -611,7 +611,7 @@
   "openSource": {
     "badge": "SupoClip Noncommercial Source License",
     "title": "Full source code, ready to self-host",
-    "body": "Prefer your own hardware or local models? Clone the repo, add your API keys (or point it at Ollama and Whisper), and run SupoClip locally with Docker Compose. Free for personal use and solo creators.",
+    "body": "Prefer your own hardware or local models? Clone the repo, add your API keys (or point it at Ollama and Whisper), and run Dolly Clip locally with Docker Compose. Free for personal use and solo creators.",
     "commandLabel": "self-host",
     "comment": "# add your transcription + LLM keys (or Ollama) to .env",
     "facts": {
@@ -619,12 +619,12 @@
       "docker": "Spins up with one docker compose command (API, worker, frontend, Postgres, and Redis included)",
       "models": "Pick your own AI stack: Gemini, OpenAI, Anthropic, OpenRouter, or fully local with Ollama"
     },
-    "ready": "SupoClip is running on localhost:3107"
+    "ready": "Dolly Clip is running on localhost:3107"
   },
   "guides": {
     "eyebrow": "Guides & comparisons",
     "title": "Playbooks for podcasts, streams, and self-hosting",
-    "body": "Straightforward guides on clipping long recordings, self-hosting with Docker, and comparing SupoClip side by side with other tools.",
+    "body": "Straightforward guides on clipping long recordings, self-hosting with Docker, and comparing Dolly Clip side by side with other tools.",
     "read": "Read guide"
   },
   "cta": {
@@ -634,7 +634,7 @@
   "faqPage": {
     "title": "Languages, captions, and clipping",
     "metaTitle": "FAQ: Supported languages and video processing",
-    "intro": "Find your spoken language and get clear answers about transcripts, captions, and how SupoClip processes your videos.",
+    "intro": "Find your spoken language and get clear answers about transcripts, captions, and how Dolly Clip processes your videos.",
     "topics": "FAQ topics",
     "sections": {
       "languages": "Supported languages",
@@ -642,7 +642,7 @@
       "general": "Getting started and plans"
     },
     "languageBadge": "99+ spoken languages",
-    "languageIntro": "The hosted app uses AssemblyAI Universal-2 for transcription, with support for the languages and regional variants below. SupoClip uses the transcript to find clips and generate captions in the source language.",
+    "languageIntro": "The hosted app uses AssemblyAI Universal-2 for transcription, with support for the languages and regional variants below. Dolly Clip uses the transcript to find clips and generate captions in the source language.",
     "searchLabel": "Find your language",
     "searchPlaceholder": "Search in your language or in English…",
     "resultCount": "{count} of {total} languages and variants",
@@ -659,8 +659,8 @@
         "answer": "No. The hosted app detects the spoken language for each video automatically. Changing the interface language does not change transcription. Clear speech with little background noise gives detection the best chance of choosing correctly."
       },
       "translation": {
-        "question": "Can SupoClip translate or dub my video?",
-        "answer": "SupoClip generates transcripts and captions in the language spoken in your video. Automatic caption translation and voice dubbing are not currently part of the clipping workflow. You can correct caption text in the editor before exporting."
+        "question": "Can Dolly Clip translate or dub my video?",
+        "answer": "Dolly Clip generates transcripts and captions in the language spoken in your video. Automatic caption translation and voice dubbing are not currently part of the clipping workflow. You can correct caption text in the editor before exporting."
       },
       "mixed": {
         "question": "What if a video switches between languages?",

@@ -15,7 +15,7 @@ def configured_service() -> AffiliateEmailService:
         aws_region="eu-central-1",
         aws_access_key_id="access-key",
         aws_secret_access_key="secret-key",
-        ses_from_email="SupoClip <noreply@example.com>",
+        ses_from_email="Dolly Clip <noreply@example.com>",
         app_base_url="https://supoclip.com",
     )
     return AffiliateEmailService(config)
@@ -40,7 +40,7 @@ def test_approved_email_leaves_out_commission_where_it_cannot_be_paid():
 
     assert "You earn" not in content.text
     assert "You earn" not in content.html
-    assert "SupoClip Pro for free" in content.text
+    assert "Dolly Clip Pro for free" in content.text
 
 
 def test_applied_email_shows_where_the_creator_lives():

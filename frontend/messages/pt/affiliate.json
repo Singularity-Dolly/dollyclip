@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Programa de criadores do SupoClip: ganhe {percent}% por {months} meses",
-    "description": "Faça vídeos sobre o SupoClip e ganhe {percent}% do que seu público paga nos primeiros {months} meses, direto na sua conta bancária pelo Stripe. Seu público ganha 20% de desconto nos primeiros 3 meses."
+    "title": "Programa de criadores do Dolly Clip: ganhe {percent}% por {months} meses",
+    "description": "Faça vídeos sobre o Dolly Clip e ganhe {percent}% do que seu público paga nos primeiros {months} meses, direto na sua conta bancária pelo Stripe. Seu público ganha 20% de desconto nos primeiros 3 meses."
   },
   "badge": "Programa de criadores",
   "nav": {
@@ -10,21 +10,21 @@
     "apply": "Aplicar"
   },
   "hero": {
-    "title": "Faça vídeos sobre o SupoClip. Ganhe {percent}% por {months} meses.",
-    "body": "Posta Shorts, Reels ou TikToks sobre cortes, podcasts ou ferramentas para criadores? Pegue seu próprio código. Seu público economiza 20%, você ganha {percent}% do que ele paga nos primeiros {months} meses e recebe o SupoClip Pro de graça enquanto estiver no programa.",
+    "title": "Faça vídeos sobre o Dolly Clip. Ganhe {percent}% por {months} meses.",
+    "body": "Posta Shorts, Reels ou TikToks sobre cortes, podcasts ou ferramentas para criadores? Pegue seu próprio código. Seu público economiza 20%, você ganha {percent}% do que ele paga nos primeiros {months} meses e recebe o Dolly Clip Pro de graça enquanto estiver no programa.",
     "apply": "Aplicar agora",
     "noMinimum": "Sem mínimo de seguidores."
   },
   "video": {
-    "name": "Como funciona o programa de criadores do SupoClip",
-    "description": "Aplique, escolha seu código e sua audiência ganha 20% de desconto nos primeiros 3 meses. Criadores aprovados ganham o SupoClip Pro de graça.",
+    "name": "Como funciona o programa de criadores do Dolly Clip",
+    "description": "Aplique, escolha seu código e sua audiência ganha 20% de desconto nos primeiros 3 meses. Criadores aprovados ganham o Dolly Clip Pro de graça.",
     "aria": "Explicação do programa de criadores: aplique, escolha seu código e sua audiência ganha 20% de desconto nos primeiros 3 meses"
   },
   "offer": {
     "heading": "O que todo mundo ganha",
     "earnTitle": "Você ganha {percent}% por {months} meses",
     "earnDetail": "De cada pagamento de quem assina com seu código, nos primeiros {months} meses. São cerca de ${pro} por assinante Pro e ${creator} por assinante Creator. Para criadores nos EUA, Reino Unido, Canadá, Suíça e Europa.",
-    "youTitle": "Você recebe o SupoClip Pro, de graça",
+    "youTitle": "Você recebe o Dolly Clip Pro, de graça",
     "youDetail": "O Pro normalmente custa ${price}/mês e inclui {limit} horas de vídeo por mês. Criadores aprovados o recebem de graça enquanto estiverem no programa.",
     "youDetailNoLimit": "O Pro normalmente custa ${price}/mês. Criadores aprovados recebem de graça enquanto estiverem no programa.",
     "audienceTitle": "Sua audiência ganha 20% de desconto",
@@ -54,7 +54,7 @@
   "rules": {
     "heading": "As regras",
     "sponsored": "Marque posts patrocinados, por exemplo com #ad.",
-    "ads": "Não anuncie o nome SupoClip nem publique seu código em sites de cupom ou de oferta.",
+    "ads": "Não anuncie o nome Dolly Clip nem publique seu código em sites de cupom ou de oferta.",
     "ownCode": "Não use o seu próprio código.",
     "incentive": "Não pague nem recompense ninguém para se cadastrar com seu código.",
     "end": "Podemos encerrar o programa ou remover um criador a qualquer momento."
@@ -71,7 +71,7 @@
     },
     "where": {
       "question": "Posso ganhar comissão onde eu moro?",
-      "answer": "A comissão é paga a criadores que moram nos EUA, Reino Unido, Canadá, Suíça e Europa, porque é para lá que o Stripe consegue pagar. Criadores de qualquer outro lugar também podem participar: você recebe o SupoClip Pro de graça e um código que dá 20% de desconto ao seu público."
+      "answer": "A comissão é paga a criadores que moram nos EUA, Reino Unido, Canadá, Suíça e Europa, porque é para lá que o Stripe consegue pagar. Criadores de qualquer outro lugar também podem participar: você recebe o Dolly Clip Pro de graça e um código que dá 20% de desconto ao seu público."
     },
     "iphone": {
       "question": "Assinaturas no iPhone contam?",
@@ -79,7 +79,7 @@
     },
     "followers": {
       "question": "Existe um mínimo de seguidores?",
-      "answer": "Não. Olhamos o que você publica, não só quantas pessoas te seguem. Criadores pequenos que já fazem vídeos sobre o SupoClip combinam muito bem."
+      "answer": "Não. Olhamos o que você publica, não só quantas pessoas te seguem. Criadores pequenos que já fazem vídeos sobre o Dolly Clip combinam muito bem."
     },
     "audience": {
       "question": "O que minha audiência ganha?",
@@ -94,12 +94,12 @@
       "answer": "Você recebe um e-mail, com uma nota nossa quando houver algo específico. Você pode aplicar de novo depois de 30 dias."
     },
     "account": {
-      "question": "Preciso de uma conta do SupoClip?",
+      "question": "Preciso de uma conta do Dolly Clip?",
       "answer": "Sim. O programa está ligado à sua conta, então você cria uma grátis (ou entra) antes de aplicar."
     }
   },
   "cta": {
-    "title": "Já publica sobre o SupoClip?",
-    "body": "Aplique com um link do seu perfil e escolha seu código. Se você já fez um vídeo sobre o SupoClip, inclua."
+    "title": "Já publica sobre o Dolly Clip?",
+    "body": "Aplique com um link do seu perfil e escolha seu código. Se você já fez um vídeo sobre o Dolly Clip, inclua."
   }
 }

@@ -37,7 +37,7 @@ it("reports unavailable status when the database cannot be reached", async () =>
 it("lists scheduled maintenance in Zurich time above the components", async () => {
   findMany.mockResolvedValue([{ ...component, status: "operational", headline: "Operational", description: "Downloads are working normally." }]);
   findWindows.mockResolvedValue([{
-    id: "server-updates", title: "Server updates", description: "SupoClip will be briefly unavailable.",
+    id: "server-updates", title: "Server updates", description: "Dolly Clip will be briefly unavailable.",
     startsAt: new Date("2099-12-06T15:00:00Z"), endsAt: new Date("2099-12-06T16:00:00Z"),
   }]);
   render(await StatusPage());

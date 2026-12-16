@@ -51,7 +51,7 @@ import { track } from "@/lib/datafast";
 import Link from "next/link";
 import { AlertCircle, Bot, Check, ChevronRight, Clock, CreditCard, Info, Languages, Loader2, Mail, Megaphone, Share2, Type, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { DEFAULT_SITE_URL, GITHUB_URL } from "@/lib/site";
+import { DEFAULT_SITE_URL, GITHUB_URL, UPSTREAM_REPO_URL, UPSTREAM_SITE_URL } from "@/lib/site";
 import { FontSelectOption, type FontOption } from "@/components/font-select-option";
 
 const NO_FONTS: FontOption[] = [];
@@ -727,8 +727,10 @@ export default function SettingsPage() {
 
         <Section icon={<Info className="size-4" />} title={t("about.title")} description={t("about.credit")}>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <a className="underline underline-offset-4" href={GITHUB_URL}>{t("about.repository")}</a>
-            <a className="underline underline-offset-4" href={DEFAULT_SITE_URL}>supoclip.com</a>
+            <a className="underline underline-offset-4" href={UPSTREAM_REPO_URL}>{t("about.repository")}</a>
+            <a className="underline underline-offset-4" href={UPSTREAM_SITE_URL}>{t("about.website")}</a>
+            <a className="underline underline-offset-4" href={GITHUB_URL}>{t("about.fork")}</a>
+            <a className="underline underline-offset-4" href={DEFAULT_SITE_URL}>dollysetgo.com</a>
           </div>
         </Section>
 

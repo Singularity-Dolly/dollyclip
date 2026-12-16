@@ -49,7 +49,7 @@ class SubscriptionEmailService:
     def _build_checkout_recovery_email(self, recovery_url: str) -> EmailContent:
         link = escape(recovery_url, quote=True)
         paragraphs = [
-            "It looks like your SupoClip upgrade didn't go through, so you're still on the free plan.",
+            "It looks like your Dolly Clip upgrade didn't go through, so you're still on the free plan.",
             "If your card was declined, you can try again with another card, or pay with "
             "Apple Pay, Google Pay or Link instead. Your plan starts as soon as the payment goes through.",
         ]
@@ -58,22 +58,22 @@ class SubscriptionEmailService:
             "and tell us what happened.",
         ]
         return EmailContent(
-            subject="Your SupoClip upgrade didn't go through",
-            reply_to=("support@supoclip.com",),
+            subject="Your Dolly Clip upgrade didn't go through",
+            reply_to=("support@dollysetgo.com",),
             category=PRODUCT_UPDATE,
             html=(
                 "<p>Hey {{first_name}},</p>"
                 + "".join(f"<p>{escape(paragraph)}</p>" for paragraph in paragraphs)
                 + f'<p><a href="{link}">Finish upgrading</a></p>'
                 + "".join(f"<p>{escape(paragraph)}</p>" for paragraph in after)
-                + "<p>Best,<br>Team SupoClip</p>"
+                + "<p>Best,<br>Team Dolly Clip</p>"
             ),
             text=(
                 "Hey {{first_name}},\n\n"
                 + "\n\n".join(paragraphs)
                 + f"\n\nFinish upgrading: {recovery_url}\n\n"
                 + "\n\n".join(after)
-                + "\n\nBest,\nTeam SupoClip"
+                + "\n\nBest,\nTeam Dolly Clip"
             ),
         )
 
@@ -89,15 +89,15 @@ class SubscriptionEmailService:
             "%B %d, %Y at %H:%M UTC"
         )
         paragraphs = [
-            "Your SupoClip cancellation is scheduled. Thanks for giving us a try.",
-            "What would have made SupoClip more useful to you? Just hit reply—a quick note "
+            "Your Dolly Clip cancellation is scheduled. Thanks for giving us a try.",
+            "What would have made Dolly Clip more useful to you? Just hit reply—a quick note "
             "about what was missing or what got in your way would mean a lot.",
             "If a clip didn't turn out as expected or you got stuck somewhere, tell us "
             "what happened. We'd be happy to take a look.",
         ]
         if include_retention_offer:
             paragraphs.append(
-                "If you decide to give SupoClip another try, we'd love to welcome you back "
+                "If you decide to give Dolly Clip another try, we'd love to welcome you back "
                 "with 30% off for 3 months. Just reply to this email and we'll get the "
                 "discount set up for you."
             )
@@ -106,57 +106,57 @@ class SubscriptionEmailService:
             f"until {end_date}. You can undo the cancellation in Settings before then."
         )
         return EmailContent(
-            subject="A quick question about your SupoClip experience",
-            reply_to=("support@supoclip.com",),
+            subject="A quick question about your Dolly Clip experience",
+            reply_to=("support@dollysetgo.com",),
             category=PRODUCT_UPDATE if include_retention_offer else TRANSACTIONAL,
             html=(
                 f"<p>Hey {escape(first_name)},</p>"
                 + "".join(f"<p>{escape(paragraph)}</p>" for paragraph in paragraphs)
-                + "<p>Best,<br>Team SupoClip</p>"
+                + "<p>Best,<br>Team Dolly Clip</p>"
                 + f"<p>{escape(closing)}</p>"
             ),
             text=(
                 f"Hey {first_name},\n\n"
                 + "\n\n".join(paragraphs)
-                + f"\n\nBest,\nTeam SupoClip\n\n{closing}"
+                + f"\n\nBest,\nTeam Dolly Clip\n\n{closing}"
             ),
         )
 
     def _build_subscribed_email(self, user: User) -> EmailContent:
         first_name = self._first_name_for(user)
         return EmailContent(
-            subject="Thanks for subscribing to SupoClip",
+            subject="Thanks for subscribing to Dolly Clip",
             html=(
                 f"<p>Hi {first_name},</p>"
-                "<p>Thanks for subscribing to SupoClip.</p>"
+                "<p>Thanks for subscribing to Dolly Clip.</p>"
                 "<p>Your paid plan is now active, and you can jump back in anytime to create more clips.</p>"
                 "<p>We’re excited to have you with us.</p>"
-                "<p>Team SupoClip</p>"
+                "<p>Team Dolly Clip</p>"
             ),
             text=(
                 f"Hi {first_name},\n\n"
-                "Thanks for subscribing to SupoClip.\n\n"
+                "Thanks for subscribing to Dolly Clip.\n\n"
                 "Your paid plan is now active, and you can jump back in anytime to create more clips.\n\n"
                 "We’re excited to have you with us.\n\n"
-                "Team SupoClip"
+                "Team Dolly Clip"
             ),
         )
 
     def _build_unsubscribed_email(self, user: User) -> EmailContent:
         first_name = self._first_name_for(user)
         return EmailContent(
-            subject="Sorry to see you go from SupoClip",
+            subject="Sorry to see you go from Dolly Clip",
             html=(
                 f"<p>Hi {first_name},</p>"
-                "<p>Sorry to see you go, and thanks for trying SupoClip.</p>"
+                "<p>Sorry to see you go, and thanks for trying Dolly Clip.</p>"
                 "<p>Your subscription has been canceled. If you ever want to come back, we’d love to have you.</p>"
-                "<p>Team SupoClip</p>"
+                "<p>Team Dolly Clip</p>"
             ),
             text=(
                 f"Hi {first_name},\n\n"
-                "Sorry to see you go, and thanks for trying SupoClip.\n\n"
+                "Sorry to see you go, and thanks for trying Dolly Clip.\n\n"
                 "Your subscription has been canceled. If you ever want to come back, we’d love to have you.\n\n"
-                "Team SupoClip"
+                "Team Dolly Clip"
             ),
         )
 

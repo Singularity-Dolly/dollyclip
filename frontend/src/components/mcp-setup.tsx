@@ -14,16 +14,16 @@ const STDIO_SOURCE = `git+${GITHUB_URL}#subdirectory=mcp`;
 /** Copy-paste config for each kind of MCP client. Only the URL ever goes in a URL field. */
 export function mcpSnippets(url: string, key: string) {
   return {
-    claudeCode: `claude mcp add --transport http supoclip ${url} --header "Authorization: Bearer ${key}"`,
+    claudeCode: `claude mcp add --transport http dollyclip ${url} --header "Authorization: Bearer ${key}"`,
     json: JSON.stringify(
-      { mcpServers: { supoclip: { url, headers: { Authorization: `Bearer ${key}` } } } },
+      { mcpServers: { dollyclip: { url, headers: { Authorization: `Bearer ${key}` } } } },
       null,
       2,
     ),
     claudeDesktop: JSON.stringify(
       {
         mcpServers: {
-          supoclip: {
+          dollyclip: {
             command: "npx",
             args: ["-y", "mcp-remote", url, "--header", "Authorization:${SUPOCLIP_AUTH}"],
             env: { SUPOCLIP_AUTH: `Bearer ${key}` },
@@ -33,7 +33,7 @@ export function mcpSnippets(url: string, key: string) {
       null,
       2,
     ),
-    stdio: `claude mcp add supoclip -e SUPOCLIP_API_KEY=${key} -- uvx --from "${STDIO_SOURCE}" supoclip-mcp`,
+    stdio: `claude mcp add dollyclip -e SUPOCLIP_API_KEY=${key} -- uvx --from "${STDIO_SOURCE}" supoclip-mcp`,
   };
 }
 

@@ -160,7 +160,7 @@ describe("UpgradeExamplesGallery", () => {
       ).toBe(true);
     });
 
-    const region = screen.getByRole("region", { name: "Example clips made with SupoClip" });
+    const region = screen.getByRole("region", { name: "Example clips made with Dolly Clip" });
     expect(region.querySelectorAll("video")).toHaveLength(0);
     const images = region.querySelectorAll("img");
     expect(images.length).toBeGreaterThanOrEqual(6);

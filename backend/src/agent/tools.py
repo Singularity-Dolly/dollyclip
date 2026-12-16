@@ -1,6 +1,6 @@
 """What the agent can do, as Claude tools.
 
-Each tool calls SupoClip's own API as the person (``AgentAPI``), so a tool can
+Each tool calls Dolly Clip's own API as the person (``AgentAPI``), so a tool can
 never do more than the person could in the app. A handler returns two things:
 compact JSON for the model, and a card for the page (clip thumbnails, a post
 on the calendar, an edit in progress). Card shapes are mirrored in
@@ -1495,7 +1495,7 @@ async def run_tool(ctx: ToolContext, name: str, data: Any) -> ToolOutcome:
         return ToolOutcome(_detail_text(exc.detail) + f" (HTTP {exc.status})", ok=False)
     except Exception:  # noqa: BLE001
         logger.exception("Agent tool %s failed", name)
-        return ToolOutcome("That didn't work because of an error on SupoClip's side. Try again or try another way.", ok=False)
+        return ToolOutcome("That didn't work because of an error on Dolly Clip's side. Try again or try another way.", ok=False)
 
 
 def approval_summary(name: str, data: dict) -> dict:

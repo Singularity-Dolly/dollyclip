@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "SupoClip – 把长视频快速剪成带字幕的竖屏短视频",
-    "description": "粘贴 YouTube、Twitch 或 Kick 链接，或直接上传视频。SupoClip 自动识别精彩片段，按说话人裁成 9:16 竖屏，加上逐词字幕，全程无水印。首个短片免费体验。",
+    "title": "Dolly Clip – 把长视频快速剪成带字幕的竖屏短视频",
+    "description": "粘贴 YouTube、Twitch 或 Kick 链接，或直接上传视频。Dolly Clip 自动识别精彩片段，按说话人裁成 9:16 竖屏，加上逐词字幕，全程无水印。首个短片免费体验。",
     "openGraphDescription": "把 YouTube 长视频、Twitch/Kick 直播回放和本地录像剪成带逐词字幕的 9:16 竖屏短片，全程无水印。首个短片免费，也可通过 Docker 自托管。",
     "twitterDescription": "把长视频剪成带字幕的 9:16 Shorts 和 TikTok 短片，无水印。首个短片免费，支持 Docker 自托管。",
     "keywords": {
@@ -19,13 +19,13 @@
       "featureExports": "导出到 YouTube Shorts、TikTok 和 Instagram Reels",
       "featureSelfHost": "非商业用途和个人创作者可免费自托管",
       "offerCategory": "提供供非商业用途和个人创作者自托管的源代码",
-      "ios": "SupoClip iOS 应用：在 iPhone 上把长视频剪成带字幕的竖屏短片。",
+      "ios": "Dolly Clip iOS 应用：在 iPhone 上把长视频剪成带字幕的竖屏短片。",
       "website": "面向短视频内容的开源 AI 视频剪辑。"
     }
   },
   "community": {
-    "eyebrow": "SupoClip Discord",
-    "title": "SupoClip 创作者交流社区",
+    "eyebrow": "Dolly Clip Discord",
+    "title": "Dolly Clip 创作者交流社区",
     "body": "发条短片听听真实反馈，看看其他创作者怎么配字幕和开头，或直接告诉开发团队你最想要什么功能。",
     "join": "加入 Discord",
     "activities": {
@@ -46,7 +46,7 @@
       "product": "产品"
     },
     "columnLinks": "{heading}链接",
-    "operator": "SupoClip 由 {company} 运营。"
+    "operator": "Dolly Clip 由 {company} 运营。"
   },
   "creator": {
     "codeLead": "优惠码",
@@ -67,27 +67,27 @@
   "related": {
     "continueExploring": "继续探索",
     "keepReading": "继续阅读",
-    "relatedGuides": "相关 SupoClip 指南",
+    "relatedGuides": "相关 Dolly Clip 指南",
     "read": "阅读"
   },
   "links": {
     "blog_tiktok_publishing_is_live": {
       "eyebrow": "Product update",
-      "title": "TikTok publishing is now live in SupoClip",
+      "title": "TikTok publishing is now live in Dolly Clip",
       "label": "TikTok publishing",
       "description": "Connect TikTok, publish to TikTok and YouTube together on the web, and schedule ahead on Creator."
     },
     "demo": {
       "label": "演示",
       "eyebrow": "演示",
-      "title": "看看 SupoClip 从一条长视频里剪出的真实短片",
+      "title": "看看 Dolly Clip 从一条长视频里剪出的真实短片",
       "description": "先看成品，再跳回原视频里的每一个瞬间。"
     },
     "ai_video_clipper": {
       "label": "AI 视频剪辑",
       "eyebrow": "AI 视频剪辑",
       "title": "面向 Shorts、Reels 和 TikTok 的 AI 视频剪辑工具",
-      "description": "SupoClip 如何找出片段、给候选打分、重新构图人脸并加上字幕。"
+      "description": "Dolly Clip 如何找出片段、给候选打分、重新构图人脸并加上字幕。"
     },
     "youtube_shorts_clipper": {
       "label": "YouTube Shorts 剪辑",
@@ -104,13 +104,13 @@
     "blog_self_host_supoclip_docker": {
       "label": "自托管指南",
       "eyebrow": "自托管指南",
-      "title": "用 Docker Compose 自托管 SupoClip",
+      "title": "用 Docker Compose 自托管 Dolly Clip",
       "description": "环境要求、环境变量、首次启动、完全本地的安装方式，以及上线前检查。"
     },
     "blog_supoclip_vs_opusclip_klap_vizard": {
       "eyebrow": "Comparison",
-      "title": "SupoClip vs OpusClip vs Klap vs Vizard",
-      "label": "SupoClip vs OpusClip, Klap, Vizard",
+      "title": "Dolly Clip vs OpusClip vs Klap vs Vizard",
+      "label": "Dolly Clip vs OpusClip, Klap, Vizard",
       "description": "Free plans, price per hour or clip, exports and publishing across four AI clippers."
     },
     "blog_free_opusclip_alternatives": {
@@ -120,9 +120,9 @@
       "description": "What the free tiers of hosted clippers include, and open-source tools with no watermark."
     },
     "blog_supoclip_vs_opusclip": {
-      "label": "SupoClip vs OpusClip",
+      "label": "Dolly Clip vs OpusClip",
       "eyebrow": "对比",
-      "title": "SupoClip vs OpusClip：有出处的对比",
+      "title": "Dolly Clip vs OpusClip：有出处的对比",
       "description": "定价方式、部署、水印和工作流，每条说法都链到出处。"
     },
     "blog_best_free_opusclip_alternative": {
@@ -132,9 +132,9 @@
       "description": "什么时候自托管的开源剪辑工具比按额度计费的工具更合适。"
     },
     "blog_supoclip_vs_supo_live": {
-      "label": "SupoClip vs supo.live",
+      "label": "Dolly Clip vs supo.live",
       "eyebrow": "对比",
-      "title": "SupoClip vs supo.live：开源掌控",
+      "title": "Dolly Clip vs supo.live：开源掌控",
       "description": "在选定视频工具之前，比较自托管、AI 剪辑和编辑流程。"
     },
     "sign_up": {
@@ -211,7 +211,7 @@
     },
     "blog_open_source_video_clippers": {
       "eyebrow": "Open-source comparison",
-      "title": "Compare SupoClip, Clips AI, and Auto-Editor",
+      "title": "Compare Dolly Clip, Clips AI, and Auto-Editor",
       "label": "Open-source video clippers",
       "description": "Choose an app, Python library, or command-line tool for the editing job you need."
     },
@@ -243,13 +243,13 @@
     "badge": "首个短片免费，无需绑卡 · 绝无水印 · 支持 iPhone",
     "titleLine1": "把长视频直接变成",
     "titleLine2": "可发布的竖屏短片。",
-    "body": "粘贴 YouTube、Twitch 或 Kick 链接，或上传本地视频。SupoClip 自动挑出精彩片段、按说话人裁成 9:16、加上逐词字幕，并可直接发布或定时到 YouTube Shorts 和 TikTok。",
+    "body": "粘贴 YouTube、Twitch 或 Kick 链接，或上传本地视频。Dolly Clip 自动挑出精彩片段、按说话人裁成 9:16、加上逐词字幕，并可直接发布或定时到 YouTube Shorts 和 TikTok。",
     "startClipping": "免费生成你的第一条短片",
     "useHosted": "试用托管版",
     "viewSource": "在 GitHub 自托管",
-    "appStoreAria": "在 App Store 下载 SupoClip",
+    "appStoreAria": "在 App Store 下载 Dolly Clip",
     "appStoreAlt": "在 App Store 下载",
-    "productHuntAlt": "SupoClip - 把长视频剪成带字幕的竖屏短片 | Product Hunt",
+    "productHuntAlt": "Dolly Clip - 把长视频剪成带字幕的竖屏短片 | Product Hunt",
     "sources": {
       "upload": "本地文件上传",
       "label": "支持来源"
@@ -345,14 +345,14 @@
       },
       "export": {
         "title": "全平台规格，零水印导出",
-        "description": "一键导出适配 Shorts、TikTok 和 Reels 的 9:16 MP4，可选 Pexels B-roll，绝不加任何 SupoClip 水印。"
+        "description": "一键导出适配 Shorts、TikTok 和 Reels 的 9:16 MP4，可选 Pexels B-roll，绝不加任何 Dolly Clip 水印。"
       }
     }
   },
   "dynamicEdits": {
     "eyebrow": "动态剪辑",
     "title": "从干净播客切片到高节奏网感成片",
-    "body": "按频道风格选强度：关闭、轻微、鲜明或拉满。SupoClip 会自动匹配推镜头、动效字幕、音效和配乐。播放时可以直接在下方切换对比。",
+    "body": "按频道风格选强度：关闭、轻微、鲜明或拉满。Dolly Clip 会自动匹配推镜头、动效字幕、音效和配乐。播放时可以直接在下方切换对比。",
     "switcherLabel": "剪辑强度",
     "intensity": {
       "off": {
@@ -402,12 +402,12 @@
         "description": "已生成的短片不用重来就能切换剪辑强度，也能进编辑器单独微调某个缩放、字幕或音量。"
       }
     },
-    "source": "以上两条演示短片均由 SupoClip 从 <link>{title}</link> 生成。"
+    "source": "以上两条演示短片均由 Dolly Clip 从 <link>{title}</link> 生成。"
   },
   "editor": {
     "eyebrow": "内置工作室",
     "title": "不用切别的软件，直接在浏览器改完",
-    "body": "大多数 AI 切片工具给你的半成品还得拖进剪映或 Premiere 重改。SupoClip 每条短片都能在浏览器工作室里直接修字、调裁切、改构图，几秒钟重新导出。",
+    "body": "大多数 AI 切片工具给你的半成品还得拖进剪映或 Premiere 重改。Dolly Clip 每条短片都能在浏览器工作室里直接修字、调裁切、改构图，几秒钟重新导出。",
     "tryIt": "上面是可交互预览。点点标签页、切换画面比例，或拖动滑块试试。",
     "points": {
       "timeline": {
@@ -447,7 +447,7 @@
   "live": {
     "eyebrow": "直播剪辑",
     "title": "直播还没结束，片段已经剪好。",
-    "body": "直播中途粘贴你的频道链接。SupoClip 会从已播出的内容里找出最精彩的时刻，下播之前片段就已准备好。",
+    "body": "直播中途粘贴你的频道链接。Dolly Clip 会从已播出的内容里找出最精彩的时刻，下播之前片段就已准备好。",
     "points": {
       "newest": "剪辑直播最新的一段：最近 15 分钟到 2 小时，或从开播到现在",
       "follow": "打开“持续剪辑”，直播结束前每 30 分钟送来一批新片段",
@@ -487,7 +487,7 @@
       },
       "learn": {
         "title": "根据真实播放量越剪越准",
-        "description": "频道播放数据会同步回 SupoClip，帮你识别观众真正爱看的开头和话题。"
+        "description": "频道播放数据会同步回 Dolly Clip，帮你识别观众真正爱看的开头和话题。"
       }
     },
     "plan": "Pro 套餐支持直接发布到 YouTube Shorts 和 TikTok；定时发布与日历包含在 Creator 和 Team 套餐中。",
@@ -509,7 +509,7 @@
     },
     "generationsPerMonth": "每月 {count} 次生成",
     "selfHost": {
-      "description": "用 Docker 在自己的电脑或服务器上运行 SupoClip。个人使用与独立创作者免费。",
+      "description": "用 Docker 在自己的电脑或服务器上运行 Dolly Clip。个人使用与独立创作者免费。",
       "features": {
         "crop": "人脸居中裁切",
         "subtitles": "逐词同步字幕",
@@ -579,7 +579,7 @@
         "answer": "支持粘贴 YouTube 链接、Twitch 或 Kick 直播回放与片段，或直接上传本地视频（Pro 单文件最高 60 GB，Creator 和 Team 最高 90 GB）。Creator 和 Team 方案还能在直播进行中直接剪辑。播客、访谈、直播、Vlog、游戏录屏和线上分享都适用。"
       },
       "selection": {
-        "question": "SupoClip 怎么决定从哪里切？",
+        "question": "Dolly Clip 怎么决定从哪里切？",
         "answer": "先逐词转写音频，再找出按完整句子起止、能独立看懂的故事和观点，并从开头、互动、价值和传播度给出 100 分制评分。生成后你仍可在编辑器里微调、拆分或合并。"
       },
       "minutes": {
@@ -591,7 +591,7 @@
         "answer": "Pro 已支持直接发布到 YouTube Shorts 和 TikTok，Creator 和 Team 支持日历定时发布。Instagram Reels 直发即将上线，目前可先用 Reels 预设导出后自行上传。"
       },
       "watermark": {
-        "question": "导出的短片会有 SupoClip 水印吗？",
+        "question": "导出的短片会有 Dolly Clip 水印吗？",
         "answer": "绝不会。不管是免费体验的第一条短片、Pro/Creator 套餐还是自托管，渲染流程里压根没有加水印这一步。"
       },
       "languages": {
@@ -599,7 +599,7 @@
         "answer": "通过 AssemblyAI Universal-2 支持 99+ 种口语，包括中文、英文、西班牙语、葡萄牙语、德语、法语、日语、印地语、阿拉伯语和印尼语。系统自动识别语种，短片和字幕保持与原视频一致。"
       },
       "selfHost": {
-        "question": "自托管 SupoClip 真的免费吗？",
+        "question": "自托管 Dolly Clip 真的免费吗？",
         "answer": "非商业用途、分支开发以及个人创作者为自己的变现频道制作短片均可免费自托管。你只需自备硬件和 API 密钥（或本地 Ollama 和 Whisper）。公司、机构、客户代剪服务和付费托管须事先获得 Yves Computer Company LLC 的书面许可。"
       },
       "cancel": {
@@ -609,7 +609,7 @@
     }
   },
   "openSource": {
-    "badge": "SupoClip 非商业源代码许可",
+    "badge": "Dolly Clip 非商业源代码许可",
     "title": "源码公开，随时自托管",
     "body": "更喜欢用自己的硬件或本地模型？克隆仓库，填好 API 密钥（或接入 Ollama 和 Whisper），用 Docker Compose 就能在本地跑起来。个人使用与独立创作者免费。",
     "commandLabel": "自托管",
@@ -619,12 +619,12 @@
       "docker": "一条 docker compose 命令即可启动（内置 API、Worker、前端、Postgres 与 Redis）",
       "models": "自由选择 AI 方案：Gemini、OpenAI、Anthropic、OpenRouter，或用 Ollama 全本地运行"
     },
-    "ready": "SupoClip 已在 localhost:3107 运行"
+    "ready": "Dolly Clip 已在 localhost:3107 运行"
   },
   "guides": {
     "eyebrow": "指南与对比",
     "title": "播客、直播切片与自托管实战指南",
-    "body": "直奔主题的实用文章：如何高效剪辑长视频、用 Docker 自托管，以及 SupoClip 与同类工具的真实对比。",
+    "body": "直奔主题的实用文章：如何高效剪辑长视频、用 Docker 自托管，以及 Dolly Clip 与同类工具的真实对比。",
     "read": "阅读指南"
   },
   "cta": {
@@ -634,7 +634,7 @@
   "faqPage": {
     "title": "语言、字幕与剪辑",
     "metaTitle": "常见问题：支持的语言与视频处理",
-    "intro": "查找视频使用的语言，了解转录、字幕以及 SupoClip 如何处理视频。",
+    "intro": "查找视频使用的语言，了解转录、字幕以及 Dolly Clip 如何处理视频。",
     "topics": "常见问题主题",
     "sections": {
       "languages": "支持的语言",
@@ -642,7 +642,7 @@
       "general": "入门与套餐"
     },
     "languageBadge": "支持 99 种以上口语语言",
-    "languageIntro": "托管应用使用 AssemblyAI Universal-2 转录，支持下方列出的语言及地区变体。SupoClip 根据转录内容寻找精彩片段，并生成原语言字幕。",
+    "languageIntro": "托管应用使用 AssemblyAI Universal-2 转录，支持下方列出的语言及地区变体。Dolly Clip 根据转录内容寻找精彩片段，并生成原语言字幕。",
     "searchLabel": "查找你的语言",
     "searchPlaceholder": "使用你的语言或英语搜索…",
     "resultCount": "显示 {count} / {total} 种语言及变体",
@@ -659,8 +659,8 @@
         "answer": "不需要。托管应用会自动检测每个视频的口语语言。更改界面语言不会改变转录语言。清晰的人声和较少的背景噪音有助于准确检测。"
       },
       "translation": {
-        "question": "SupoClip 可以翻译或配音吗？",
-        "answer": "SupoClip 使用视频中说话的语言生成转录和字幕。自动字幕翻译和配音目前不属于剪辑流程。导出前，你可以在编辑器中修正字幕文字。"
+        "question": "Dolly Clip 可以翻译或配音吗？",
+        "answer": "Dolly Clip 使用视频中说话的语言生成转录和字幕。自动字幕翻译和配音目前不属于剪辑流程。导出前，你可以在编辑器中修正字幕文字。"
       },
       "mixed": {
         "question": "如果视频在多种语言之间切换怎么办？",

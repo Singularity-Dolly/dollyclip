@@ -1,6 +1,6 @@
 # YouTube API data retention
 
-SupoClip publishes clips to YouTube and reads back a few things through the YouTube Data API. The
+Dolly Clip publishes clips to YouTube and reads back a few things through the YouTube Data API. The
 [YouTube API Services Developer Policies](https://developers.google.com/youtube/terms/developer-policies)
 limit how long that data may be stored: it is refreshed or deleted within 30 days, and deleted as soon as
 the user disconnects, revokes access or deletes their account. This page lists what we store, when each
@@ -27,7 +27,7 @@ channel again creates a new row. Posts of a purged account show as published wit
 | Event | What happens | When |
 |---|---|---|
 | User disconnects YouTube (Settings → Social) | Grant revoked at Google, tokens cleared, everything above deleted for that connection; social tool results in the workspace's agent chats blanked | In the same request; the hourly job retries a failed purge |
-| User deletes their SupoClip account | Every connection disconnected as above, then the account's rows cascade away | Before the account row is deleted |
+| User deletes their Dolly Clip account | Every connection disconnected as above, then the account's rows cascade away | Before the account row is deleted |
 | Access revoked at Google (token refresh answers `invalid_grant`) | Connection disconnected and purged as on a disconnect; scheduled posts cancelled | The next time we use the token: the hourly metrics refresh, a publish, or the sweep within 7 days |
 | The Google account no longer has a channel | Connection disconnected, grant revoked, data purged | Next sweep that reaches it |
 | A video was deleted on YouTube | Its video id, link and statistics deleted | Next refresh of that post |

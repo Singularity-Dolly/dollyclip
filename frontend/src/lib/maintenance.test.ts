@@ -1,7 +1,7 @@
 import { bannerWindow, formatMaintenanceRange, maintenancePhase, type MaintenanceWindow } from "./maintenance";
 
 const window = (id: string, startsAt: string, endsAt: string): MaintenanceWindow => ({
-  id, title: "Server updates", description: "SupoClip will be briefly unavailable.", startsAt, endsAt,
+  id, title: "Server updates", description: "Dolly Clip will be briefly unavailable.", startsAt, endsAt,
 });
 const sunday = window("sunday", "2026-12-06T15:00:00Z", "2026-12-06T16:00:00Z");
 const at = (iso: string) => new Date(iso).getTime();

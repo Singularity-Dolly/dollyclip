@@ -5,7 +5,9 @@ import { describe, expect, it } from "vitest";
 
 import { AssistantConnect } from "./assistant-connect";
 import { ASSISTANT_CONNECTORS, claudeCodeOAuthCommands } from "@/lib/assistant-connectors";
-import { HOSTED_MCP_URL } from "@/lib/site";
+
+const MCP_URL = "https://mcp.example.com/mcp";
+process.env.NEXT_PUBLIC_MCP_URL = MCP_URL;
 
 const OFFICIAL_HOSTS: Record<string, string[]> = {
   claude: ["claude.ai", "claude.com"],
@@ -42,8 +44,8 @@ describe("assistant connectors", () => {
   });
 
   it("signs Claude Code in with OAuth instead of a pasted key", () => {
-    expect(claudeCodeOAuthCommands(HOSTED_MCP_URL)).toBe(
-      "claude mcp add --transport http supoclip https://mcp.supoclip.com/mcp\nclaude mcp login supoclip",
+    expect(claudeCodeOAuthCommands(MCP_URL)).toBe(
+      "claude mcp add --transport http dollyclip https://mcp.example.com/mcp\nclaude mcp login dollyclip",
     );
   });
 });
@@ -52,7 +54,7 @@ describe("AssistantConnect", () => {
   it("shows each assistant's steps and opens its connector page in a new tab", () => {
     render(<AssistantConnect />);
     const section = screen.getByRole("region", { name: "Connect Claude, ChatGPT or Grok" });
-    expect(within(section).getAllByText(HOSTED_MCP_URL).length).toBeGreaterThan(0);
+    expect(within(section).getAllByText(MCP_URL).length).toBeGreaterThan(0);
 
     const open = screen.getByRole("link", { name: /Open Claude/ });
     expect(open).toHaveAttribute("href", "https://claude.ai/customize/connectors");

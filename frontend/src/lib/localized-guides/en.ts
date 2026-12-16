@@ -6,9 +6,9 @@ export const enShellExtras: ArticleShellExtras = {
 };
 
 export const enClipExamplesChrome: ClipExamplesChrome = {
-  eyebrow: "Made with SupoClip",
+  eyebrow: "Made with Dolly Clip",
   fullClipMeta: (durationSeconds, sourceRange) => `${durationSeconds}s full clip · source ${sourceRange}`,
-  videoAriaLabel: (clipTitle, sourceTitle) => `${clipTitle} — SupoClip example from ${sourceTitle}`,
+  videoAriaLabel: (clipTitle, sourceTitle) => `${clipTitle} — Dolly Clip example from ${sourceTitle}`,
   sourcePrefix: "Source:",
   watchOriginal: "Watch the original moment",
   detailsSummary: "Source, license, and edits",
@@ -21,8 +21,8 @@ export const enClipExamplesChrome: ClipExamplesChrome = {
 };
 
 export const enEditorFigure = {
-  ariaLabel: "Open the full-size SupoClip editor screenshot",
-  alt: "SupoClip caption editor showing style controls, a word-level transcript, and safe-area preview",
+  ariaLabel: "Open the full-size Dolly Clip editor screenshot",
+  alt: "Dolly Clip caption editor showing style controls, a word-level transcript, and safe-area preview",
   caption:
     "Editor screenshot using a sample video. The caption controls and transcript sit beside the preview; open the image to inspect them at full size.",
 };
@@ -61,19 +61,19 @@ export const enGta6Copy: Gta6ArticleCopy = {
         "Rockstar's video policy allows fan videos of its games for non-commercial use and lets Take-Two remove footage at any time. It specifically targets the ending, big story reveals, isolated cutscenes and pre-release footage. Monetizing is not explicitly granted, so read the policy and your campaign's rules before you count on the money.",
     },
     {
-      question: "Can SupoClip clip a GTA 6 stream while it's live?",
+      question: "Can Dolly Clip clip a GTA 6 stream while it's live?",
       answer:
         "On Creator and Team, yes: paste the channel link while the stream is live and clip the newest 15 minutes to 2 hours, or keep clipping every 30 minutes until it ends. Other plans work on recordings: a Twitch or Kick VOD or clip, a YouTube video, or a file you upload.",
     },
     {
       question: "Will the AI find every good GTA 6 moment?",
       answer:
-        "No. SupoClip picks moments from what is said, so narrated chases, reactions and opinions land on its shortlist. A silent near-miss or physics glitch may not. Note those timestamps while you watch and cut them by hand.",
+        "No. Dolly Clip picks moments from what is said, so narrated chases, reactions and opinions land on its shortlist. A silent near-miss or physics glitch may not. Note those timestamps while you watch and cut them by hand.",
     },
     {
       question: "How many GTA 6 clips do I get from one stream?",
       answer:
-        "SupoClip's shortlist grows with the length of the video, roughly one candidate per five minutes up to a cap. Keep only the ones that work on their own; a few finished clips beat twenty rough ones.",
+        "Dolly Clip's shortlist grows with the length of the video, roughly one candidate per five minutes up to a cap. Keep only the ones that work on their own; a few finished clips beat twenty rough ones.",
     },
     {
       question: "What about the in-game radio music?",
@@ -86,10 +86,10 @@ export const enGta6Copy: Gta6ArticleCopy = {
     body: "Paste a finished Twitch, Kick or YouTube VOD. Review the shortlist, fix the framing and captions, and post the clips you'd actually watch.",
     label: "Clip a GTA 6 VOD",
   },
-  heroCaption: "Original illustration. SupoClip is not affiliated with Rockstar Games or Take-Two Interactive.",
+  heroCaption: "Original illustration. Dolly Clip is not affiliated with Rockstar Games or Take-Two Interactive.",
   intro: [
     "Your feed is full of them: a streamer's face on top, a GTA chase underneath, captions bouncing word by word, and someone in the comments asking how much the clipper got paid. Clipping GTA 6 is the obvious play of the season, and it does pay some people. It pays the ones who treat it like editing, not like a lottery ticket.",
-    "This guide is the full workflow: where clips come from, what campaigns actually pay, which rules get videos taken down, and how to go from a four-hour VOD to a handful of vertical clips with SupoClip. The visual tools along the way are interactive; change their numbers to your own.",
+    "This guide is the full workflow: where clips come from, what campaigns actually pay, which rules get videos taken down, and how to go from a four-hour VOD to a handful of vertical clips with Dolly Clip. The visual tools along the way are interactive; change their numbers to your own.",
   ],
   whyNow: {
     heading: "Why everyone is clipping GTA 6 right now",
@@ -118,7 +118,7 @@ export const enGta6Copy: Gta6ArticleCopy = {
     li2AfterLink:
       " exclude reused content without meaningful commentary or editing, so a raw re-upload of somebody else's gameplay is the wrong plan.",
     mathIntro:
-      "The math for campaigns is simple and humbling. At $1 per 1,000 views, 100,000 approved views is $100. Try your own numbers below, including what the SupoClip plan you would need costs:",
+      "The math for campaigns is simple and humbling. At $1 per 1,000 views, 100,000 approved views is $100. Try your own numbers below, including what the Dolly Clip plan you would need costs:",
   },
   rules: {
     heading: "The rules that get GTA 6 clips taken down",
@@ -132,16 +132,16 @@ export const enGta6Copy: Gta6ArticleCopy = {
   },
   workflow: {
     heading: "The workflow: from a GTA 6 VOD to finished clips",
-    lead: "Here is the whole process at a glance. The split matters: SupoClip does the repetitive work (transcribing, shortlisting, cropping, timing captions) so your attention goes to the decisions only you can make.",
+    lead: "Here is the whole process at a glance. The split matters: Dolly Clip does the repetitive work (transcribing, shortlisting, cropping, timing captions) so your attention goes to the decisions only you can make.",
     s1Heading: "1. Pick a VOD you're allowed to clip",
     s1Body:
       "Use your own stream, or the VODs a campaign names. On Creator and Team you can clip the stream while it's still live; on other plans, wait until the broadcast ends. Paste a Twitch or Kick VOD or clip link, a YouTube link, or upload the file. Hosted plans are metered in minutes of source video, so a four-hour VOD uses 240 minutes, whether you keep three clips or ten.",
-    s2Heading: "2. Let SupoClip shortlist, then look for what it can't hear",
+    s2Heading: "2. Let Dolly Clip shortlist, then look for what it can't hear",
     s2Body:
-      "SupoClip transcribes the stream and proposes moments, each with hook, engagement, value and shareability scores. Use the scores to decide what to watch first, not as a view forecast. Because the shortlist comes from speech, it is strong on narrated chases, reactions, opinions and answers to chat, and blind to a silent near-miss.",
+      "Dolly Clip transcribes the stream and proposes moments, each with hook, engagement, value and shareability scores. Use the scores to decide what to watch first, not as a view forecast. Because the shortlist comes from speech, it is strong on narrated chases, reactions, opinions and answers to chat, and blind to a silent near-miss.",
     s3Heading: "3. Frame the streamer and the gameplay",
     s3BodyBefore:
-      "Most GTA streams put the webcam in a corner. Cropped naively to 9:16, you get either a giant face or a sliver of the game. SupoClip detects a steady corner webcam and stacks it above the gameplay:",
+      "Most GTA streams put the webcam in a corner. Cropped naively to 9:16, you get either a giant face or a sliver of the game. Dolly Clip detects a steady corner webcam and stacks it above the gameplay:",
     s3BodyAfter:
       "Watch the whole clip at phone size anyway. Check that the minimap or the car you're chasing survives the crop, and that captions don't cover the action. If the moment is all gameplay, a wider frame beats a big face.",
     s4Heading: "4. Cut for a stranger",
@@ -150,11 +150,11 @@ export const enGta6Copy: Gta6ArticleCopy = {
     s5Heading: "5. Fix the captions",
     s5Body:
       "Captions are word-synced, but transcription has never heard of half of GTA 6. Correct character and place names (Lucia, Jason, Leonida, Vice City), usernames and shouted lines. Each clip also gets a short hook title at the top for its first seconds; make sure it describes what actually happens, because a promise the clip doesn't keep loses viewers and campaign approvals.",
-    editorAlt: "SupoClip caption editor with style controls, a word-level transcript and a safe-area preview",
-    editorCaption: "The SupoClip editor, shown with a sample video: transcript, caption style and preview side by side.",
+    editorAlt: "Dolly Clip caption editor with style controls, a word-level transcript and a safe-area preview",
+    editorCaption: "The Dolly Clip editor, shown with a sample video: transcript, caption style and preview side by side.",
     s6Heading: "6. Export, publish and submit",
     s6Body:
-      "Export in 9:16 for TikTok, Shorts or Reels, or publish to connected TikTok and YouTube accounts straight from SupoClip. On Creator you can schedule posts ahead, which helps you keep a steady pace through launch week. For campaigns, submit each link as soon as it is live, and keep a simple log: source VOD, timestamp, kind of moment, views.",
+      "Export in 9:16 for TikTok, Shorts or Reels, or publish to connected TikTok and YouTube accounts straight from Dolly Clip. On Creator you can schedule posts ahead, which helps you keep a steady pace through launch week. For campaigns, submit each link as soon as it is live, and keep a simple log: source VOD, timestamp, kind of moment, views.",
     scheduleLinkLabel: "How to schedule a week of Shorts from one recording",
   },
   launchWeek: {
@@ -220,13 +220,13 @@ export const enGta6Copy: Gta6ArticleCopy = {
     capHint: "Many campaigns stop paying a clip past a set amount. 0 means no cap.",
     vodHoursLabel: "Stream hours you clip per month",
     vodHoursUnit: "h",
-    vodHoursHint: "Hosted SupoClip meters minutes of source video, not clips.",
+    vodHoursHint: "Hosted Dolly Clip meters minutes of source video, not clips.",
     payoutLabel: "Estimated payout",
     payoutDetail: (clipsPerMonth, formattedViews) => `${clipsPerMonth} clips · ${formattedViews} views a month`,
     perClipLabel: "Per clip",
     cappedDetail: "Every clip hits the cap at this view count.",
     uncappedDetail: "Below the per-clip cap.",
-    afterPlanLabel: "After SupoClip plan",
+    afterPlanLabel: "After Dolly Clip plan",
     planFitsDetail: (minutes, planName, formattedPrice, planMinutes) =>
       `${minutes} source minutes fits ${planName} (${formattedPrice}/mo, ${planMinutes} min).`,
     planOverDetail: (minutes) =>
@@ -238,9 +238,9 @@ export const enGta6Copy: Gta6ArticleCopy = {
       "Estimate only, before taxes and fees. It is not a forecast of what you will earn, and campaign budgets can run out before your views are counted.",
   },
   workflowDiagram: {
-    caption: "The GTA 6 clipping workflow · you decide, SupoClip does the repetitive part",
+    caption: "The GTA 6 clipping workflow · you decide, Dolly Clip does the repetitive part",
     youLabel: "You",
-    appLabel: "SupoClip",
+    appLabel: "Dolly Clip",
     steps: [
       { title: "Pick a VOD", you: "Your own stream, or one a campaign lets you clip", app: "Imports Twitch, Kick and YouTube links or a file" },
       { title: "Shortlist", you: "Watch candidates, note silent plays", app: "Transcribes speech and ranks spoken moments" },
@@ -259,7 +259,7 @@ export const enGta6Copy: Gta6ArticleCopy = {
     captionsHere: "captions sit here",
     outputTitle: "Clip · 9:16 · 1080×1920",
     figcaption:
-      "When SupoClip finds a steady face in an upper corner of the frame, it places the streamer in the top third and the gameplay underneath. No steady webcam, or a webcam that moves? It falls back to its other layouts, so watch the result.",
+      "When Dolly Clip finds a steady face in an upper corner of the frame, it places the streamer in the top third and the gameplay underneath. No steady webcam, or a webcam that moves? It falls back to its other layouts, so watch the result.",
   },
   clipAnatomy: {
     eyebrow: "Anatomy of one clip",
@@ -341,7 +341,7 @@ export const enGta6Copy: Gta6ArticleCopy = {
     eyebrow: "Moment map · example stream",
     title: "One four-hour GTA 6 stream, three kinds of moment",
     description:
-      "Select a marker. SupoClip reads the transcript, so spoken moments land on its shortlist; silent plays need your eyes, and spoilers stay out.",
+      "Select a marker. Dolly Clip reads the transcript, so spoken moments land on its shortlist; silent plays need your eyes, and spoilers stay out.",
     legendAria: "Legend",
     momentsAria: "Moments in the stream",
     kinds: {

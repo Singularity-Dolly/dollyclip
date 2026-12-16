@@ -1,3 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="SupoClip icon">
-  <image href="/icon.png" width="1024" height="1024" />
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- Dolly app icon, "the action button": Dolly Design System (Official) > Logos, node 2:703. -->
+  <defs>
+    <linearGradient id="tile" gradientUnits="userSpaceOnUse" x1="54.335" y1="-4.752" x2="65.665" y2="124.752">
+      <stop offset="0" stop-color="#0B1670" />
+      <stop offset="1" stop-color="#1B2FB4" />
+    </linearGradient>
+    <filter id="glow-outer" x="-1" y="-1" width="3" height="3">
+      <feGaussianBlur stdDeviation="10" />
+    </filter>
+    <filter id="glow-inner" x="-1" y="-1" width="3" height="3">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+    <mask id="outside-ring" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#fff" />
+      <circle cx="60" cy="60" r="29" fill="#000" />
+    </mask>
+    <clipPath id="inside-ring">
+      <circle cx="60" cy="60" r="29" />
+    </clipPath>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#tile)" />
+  <g mask="url(#outside-ring)">
+    <circle cx="60" cy="60" r="29" fill="#8CA0FF" fill-opacity="0.6" filter="url(#glow-outer)" />
+  </g>
+  <g clip-path="url(#inside-ring)">
+    <path d="M0 0H120V120H0Z M60 31a29 29 0 1 0 0.001 0Z" fill="#8CA0FF" fill-opacity="0.4" fill-rule="evenodd" filter="url(#glow-inner)" />
+  </g>
+  <circle cx="60" cy="60" r="28" fill="none" stroke="#fff" stroke-opacity="0.95" stroke-width="2" />
+  <path d="M51.5 51L68.5 60L51.5 69Z" fill="#fff" />
 </svg>

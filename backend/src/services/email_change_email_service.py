@@ -23,12 +23,12 @@ class EmailChangeEmailService:
         if new_address:
             # Whoever typed this address chose the account name, so it stays out of the mail.
             greeting = "Hi"
-            subject = "Confirm your new SupoClip email"
-            reason = "You asked to use this address for a SupoClip account. Enter this code to confirm it:"
+            subject = "Confirm your new Dolly Clip email"
+            reason = "You asked to use this address for a Dolly Clip account. Enter this code to confirm it:"
         else:
             greeting = f"Hi {first_name_for(first_name=user.first_name, full_name=user.name)}"
-            subject = "Your code to change your SupoClip email"
-            reason = "Someone, hopefully you, asked to change the email address on your SupoClip account. Enter this code to continue:"
+            subject = "Your code to change your Dolly Clip email"
+            reason = "Someone, hopefully you, asked to change the email address on your Dolly Clip account. Enter this code to continue:"
         footer = (
             f"The code expires in {CODE_MINUTES} minutes. If you didn't ask for this, "
             "ignore this email. Nothing changes without the code."
@@ -39,16 +39,16 @@ class EmailChangeEmailService:
                 f"<p>{escape(greeting)},</p><p>{escape(reason)}</p>"
                 '<p style="font-size:28px;font-weight:700;letter-spacing:6px;margin:24px 0">'
                 f"{escape(code)}</p>"
-                f"<p>{escape(footer)}</p><p>Team SupoClip</p>"
+                f"<p>{escape(footer)}</p><p>Team Dolly Clip</p>"
             ),
-            text=f"{greeting},\n\n{reason}\n\n{code}\n\n{footer}\n\nTeam SupoClip",
+            text=f"{greeting},\n\n{reason}\n\n{code}\n\n{footer}\n\nTeam Dolly Clip",
         )
         return await self.email_service.send_email(recipient, content)
 
     async def send_changed_notice(self, user: User, old_email: str, new_email: str) -> dict:
         name = first_name_for(first_name=user.first_name, full_name=user.name)
         body = (
-            f"The email address on your SupoClip account was changed from {old_email} "
+            f"The email address on your Dolly Clip account was changed from {old_email} "
             f"to {new_email}. Sign-in, receipts and notifications now go to the new address, "
             "and other devices were signed out."
         )
@@ -57,12 +57,12 @@ class EmailChangeEmailService:
             "secure your account."
         )
         content = EmailContent(
-            subject="Your SupoClip email address was changed",
+            subject="Your Dolly Clip email address was changed",
             html=(
                 f"<p>Hi {escape(name)},</p><p>{escape(body)}</p>"
-                f"<p>{escape(warning)}</p><p>Team SupoClip</p>"
+                f"<p>{escape(warning)}</p><p>Team Dolly Clip</p>"
             ),
-            text=f"Hi {name},\n\n{body}\n\n{warning}\n\nTeam SupoClip",
-            reply_to=("support@supoclip.com",),
+            text=f"Hi {name},\n\n{body}\n\n{warning}\n\nTeam Dolly Clip",
+            reply_to=("support@dollysetgo.com",),
         )
         return await self.email_service.send_email(old_email, content)

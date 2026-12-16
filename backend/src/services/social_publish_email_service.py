@@ -132,7 +132,7 @@ class SocialPublishEmailService:
             button_html = email_button(live_url, f"View on {provider_label}")
             secondary_url = task_url or analytics_url
             secondary_label = (
-                "open the clip in SupoClip" if task_url else "view your posts in SupoClip"
+                "open the clip in Dolly Clip" if task_url else "view your posts in Dolly Clip"
             )
             footer_html = (
                 f'<p>You can also <a href="{escape(secondary_url, quote=True)}">'
@@ -143,21 +143,21 @@ class SocialPublishEmailService:
             links_text = (
                 f"View on {provider_label}: {live_url}\n"
                 + (
-                    f"Open in SupoClip: {task_url}\n"
+                    f"Open in Dolly Clip: {task_url}\n"
                     if task_url
-                    else f"View your posts in SupoClip: {analytics_url}\n"
+                    else f"View your posts in Dolly Clip: {analytics_url}\n"
                 )
                 + f"Notification settings: {settings_url}"
             )
         else:
             primary_url = task_url or analytics_url
-            button_html = email_button(primary_url, "Open in SupoClip")
+            button_html = email_button(primary_url, "Open in Dolly Clip")
             footer_html = (
                 f'<p>You can <a href="{escape(settings_url, quote=True)}">'
                 "manage your notification settings</a> anytime.</p>"
             )
             links_text = (
-                f"Open in SupoClip: {primary_url}\n"
+                f"Open in Dolly Clip: {primary_url}\n"
                 f"Notification settings: {settings_url}"
             )
 
@@ -168,12 +168,12 @@ class SocialPublishEmailService:
                 f"<p>{headline_html}</p>"
                 f"{button_html}"
                 f"{footer_html}"
-                "<p>Team SupoClip</p>"
+                "<p>Team Dolly Clip</p>"
             ),
             text=(
                 f"Hi {first_name},\n\n"
                 f"{headline_text}\n\n"
                 f"{links_text}\n\n"
-                "Team SupoClip"
+                "Team Dolly Clip"
             ),
         )

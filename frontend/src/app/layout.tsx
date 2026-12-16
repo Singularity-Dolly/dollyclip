@@ -14,7 +14,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { QueryProvider } from "@/components/query-provider";
 import { intlLocale } from "@/i18n/config";
 import { CORE_CLIENT_NAMESPACES, pickMessages } from "@/i18n/client-messages";
-import { APP_STORE_ID, COMPANY_NAME, getSiteUrl } from "@/lib/site";
+import { COMPANY_NAME, getSiteUrl } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -49,21 +49,20 @@ export async function generateMetadata(): Promise<Metadata> {
   },
   description: t("description"),
   metadataBase: new URL(getSiteUrl()),
-  applicationName: "SupoClip",
-  authors: [{ name: "SupoClip Team", url: getSiteUrl() }],
-  creator: "SupoClip Team",
+  applicationName: "Dolly Clip",
+  authors: [{ name: "Dolly Clip Team", url: getSiteUrl() }],
+  creator: "Dolly Clip Team",
   publisher: COMPANY_NAME,
   category: t("category"),
   icons: {
     icon: "/icon.png",
   },
   itunes: {
-    appId: APP_STORE_ID,
   },
   openGraph: {
     title: t("title"),
     description: t("openGraphDescription"),
-    siteName: "SupoClip",
+    siteName: "Dolly Clip",
     type: "website",
   },
   twitter: {

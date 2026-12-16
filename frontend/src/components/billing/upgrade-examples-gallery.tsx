@@ -131,7 +131,7 @@ function GalleryVideoCard({
 }
 
 /**
- * Moving 2-column collage of real live-playing SupoClip vertical videos shown in the upgrade modal.
+ * Moving 2-column collage of real live-playing Dolly Clip vertical videos shown in the upgrade modal.
  * Seeds instantly from bundled local clips, hydrates asynchronously from `/api/examples`,
  * pauses on hover, and falls back to static posters under `prefers-reduced-motion: reduce`.
  */

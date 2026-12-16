@@ -21,7 +21,7 @@ How to write instead:
 
 ## Project Overview
 
-SupoClip is an open-source alternative to OpusClip — an AI-powered video clipping tool that transforms long-form content into viral short clips. Licensed under the SupoClip Noncommercial Source License (v1.1: noncommercial use plus monetized use by individual creators; companies, agencies, client work and paid hosting need written permission). Keep the copies in `backend/` and `mcp/` in sync with the root `LICENSE` for packaging.
+Dolly Clip is an open-source alternative to OpusClip — an AI-powered video clipping tool that transforms long-form content into viral short clips. Licensed under the SupoClip Noncommercial Source License (v1.1: noncommercial use plus monetized use by individual creators; companies, agencies, client work and paid hosting need written permission). Keep the copies in `backend/` and `mcp/` in sync with the root `LICENSE` for packaging.
 
 ## Development Commands
 
@@ -526,7 +526,7 @@ publishes for them. Full design in `docs/creator-agent.md`.
   upgrade dialog's `agent` reason) plus the `creator_agent` feature flag. The choice screen goes to full access
   and accounts created since `AGENT_ONBOARDING_SINCE` (`offer_choice`).
 - **Turns run in the API process** (`backend/src/agent/runtime.py`), stream over a Redis stream to SSE
-  (`/agent/conversations/{id}/events`), and call SupoClip's own routes in-process as the user
+  (`/agent/conversations/{id}/events`), and call Dolly Clip's own routes in-process as the user
   (`agent/api_client.py`), so every limit and check applies. Transcript is append-only content blocks in
   `agent_messages`; `publish_now`/`delete_project` wait for approval in the chat.
 - **Tools** (`agent/tools.py`): library, create project, follow-up when a project finishes, studio edits in the
@@ -605,7 +605,7 @@ Edit `backend/src/ai.py`: `simplified_system_prompt` controls selection criteria
 
 ## Observability
 
-Errors and analytics go to self-hosted PostHog (`https://ph.supoclip.com`, project "SupoClip", id `1`;
+Errors and analytics go to self-hosted PostHog (`https://ph.supoclip.com`, project "Dolly Clip", id `1`;
 history before 2026-11-24 is in EU cloud project `314504`); logs go to
 Axiom (dataset `supoclip-prod`). Everything is off unless tokens are set. Details in
 `docs/observability.md`.
@@ -619,7 +619,7 @@ Axiom (dataset `supoclip-prod`). Everything is off unless tokens are set. Detail
 - **Correlation:** an exception's `trace_id` property matches `trace_id` in Axiom logs
   (worker jobs: `task-<id>`); the PostHog distinct id is the Better Auth user id everywhere.
 - **Logs:** the `vector` service (`observability/vector.yaml`, compose profile `axiom`)
-  ships `supoclip-*` container logs and the host nginx's SupoClip logs.
+  ships `supoclip-*` container logs and the host nginx's Dolly Clip logs.
 
 ## iOS App
 
@@ -648,7 +648,7 @@ high-cap fallback actors are not called. Runbook: `docs/youtube-download.md`.
 ## MCP Server
 
 `mcp/` is a standalone [MCP](https://modelcontextprotocol.io) server
-(`supoclip-mcp`, Python/FastMCP, stdio) that exposes SupoClip to MCP clients
+(`supoclip-mcp`, Python/FastMCP, stdio) that exposes Dolly Clip to MCP clients
 (Claude Desktop/Code, Cursor, …). It is a thin client over the REST API.
 
 - **Default target:** the hosted API `https://api.supoclip.com`. Override with

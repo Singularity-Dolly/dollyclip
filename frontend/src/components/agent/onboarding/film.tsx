@@ -107,7 +107,7 @@ export function cursorAt(t: number, home: { x: number; y: number }, path: readon
 }
 
 /**
- * A real SupoClip clip playing silently in a film. Plays only while its film is on screen, so
+ * A real Dolly Clip clip playing silently in a film. Plays only while its film is on screen, so
  * the page never decodes videos nobody can see.
  */
 export function FilmClip({ src, poster, playing, className }: { src: string; poster: string; playing: boolean; className?: string }) {

@@ -47,7 +47,7 @@ browser ── POST /agent/conversations/{id}/messages ──▶ API: append use
 browser ◀── SSE /agent/conversations/{id}/events ──── Redis stream agent:conversation:{id}:events
 ```
 
-- **Tools are API calls.** `agent/api_client.py` calls SupoClip's own routes through `httpx.ASGITransport`,
+- **Tools are API calls.** `agent/api_client.py` calls Dolly Clip's own routes through `httpx.ASGITransport`,
   signed like the web app. Billing, plan limits, feature flags, team scopes and validation all apply; the agent
   can't do anything the person couldn't. Only `find_clips`, the create defaults and the memory notes read or
   write SQL directly, scoped the same way as the task list.

@@ -36,10 +36,10 @@
   "maybeLater": "Quizá después",
   "prorated": "Confirmas el cambio en Stripe y solo pagas la diferencia prorrateada.",
   "cancelAnytime": "Cancela cuando quieras · Pago seguro con Stripe",
-  "appStore": "Tu suscripción se administra en el App Store. Puedes cambiar de plan en la app de SupoClip para iOS.",
+  "appStore": "Tu suscripción se administra en el App Store. Puedes cambiar de plan en la app de Dolly Clip para iOS.",
   "selfHosted": {
     "title": "Autohospedado",
-    "body": "Ejecuta SupoClip en tu computadora, sin suscripción ni límite mensual de videos. Hay que configurarlo; tú pones el equipo y los servicios de IA de pago que elijas.",
+    "body": "Ejecuta Dolly Clip en tu computadora, sin suscripción ni límite mensual de videos. Hay que configurarlo; tú pones el equipo y los servicios de IA de pago que elijas.",
     "guide": "Guía de autohospedaje"
   },
   "upgrade": {
@@ -154,7 +154,7 @@
   "manageTeamSeats": "Gestionar equipo y puestos",
   "teamAskOwner": "{team} usa una suscripción compartida de Equipo. Pide al propietario del equipo que active el plan o agregue puestos.",
   "gallery": {
-    "regionLabel": "Clips de ejemplo creados con SupoClip",
+    "regionLabel": "Clips de ejemplo creados con Dolly Clip",
     "viewAll": "Más ejemplos"
   }
 }

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-This guide collects the most common operational issues with SupoClip and how to diagnose them.
+This guide collects the most common operational issues with Dolly Clip and how to diagnose them.
 
 ## Start Here
 
@@ -52,7 +52,7 @@ started before a column or table was added never gets it. The frontend log names
 cause (`P2022`, "column ... does not exist") and, at startup, lists what is missing:
 
 ```bash
-docker compose logs frontend | grep -i -E "SupoClip\]|P2022"
+docker compose logs frontend | grep -i -E "Dolly Clip\]|P2022"
 ```
 
 Bring the database up to date. The script is idempotent and changes no existing data:

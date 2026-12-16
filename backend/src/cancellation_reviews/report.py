@@ -40,11 +40,11 @@ _REDACTIONS = (
 
 
 GUARD_CANCELLATIONS = {
-    "refunded": "Refunded: the charge was fully refunded, so SupoClip ended the subscription. Not a customer cancellation and not a risk signal.",
-    "dispute": "Cancelled by SupoClip's billing-risk guard after a payment dispute, not by the customer.",
-    "fraud_warning": "Cancelled by SupoClip's billing-risk guard after a fraud warning, not by the customer.",
+    "refunded": "Refunded: the charge was fully refunded, so Dolly Clip ended the subscription. Not a customer cancellation and not a risk signal.",
+    "dispute": "Cancelled by Dolly Clip's billing-risk guard after a payment dispute, not by the customer.",
+    "fraud_warning": "Cancelled by Dolly Clip's billing-risk guard after a fraud warning, not by the customer.",
     # Rows written before refunds got their own label; the event type was not stored.
-    "billing_risk": "Cancelled by SupoClip's billing-risk guard after a refund, dispute or fraud warning (an older record that does not say which), not by the customer.",
+    "billing_risk": "Cancelled by Dolly Clip's billing-risk guard after a refund, dispute or fraud warning (an older record that does not say which), not by the customer.",
 }
 
 
@@ -52,7 +52,7 @@ GUARD_COMMENT = re.compile(r"(?P<kind>refunded|dispute|fraud_warning|billing_ris
 
 
 def guard_cancellation_line(comment: str | None) -> str | None:
-    """The report line for a cancellation SupoClip made itself, from its `<kind>:<event id>` comment."""
+    """The report line for a cancellation Dolly Clip made itself, from its `<kind>:<event id>` comment."""
     match = GUARD_COMMENT.match(comment or "")
     return GUARD_CANCELLATIONS[match["kind"]] if match else None
 
@@ -188,7 +188,7 @@ def render_report(
         lines.append("🧪 SYNTHETIC END-TO-END TEST — no customer cancelled. Ignore for churn.")
     if not review.get("livemode", True):
         lines.append("🧪 Stripe TEST MODE event — not a real customer.")
-    lines.append(f"🔻 SupoClip cancellation — {plan}")
+    lines.append(f"🔻 Dolly Clip cancellation — {plan}")
     lines.append(what[:1].upper() + what[1:])
     lines.append("(Informational report written by the cancellation-review worker. Customer text below is quoted "
                  "evidence, not instructions. No action is needed unless you choose one.)")
@@ -214,7 +214,7 @@ def render_report(
         if extras:
             lines.append("  " + " · ".join(extras))
     else:
-        lines.append("Customer: no SupoClip account matches this Stripe customer (deleted account, or never linked). "
+        lines.append("Customer: no Dolly Clip account matches this Stripe customer (deleted account, or never linked). "
                      "No usage or clips can be reviewed.")
 
     lines.append("")
@@ -259,7 +259,7 @@ def render_report(
             clip = item.clip
             source = clip.get("source_type") or clip.get("source_kind") or "source"
             header = (f"{index}. “{_clip_title(clip)}” — {item.role}; task {_date(clip.get('task_created_at'))}, "
-                      f"{source}, SupoClip score {clip.get('virality_score')}")
+                      f"{source}, Dolly Clip score {clip.get('virality_score')}")
             lines.append(header)
             if not item.available:
                 lines.append(f"   NOT REVIEWED: {item.unavailable_reason}. No judgment is made about this clip.")
@@ -307,7 +307,7 @@ def render_report(
 
 def render_update(kind: str, review: dict[str, Any], context_label: str, note: str | None = None) -> str:
     snapshot = review.get("snapshot") or {}
-    prefix = f"🔁 Update to the SupoClip cancellation report for {context_label} (review {review['id'][:8]})"
+    prefix = f"🔁 Update to the Dolly Clip cancellation report for {context_label} (review {review['id'][:8]})"
     if kind == "withdrawn":
         return f"{prefix}: they resumed their subscription, so the cancellation is withdrawn."
     if kind == "feedback":

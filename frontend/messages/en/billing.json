@@ -36,10 +36,10 @@
   "maybeLater": "Maybe later",
   "prorated": "You'll confirm the change on Stripe and only pay the prorated difference.",
   "cancelAnytime": "Cancel anytime · Secure checkout with Stripe",
-  "appStore": "Your subscription is managed through the App Store. You can change plans in the SupoClip iOS app.",
+  "appStore": "Your subscription is managed through the App Store. You can change plans in the Dolly Clip iOS app.",
   "selfHosted": {
     "title": "Self-hosted",
-    "body": "Run SupoClip on your own computer with no subscription or monthly video limit. Setup required; you provide the hardware and any paid AI services you choose.",
+    "body": "Run Dolly Clip on your own computer with no subscription or monthly video limit. Setup required; you provide the hardware and any paid AI services you choose.",
     "guide": "Self-hosting guide"
   },
   "upgrade": {
@@ -154,7 +154,7 @@
   "manageTeamSeats": "Manage team & seats",
   "teamAskOwner": "{team} uses a pooled Team subscription. Ask the team owner to start the plan or add seats.",
   "gallery": {
-    "regionLabel": "Example clips made with SupoClip",
+    "regionLabel": "Example clips made with Dolly Clip",
     "viewAll": "More examples"
   }
 }

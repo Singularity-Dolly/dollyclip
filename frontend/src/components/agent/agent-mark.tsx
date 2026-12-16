@@ -100,7 +100,7 @@ function ThoughtBubble({ still }: { still: boolean }) {
 }
 
 /**
- * Agent, SupoClip's helper: a small pebble with a face. It breathes, blinks, follows the
+ * Agent, Dolly Clip's helper: a small pebble with a face. It breathes, blinks, follows the
  * pointer when `follow` is on, ponders in a thought bubble while it works and hops when it's done.
  */
 export function AgentMark({

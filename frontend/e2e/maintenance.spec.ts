@@ -5,7 +5,7 @@ const inTwoDays = new Date(Date.now() + 26 * 60 * 60 * 1000);
 inTwoDays.setUTCMinutes(0, 0, 0);
 const window: ManagedMaintenanceWindow = {
   id: "server-updates", title: "Scheduled maintenance: server updates",
-  description: "SupoClip will be briefly unavailable while we update our servers. Clips that are already rendering finish first.",
+  description: "Dolly Clip will be briefly unavailable while we update our servers. Clips that are already rendering finish first.",
   startsAt: inTwoDays.toISOString(), endsAt: new Date(inTwoDays.getTime() + 60 * 60 * 1000).toISOString(),
   isPublished: true, hostedOnly: false,
 };
@@ -60,7 +60,7 @@ test("admins schedule, hide and delete a window", async ({ page }) => {
   await page.goto("/admin/maintenance");
   await page.getByRole("button", { name: "New maintenance window", exact: true }).click();
   await page.getByLabel("Title", { exact: true }).fill("Server updates");
-  await page.getByLabel("What users should know", { exact: true }).fill("SupoClip will be briefly unavailable.");
+  await page.getByLabel("What users should know", { exact: true }).fill("Dolly Clip will be briefly unavailable.");
   await page.getByLabel("Show in the app and on the status page").check();
   await page.getByRole("button", { name: "Save and publish", exact: true }).click();
   await expect(page.getByText("Scheduled", { exact: true })).toBeVisible();

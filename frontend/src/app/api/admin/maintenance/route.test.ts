@@ -8,7 +8,7 @@ vi.mock("@/server/session", () => ({ getServerSession: vi.fn() }));
 vi.mock("@/server/prisma", () => ({ getPrismaClient: vi.fn() }));
 
 const body = {
-  title: "Server updates", description: "SupoClip will be briefly unavailable.",
+  title: "Server updates", description: "Dolly Clip will be briefly unavailable.",
   startsAt: "2026-12-06T15:00:00Z", endsAt: "2026-12-06T16:00:00Z", isPublished: true, hostedOnly: true,
 };
 const request = (value: unknown, method = "POST", origin?: string) => new Request("https://supoclip.com/api/admin/maintenance", {

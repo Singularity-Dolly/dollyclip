@@ -1,5 +1,5 @@
 [Unit]
-Description=SupoClip render worker autoscaler (one run)
+Description=Dolly Clip render worker autoscaler (one run)
 After=network-online.target docker.service
 Wants=network-online.target
 

@@ -134,8 +134,8 @@ export default function AcceptInvitePage({
     <main className="flex min-h-dvh flex-col items-center justify-center bg-canvas px-4 py-16">
       <div className="w-full max-w-md rounded-2xl border bg-background p-6 shadow-xs sm:p-8">
         <Link href="/" className="mb-6 inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight">
-          <Image src="/logo.png" alt="SupoClip" width={24} height={24} className="size-6 dark:invert" />
-          SupoClip
+          <Image src="/logo.svg" alt="Dolly Clip" width={24} height={24} className="size-6" />
+          Dolly Clip
         </Link>
 
         {loading ? (
