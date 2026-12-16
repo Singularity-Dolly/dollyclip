@@ -183,6 +183,10 @@ These settings affect clip generation speed, throughput, and defaults.
 | `SONIOX_HTTP_TIMEOUT_SECONDS` | `900` | Total status-polling budget in seconds after a Soniox transcription is submitted |
 | `SONIOX_REQUEST_TIMEOUT_SECONDS` | `60` | Per-request upload/submit timeout (5–300) for Soniox. Transient upload failures retry up to 3 times; the paid submission is attempted once |
 | `WHISPER_MODEL_SIZE` | `medium` in `.env.example` | Whisper model size when Whisper is used locally |
+| `OPENROUTER_STT_MODEL` | `openai/whisper-large-v3-turbo` | Speech-to-text model when `TRANSCRIPTION_PROVIDER=openrouter` (e.g. `openai/whisper-large-v3-turbo`, `elevenlabs/scribe-v2`, `assemblyai/universal-3-6-pro`). Word timestamps require a model that supports `verbose_json` |
+| `OPENROUTER_STT_CHUNK_SECONDS` | `480` | Long audio is split into chunks of this length for OpenRouter STT requests (15–1800) |
+| `OPENROUTER_STT_TIMEOUT_SECONDS` | `180` | Per-chunk HTTP timeout for OpenRouter STT (minimum 15) |
+| `OPENROUTER_STT_DIARIZE` | `auto` | Speaker diarization for OpenRouter STT: `auto` (only for models that support it), `on`, or `off` |
 | `QUEUED_TASK_TIMEOUT_SECONDS` | `180` | Marks stale queued tasks as failed instead of leaving them stuck forever |
 | `CLIP_EDGE_REVIEW` | `true` | After clips are picked, one small model call per clip (`CLIP_EDGE_LLM`) checks where it opens and closes and may move an edge by a few sentences; code validates every move. `false` keeps the rule-based sentence edges only |
 | `CLIP_EDGE_LLM` | `RERANK_LLM`, or `LLM` when reranking has no override | Override the model that reviews where clips open and close |

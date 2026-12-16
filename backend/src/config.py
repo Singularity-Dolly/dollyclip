@@ -59,6 +59,18 @@ class Config:
         self.transcription_language = self._normalize_transcription_language(
             os.getenv("TRANSCRIPTION_LANGUAGE")
         )
+        self.openrouter_stt_model = (
+            self._get_optional_env("OPENROUTER_STT_MODEL") or "openai/whisper-large-v3-turbo"
+        )
+        self.openrouter_stt_chunk_seconds = max(
+            15, min(1800, int(os.getenv("OPENROUTER_STT_CHUNK_SECONDS", "480") or 480))
+        )
+        self.openrouter_stt_timeout_seconds = max(
+            15, int(os.getenv("OPENROUTER_STT_TIMEOUT_SECONDS", "180") or 180)
+        )
+        self.openrouter_stt_diarize = (
+            self._get_optional_env("OPENROUTER_STT_DIARIZE") or "auto"
+        ).lower()
         self.llm = self._get_runtime_setting("LLM") or self._infer_default_llm()
         # Optional faster model for bulk extraction / B-roll passes (None falls back to self.llm).
         self.fast_llm = self._get_optional_env("FAST_LLM")
@@ -723,7 +735,7 @@ class Config:
     @staticmethod
     def _normalize_transcription_provider(value: str | None) -> str:
         normalized = (value or "").strip().lower().replace("-", "_")
-        if normalized in ("soniox", "whisper", "youtube_captions"):
+        if normalized in ("soniox", "whisper", "youtube_captions", "openrouter"):
             return normalized
         return "assemblyai"
 

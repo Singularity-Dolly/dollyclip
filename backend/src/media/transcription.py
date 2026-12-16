@@ -9,8 +9,11 @@ from pathlib import Path
 import assemblyai as aai
 from ..config import get_config
 from ..transcription_profile import _assemblyai_speech_models_value, transcription_profile
+import base64
 import httpx
 import json
+import shutil
+import tempfile
 import os
 import subprocess
 import threading
@@ -814,9 +817,10 @@ def get_video_transcript(
 ) -> str:
     """Get a video transcript using the configured provider.
 
-    Dispatches to AssemblyAI, Soniox, local Whisper, or YouTube captions based on
-    ``TRANSCRIPTION_PROVIDER``. ``source_url`` enables the youtube_captions
-    provider, which needs the original URL rather than a local file path.
+    Dispatches to AssemblyAI, Soniox, OpenRouter STT, local Whisper, or YouTube
+    captions based on ``TRANSCRIPTION_PROVIDER``. ``source_url`` enables the
+    youtube_captions provider, which needs the original URL rather than a local
+    file path.
     """
     logger.info(f"Getting transcript for: {video_path}")
     runtime_config = get_config()
@@ -826,6 +830,8 @@ def get_video_transcript(
         return _get_transcript_with_soniox(video_path, runtime_config)
     if provider == "whisper":
         return _get_transcript_with_whisper(video_path, runtime_config)
+    if provider == "openrouter":
+        return _get_transcript_with_openrouter(video_path, runtime_config)
     if provider == "youtube_captions":
         if not source_url:
             raise ValueError(
@@ -994,6 +1000,319 @@ def _get_transcript_with_whisper(video_path: Path, runtime_config) -> str:
         len(result),
     )
     return result
+
+
+
+# ---------------------------------------------------------------------------
+# OpenRouter Speech-to-Text
+# ---------------------------------------------------------------------------
+
+OPENROUTER_STT_URL = "https://openrouter.ai/api/v1/audio/transcriptions"
+_OPENROUTER_STT_FORMATS = {
+    ".mp3": "mp3", ".m4a": "m4a", ".wav": "wav", ".flac": "flac",
+    ".ogg": "ogg", ".opus": "opus", ".webm": "webm", ".aac": "aac",
+}
+_OPENROUTER_STT_DIARIZE_PREFIXES = ("elevenlabs/scribe", "deepgram/")
+_OPENROUTER_STT_RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
+
+
+def _openrouter_stt_language(value: Optional[str]) -> str:
+    """Normalize an app language code (e.g. en_us) to OpenRouter's ISO-639-1 code."""
+    normalized = (value or "").strip().lower().replace("-", "_")
+    if not normalized or normalized == "auto":
+        return ""
+    base = normalized.split("_")[0]
+    return base if len(base) == 2 and base.isalpha() else ""
+
+
+def _openrouter_stt_model_supports_diarize(model: str) -> bool:
+    lowered = (model or "").strip().lower()
+    return any(lowered.startswith(prefix) for prefix in _OPENROUTER_STT_DIARIZE_PREFIXES)
+
+
+def _probe_audio_duration_seconds(audio_path: Path) -> Optional[float]:
+    try:
+        result = subprocess.run(
+            [
+                "ffprobe", "-v", "error", "-show_entries", "format=duration",
+                "-of", "default=nw=1:nk=1", str(audio_path),
+            ],
+            capture_output=True, text=True, timeout=20,
+        )
+        if result.returncode != 0:
+            return None
+        raw = (result.stdout or "").strip().splitlines()
+        return float(raw[0]) if raw else None
+    except Exception:
+        return None
+
+
+def _split_audio_for_openrouter_stt(
+    audio_path: Path, chunk_seconds: int, work_dir: Path,
+) -> List[tuple[float, Path]]:
+    """Return (offset_seconds, chunk_path) pairs; long audio is re-encoded to compact 16k mono MP3."""
+    duration = _probe_audio_duration_seconds(audio_path)
+    if duration is None or duration <= chunk_seconds:
+        return [(0.0, audio_path)]
+    chunks: List[tuple[float, Path]] = []
+    offset = 0.0
+    index = 0
+    while offset < duration:
+        chunk_path = work_dir / f"chunk_{index:03d}.mp3"
+        result = run_ffmpeg_command(
+            [
+                "ffmpeg", "-y", "-nostdin", "-loglevel", "error",
+                "-ss", f"{offset:.3f}", "-t", str(int(chunk_seconds)), "-i", str(audio_path),
+                "-vn", "-ac", "1", "-ar", "16000", "-b:a", "64k",
+                "-compression_level", "9", str(chunk_path),
+            ],
+            timeout=600,
+        )
+        if result.returncode != 0 or not chunk_path.exists() or chunk_path.stat().st_size == 0:
+            raise RuntimeError(
+                f"Failed to split audio for OpenRouter transcription at {offset:.0f}s"
+            )
+        chunks.append((offset, chunk_path))
+        index += 1
+        offset += float(chunk_seconds)
+    return chunks
+
+
+def _openrouter_stt_payload(
+    audio_path: Path, model: str, language: str, diarize: bool,
+) -> Dict[str, Any]:
+    fmt = _OPENROUTER_STT_FORMATS.get(audio_path.suffix.lower(), "mp3")
+    payload: Dict[str, Any] = {
+        "model": model,
+        "input_audio": {
+            "data": base64.b64encode(audio_path.read_bytes()).decode("ascii"),
+            "format": fmt,
+        },
+        "response_format": "verbose_json",
+        "timestamp_granularities": ["segment", "word"],
+    }
+    if language:
+        payload["language"] = language
+    if diarize:
+        payload["diarize"] = True
+    return payload
+
+
+def _openrouter_stt_request(client: httpx.Client, payload: Dict[str, Any]) -> Dict[str, Any]:
+    """POST one chunk to OpenRouter STT with retries on transient failures."""
+    attempts = 3
+    for attempt in range(1, attempts + 1):
+        try:
+            response = client.post(OPENROUTER_STT_URL, json=payload)
+        except (httpx.TimeoutException, httpx.TransportError) as error:
+            if attempt < attempts:
+                time.sleep(1.5 * attempt)
+                continue
+            raise RuntimeError(
+                f"OpenRouter transcription request failed ({type(error).__name__})"
+            ) from error
+        if response.status_code == 200:
+            try:
+                data = response.json()
+            except Exception as error:
+                raise RuntimeError("OpenRouter transcription returned invalid JSON") from error
+            if not isinstance(data, dict):
+                raise RuntimeError("OpenRouter transcription returned an unexpected response")
+            return data
+        if response.status_code in _OPENROUTER_STT_RETRYABLE_STATUS and attempt < attempts:
+            time.sleep(1.5 * attempt)
+            continue
+        detail = ""
+        try:
+            body = response.json()
+            error_value = body.get("error") if isinstance(body, dict) else None
+            if isinstance(error_value, dict):
+                detail = str(error_value.get("message") or "")[:240]
+            elif isinstance(body, dict):
+                detail = str(error_value or body.get("detail") or "")[:240]
+        except Exception:
+            detail = (response.text or "")[:240]
+        raise RuntimeError(
+            f"OpenRouter transcription failed (HTTP {response.status_code}): {detail}".strip()
+        )
+    raise RuntimeError("OpenRouter transcription failed")
+
+
+def _split_plain_text_words(text: str, start_ms: int, end_ms: int) -> List[Dict[str, Any]]:
+    tokens = [token for token in re.split(r"\s+", (text or "").strip()) if token]
+    if not tokens:
+        return []
+    span = max(0, end_ms - start_ms)
+    step = span / len(tokens) if span else 0
+    return [
+        {
+            "text": token,
+            "start": int(start_ms + round(index * step)),
+            "end": int(start_ms + round((index + 1) * step)),
+            "confidence": 1.0,
+            "speaker": None,
+        }
+        for index, token in enumerate(tokens)
+    ]
+
+
+def _openrouter_result_to_transcript_data(
+    chunk_results: List[tuple[float, Dict[str, Any]]],
+    fallback_language: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Merge verbose_json chunk responses into the standard transcript-cache shape (ms)."""
+    words_data: List[Dict[str, Any]] = []
+    utterances_data: List[Dict[str, Any]] = []
+    texts: List[str] = []
+    language_code = fallback_language
+
+    for offset_seconds, result in chunk_results:
+        offset_ms = int(round(offset_seconds * 1000))
+        chunk_language = result.get("language") or result.get("language_code")
+        if chunk_language and not language_code:
+            language_code = chunk_language
+
+        chunk_text = str(result.get("text") or "").strip()
+        if chunk_text:
+            texts.append(chunk_text)
+
+        chunk_words: List[Dict[str, Any]] = []
+        for word in result.get("words") or []:
+            if not isinstance(word, dict):
+                continue
+            text = str(word.get("word") or word.get("text") or "").strip()
+            if not text:
+                continue
+            start_s, end_s = word.get("start"), word.get("end")
+            start_ms = offset_ms + int(round(float(start_s) * 1000)) if start_s is not None else offset_ms
+            end_ms = offset_ms + int(round(float(end_s) * 1000)) if end_s is not None else start_ms
+            if end_ms < start_ms:
+                end_ms = start_ms
+            confidence = word.get("confidence", 1.0)
+            chunk_words.append({
+                "text": text,
+                "start": start_ms,
+                "end": end_ms,
+                "confidence": confidence if isinstance(confidence, (int, float)) else 1.0,
+                "speaker": word.get("speaker"),
+            })
+
+        raw_segments = [segment for segment in (result.get("segments") or []) if isinstance(segment, dict)]
+        if not chunk_words and raw_segments:
+            for segment in raw_segments:
+                seg_start_s, seg_end_s = segment.get("start"), segment.get("end")
+                seg_start = offset_ms + int(round(float(seg_start_s) * 1000)) if seg_start_s is not None else offset_ms
+                seg_end = offset_ms + int(round(float(seg_end_s) * 1000)) if seg_end_s is not None else seg_start
+                chunk_words.extend(
+                    _split_plain_text_words(str(segment.get("text") or ""), seg_start, max(seg_end, seg_start))
+                )
+        if not chunk_words and not raw_segments and chunk_text:
+            duration_s = result.get("duration")
+            if isinstance(duration_s, (int, float)) and duration_s > 0:
+                span_ms = int(round(float(duration_s) * 1000))
+            else:
+                span_ms = max(1000, len(chunk_text.split()) * 350)
+            chunk_words = _split_plain_text_words(chunk_text, offset_ms, offset_ms + span_ms)
+
+        if raw_segments:
+            for segment in raw_segments:
+                seg_start_s, seg_end_s = segment.get("start"), segment.get("end")
+                seg_start = offset_ms + int(round(float(seg_start_s) * 1000)) if seg_start_s is not None else offset_ms
+                seg_end = offset_ms + int(round(float(seg_end_s) * 1000)) if seg_end_s is not None else seg_start
+                seg_end = max(seg_end, seg_start)
+                seg_text = str(segment.get("text") or "").strip()
+                seg_words = [word for word in chunk_words if seg_start <= word["start"] < max(seg_end, seg_start + 1)]
+                if seg_words and not seg_text:
+                    seg_text = " ".join(word["text"] for word in seg_words)
+                if not seg_text and not seg_words:
+                    continue
+                utterances_data.append({
+                    "text": seg_text,
+                    "start": seg_start,
+                    "end": seg_end,
+                    "speaker": segment.get("speaker"),
+                    "words": seg_words,
+                })
+        elif chunk_words:
+            utterances_data.append({
+                "text": chunk_text or " ".join(word["text"] for word in chunk_words),
+                "start": chunk_words[0]["start"],
+                "end": max(word["end"] for word in chunk_words),
+                "speaker": chunk_words[0].get("speaker"),
+                "words": chunk_words,
+            })
+        elif chunk_text:
+            utterances_data.append({
+                "text": chunk_text,
+                "start": offset_ms,
+                "end": offset_ms,
+                "speaker": None,
+                "words": [],
+            })
+
+        words_data.extend(chunk_words)
+
+    return {
+        "version": TRANSCRIPT_CACHE_SCHEMA_VERSION,
+        "words": words_data,
+        "utterances": utterances_data,
+        "text": " ".join(texts).strip(),
+        "language_code": language_code,
+    }
+
+
+def _get_transcript_with_openrouter(video_path: Path, runtime_config) -> str:
+    """Transcribe audio through OpenRouter's dedicated STT endpoint."""
+    api_key = getattr(runtime_config, "openrouter_api_key", None)
+    if not api_key:
+        raise RuntimeError(
+            "OPENROUTER_API_KEY is not set. Configure OPENROUTER_API_KEY or switch TRANSCRIPTION_PROVIDER."
+        )
+    model = getattr(runtime_config, "openrouter_stt_model", None) or "openai/whisper-large-v3-turbo"
+    chunk_seconds = int(getattr(runtime_config, "openrouter_stt_chunk_seconds", 480) or 480)
+    timeout_seconds = float(getattr(runtime_config, "openrouter_stt_timeout_seconds", 180) or 180)
+    language = _openrouter_stt_language(getattr(runtime_config, "transcription_language", "") or "")
+    diarize_setting = str(getattr(runtime_config, "openrouter_stt_diarize", "auto") or "auto").strip().lower()
+    diarize = diarize_setting == "on" or (
+        diarize_setting != "off" and _openrouter_stt_model_supports_diarize(model)
+    )
+
+    logger.info(
+        "Starting OpenRouter transcription (model: %s, chunk_seconds: %s, diarize: %s)",
+        model, chunk_seconds, diarize,
+    )
+    audio_path = _prepare_audio_for_transcription(video_path)
+    temp_dir = Path(tempfile.mkdtemp(prefix="openrouter-stt-"))
+    try:
+        chunks = _split_audio_for_openrouter_stt(audio_path, chunk_seconds, temp_dir)
+        results: List[tuple[float, Dict[str, Any]]] = []
+        headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+        with httpx.Client(headers=headers, timeout=timeout_seconds) as client:
+            for index, (offset, chunk_path) in enumerate(chunks, start=1):
+                payload = _openrouter_stt_payload(chunk_path, model, language, diarize)
+                data = _openrouter_stt_request(client, payload)
+                results.append((offset, data))
+                usage = data.get("usage") if isinstance(data.get("usage"), dict) else {}
+                logger.info(
+                    "OpenRouter transcription chunk %d/%d done (%d words, cost %s)",
+                    index, len(chunks), len(data.get("words") or []), usage.get("cost", "n/a"),
+                )
+
+        transcript_data = _openrouter_result_to_transcript_data(results, fallback_language=language or None)
+        formatted_lines = format_transcript_for_analysis(transcript_data)
+        cache_transcript_data(video_path, transcript_data, profile=transcription_profile(runtime_config))
+
+        result = "\n".join(formatted_lines)
+        logger.info(
+            "OpenRouter transcript formatted: %d segments, %d chars (%d words)",
+            len(formatted_lines), len(result), len(transcript_data["words"]),
+        )
+        return result
+    except Exception as error:
+        logger.error("Error in OpenRouter transcription: %s", error)
+        raise
+    finally:
+        shutil.rmtree(temp_dir, ignore_errors=True)
 
 
 def _get_transcript_with_youtube_captions(source_url: str) -> str:

@@ -9,6 +9,7 @@ Add a line here when a pull request changes something a user can see. Use **New*
 - **Improved:** Clip selection now sees the video. A configurable multimodal pass samples frames from each candidate window and feeds visual evidence into the comparative rerank. Short videos with two or more candidates join that rerank, the topic workflow weighs visuals too, and short sources with no usable transcript-only pick get a visually-informed retry plus a vision-seeded rescue candidate when the footage looks strong.
 - **New:** Selection strategies. `SELECTION_MODE=hybrid` runs one Astra 6.3 (`openai/gpt-6.3-astra`) taste-brief call per source with sampled frames, while Qwen 3.8 Omni Flash handles window analysis, visual reviews, edge review and reranking. `SELECTION_MODE=astra` additionally runs the final comparative rerank on Astra. Qwen thinking is capped at `medium` and stays `none`/`low` on high-volume roles.
 - **New:** The in-app agent can inspect a rendered clip's visuals on demand (`look_at_clip`).
+- **New:** OpenRouter transcription (`TRANSCRIPTION_PROVIDER=openrouter`). Uses OpenRouter's dedicated speech-to-text endpoint (`/api/v1/audio/transcriptions`, default `openai/whisper-large-v3-turbo`) with word/segment timestamps, chunking for long recordings, retries, and optional diarization for models that support it. Much faster than CPU-only local Whisper.
 
 ## 2026-12-15
 
