@@ -480,6 +480,7 @@ TASK: These candidate clips were each found by an editor who saw one stretch of 
 3. same_point_as: the candidate_id of a better-ranked clip that makes the same point (even from another speaker or another part of the video), else -1.
 4. title: 3-9 words for the clip exactly as shown, in {language_name}. Every claim, number and promise in it must be said in the clip's text; never name something that happens after the clip ends; prefer the speaker's own vivid phrase; no "nobody mentions", "secret", "you won't believe". Name the surprise or the stakes, not the subject. Bad: "Interest rates are set eight times a year". Good form: "Why one meeting doubles your mortgage".
 5. ranking: every candidate exactly once, best first, by its candidate_id. reason: one short sentence.
+When a visual evidence block accompanies the candidates (frames sampled inside each window), weigh what is on screen alongside the speech for hook, framing and picture quality.
 Write analysis first."""
     )
 

@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional, Sequence
 import httpx
 from pydantic import BaseModel, Field
 
-from .config import get_config
+from .config import cap_worker_reasoning, get_config
 
 logger = logging.getLogger(__name__)
 
@@ -66,12 +66,12 @@ def _split_model(model_name: str) -> tuple[str, Optional[str]]:
     return provider.strip().lower(), provider_model.strip() or None
 
 
-def extract_window_frames(
+def extract_labeled_frames(
     video_path: Path, start_s: float, end_s: float, count: int, out_dir: Path, width: int = 640
-) -> List[Path]:
-    """Sample ``count`` frames spread across [start_s, end_s] as JPEGs."""
+) -> List[tuple[float, Path]]:
+    """Sample ``count`` frames spread across [start_s, end_s] as timestamped JPEGs."""
     span = max(end_s - start_s, 0.5)
-    frames: List[Path] = []
+    frames: List[tuple[float, Path]] = []
     for index in range(count):
         at = start_s + span * (index + 0.5) / count
         out = out_dir / f"frame_{index:02d}.jpg"
@@ -86,8 +86,15 @@ def extract_window_frames(
             logger.debug("Vision frame extraction failed at %.1fs (%s)", at, type(error).__name__)
             continue
         if out.exists():
-            frames.append(out)
+            frames.append((at, out))
     return frames
+
+
+def extract_window_frames(
+    video_path: Path, start_s: float, end_s: float, count: int, out_dir: Path, width: int = 640
+) -> List[Path]:
+    """Sample ``count`` frames spread across [start_s, end_s] as JPEGs."""
+    return [path for _at, path in extract_labeled_frames(video_path, start_s, end_s, count, out_dir, width)]
 
 
 def _data_url(frame: Path) -> str:
@@ -99,12 +106,21 @@ async def _call_vision(model_name: str, api_key: str, messages: List[Dict[str, A
     if provider != "openrouter" or not provider_model:
         logger.info("Vision review skipped: unsupported provider for %s", provider)
         return None
-    payload = {
+    payload: Dict[str, Any] = {
         "model": provider_model,
         "messages": messages,
         "response_format": {"type": "json_object"},
         "temperature": 0.2,
     }
+    if "qwen" in provider_model.lower():
+        # Cap Qwen's thinking on the frame pass; it stays a fast, low-volume call.
+        config = get_config()
+        payload["reasoning"] = {
+            "effort": cap_worker_reasoning(
+                getattr(config, "clip_vision_reasoning", "low"),
+                getattr(config, "selection_worker_reasoning_max", "medium"),
+            )
+        }
     async with httpx.AsyncClient(timeout=timeout) as client:
         response = await client.post(
             "https://openrouter.ai/api/v1/chat/completions",
@@ -133,6 +149,51 @@ def _parse_batch(content: str, candidate: int) -> List[VisualCandidateEvidence]:
         item.setdefault("candidate", candidate if len(items) == 1 else position)
         out.append(VisualCandidateEvidence(**item))
     return out
+
+
+async def review_window(
+    video_path: Path,
+    start_s: float,
+    end_s: float,
+    excerpt: str,
+    *,
+    candidate: int = 0,
+    call_timeout: float = 90.0,
+) -> Optional[VisualCandidateEvidence]:
+    """Review one explicit window, or None when vision is unconfigured or unavailable."""
+    config = get_config()
+    if not getattr(config, "clip_vision_model", None) or not config.openrouter_api_key:
+        return None
+    evidence = await review_candidates(
+        video_path,
+        [(candidate, float(start_s), float(end_s), excerpt)],
+        model_name=config.clip_vision_model,
+        api_key=config.openrouter_api_key,
+        frames_per_candidate=config.clip_vision_frames,
+        call_timeout=call_timeout,
+    )
+    return evidence.get(candidate)
+
+
+def resolve_local_clip(clip: Dict[str, Any], work_dir: Path) -> Optional[Path]:
+    """Resolve a clip row's file_path to a local file, downloading s3:// references."""
+    reference = str(clip.get("file_path") or "").strip()
+    if not reference:
+        return None
+    if reference.startswith("s3://"):
+        try:
+            from .media_storage import MediaStorage
+
+            storage = MediaStorage()
+            target = work_dir / "clip.mp4"
+            if storage.fetch(reference, target):
+                return target
+        except Exception as error:
+            logger.warning("Could not fetch clip %s from storage (%s)", clip.get("id"), type(error).__name__)
+            return None
+        return None
+    path = Path(reference)
+    return path if path.is_file() else None
 
 
 async def review_candidates(

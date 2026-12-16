@@ -165,6 +165,7 @@ class PlanContext:
     progress: ProgressFn
     plan_cache: PlanCache
     outline_cache_key: str
+    source_video_path: Optional[str] = None
 
 
 @dataclass

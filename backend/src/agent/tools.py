@@ -12,7 +12,10 @@ or delete something wait for the person's approval (``APPROVAL_TOOLS``).
 
 from __future__ import annotations
 
+import asyncio
 import json
+import tempfile
+from pathlib import Path
 import logging
 import re
 from collections import defaultdict
@@ -24,6 +27,7 @@ from zoneinfo import ZoneInfo
 from sqlalchemy import text
 
 from ..database import AsyncSessionLocal
+from ..vision_review import resolve_local_clip, review_window
 from . import store
 from .api_client import AgentAPI, AgentAPIError, _detail_text
 from .timeutil import local_text, parse_any, parse_local
@@ -485,6 +489,47 @@ async def get_clip_transcript(ctx: ToolContext, data: dict) -> ToolOutcome:
                 }
             )
     raise ToolError("That clip isn't in this project.")
+
+
+async def look_at_clip(ctx: ToolContext, data: dict) -> ToolOutcome:
+    project_id = _id(data.get("project_id"), "project_id")
+    clip_id = _id(data.get("clip_id"), "clip_id")
+    task = await _call(ctx.api.get(f"/tasks/{project_id}"))
+    clip = next((c for c in (task.get("clips") or []) if c.get("id") == clip_id), None)
+    if clip is None:
+        raise ToolError("That clip isn't in this project.")
+    if not clip.get("file_path"):
+        raise ToolError("That clip hasn't been rendered yet, so there are no frames to look at.")
+    try:
+        duration = float(clip.get("duration") or 0)
+    except (TypeError, ValueError):
+        duration = 0.0
+    if duration <= 0:
+        duration = 30.0
+    with tempfile.TemporaryDirectory(prefix="dollyclip-look-") as tmp:
+        local = await asyncio.to_thread(resolve_local_clip, clip, Path(tmp))
+        if local is None:
+            raise ToolError("The clip file isn't reachable from this server right now.")
+        evidence = await review_window(
+            local,
+            0.0,
+            duration,
+            (clip.get("text") or clip.get("hook_title") or "")[:1200],
+            candidate=0,
+            call_timeout=45.0,
+        )
+    if evidence is None:
+        raise ToolError("Couldn't inspect the clip's visuals right now.")
+    return ToolOutcome(
+        {
+            "clip_id": clip_id,
+            "title": clip.get("hook_title"),
+            "visual_score": evidence.visual_score,
+            "on_screen": evidence.on_screen,
+            "framing": evidence.framing,
+            "rationale": evidence.rationale,
+        }
+    )
 
 
 # ----------------------------------------------------------------------
@@ -1247,6 +1292,14 @@ TOOLS: list[Tool] = [
         "The full transcript of one clip and why it was picked. Use before writing captions or planning edits.",
         _schema(dict(_PROJECT_CLIP), ["project_id", "clip_id"]),
         get_clip_transcript,
+    ),
+    Tool(
+        "look_at_clip",
+        "Look at frames from one rendered clip and report what is actually on screen (faces, action, framing, "
+        "picture quality) with a 0-100 visual score. Use when the person asks what a clip looks like, which clip "
+        "looks best visually, or before suggesting visual edits.",
+        _schema(dict(_PROJECT_CLIP), ["project_id", "clip_id"]),
+        look_at_clip,
     ),
     Tool(
         "create_project",

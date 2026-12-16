@@ -148,11 +148,15 @@ async def test_series_uses_derived_plan_and_outline_keys():
     spec = WorkflowSpec("series", WorkflowOptions(part_count=2), "short")
     config = service.config
     lengths = json.dumps([True, 600, True, []])
+    selection_sig = (
+        f"{config.selection_mode}:{config.fast_llm}:{config.selection_rerank_model}:"
+        f"{config.taste_model}:{config.clip_vision_model}"
+    )
     plan_key = hashlib.sha256(
-        f"{source_key}|wf:{spec.fingerprint()}|llm:{config.llm}|{config.rerank_llm}|cleanup:{lengths}".encode()
+        f"{source_key}|wf:{spec.fingerprint()}|llm:{config.llm}|{config.rerank_llm}|sel:{selection_sig}|cleanup:{lengths}".encode()
     ).hexdigest()
     outline_key = hashlib.sha256(
-        f"{source_key}|outline-v2|{config.llm}|{config.rerank_llm}".encode()
+        f"{source_key}|outline-v2|{config.llm}|{config.rerank_llm}|sel:{selection_sig}".encode()
     ).hexdigest()
     assert [call.args[1] for call in service.cache_repo.get_cache.await_args_list] == [source_key, plan_key]
     kwargs = service.video_service.process_video_complete.await_args.kwargs

@@ -11,6 +11,29 @@ LOCAL_OLLAMA_BASE_URL = "http://localhost:11434/v1"
 DOCKER_OLLAMA_BASE_URL = "http://host.docker.internal:11434/v1"
 
 
+_WORKER_REASONING_LEVELS = {
+    "none": 0, "off": 0, "disabled": 0, "minimal": 1, "low": 2, "medium": 3, "high": 4, "xhigh": 5,
+}
+
+
+def cap_worker_reasoning(value: str | None, ceiling: str | None = "medium") -> str:
+    """Clamp a Qwen selection-worker thinking effort to the ceiling, never above medium.
+
+    The ceiling itself is capped at medium so no env value can make Qwen think
+    harder than medium. Lower efforts pass through untouched so hot paths stay fast.
+    """
+    hard_cap = _WORKER_REASONING_LEVELS["medium"]
+    cap_level = _WORKER_REASONING_LEVELS.get((ceiling or "medium").strip().lower(), hard_cap)
+    cap_level = min(cap_level, hard_cap)
+    effort = (value or "medium").strip().lower()
+    level = _WORKER_REASONING_LEVELS.get(effort)
+    if level is None:
+        return "medium" if cap_level >= _WORKER_REASONING_LEVELS["medium"] else "low"
+    if level > cap_level:
+        return next(name for name, lvl in _WORKER_REASONING_LEVELS.items() if lvl == cap_level and name in {"none", "minimal", "low", "medium"})
+    return effort
+
+
 class Config:
     def __init__(self):
         self.openai_api_key = self._get_runtime_setting("OPENAI_API_KEY")
@@ -20,6 +43,7 @@ class Config:
         self.clip_vision_model = self._get_optional_env("CLIP_VISION_MODEL") or "openrouter:qwen/qwen3.8-omni-flash"
         self.clip_vision_frames = int(os.getenv("CLIP_VISION_FRAMES", "4") or 4)
         self.clip_vision_max_candidates = int(os.getenv("CLIP_VISION_MAX_CANDIDATES", "10") or 10)
+        self.clip_vision_rescue_min_score = int(os.getenv("CLIP_VISION_RESCUE_MIN_SCORE", "40") or 40)
         self.anthropic_api_key = self._get_runtime_setting("ANTHROPIC_API_KEY")
         self.google_api_key = self._get_runtime_setting("GOOGLE_API_KEY")
         self.youtube_data_api_key = self._get_runtime_setting("YOUTUBE_DATA_API_KEY")
@@ -485,6 +509,57 @@ class Config:
         self.clip_edge_listen_model = (os.getenv("CLIP_EDGE_LISTEN_MODEL") or "small").strip()
         # Cut between speakers on multi-person wide shots using diarization.
         self.speaker_framing = self._get_bool_env("SPEAKER_FRAMING", True)
+
+        # Selection strategy: standard keeps the per-role env vars above.
+        # astra and hybrid route selection roles through a taste/worker split.
+        self.selection_mode = (self._get_optional_env("SELECTION_MODE") or "standard").lower()
+        self.taste_model_setting = (
+            self._get_optional_env("TASTE_MODEL") or "openrouter:openai/gpt-6.3-astra"
+        )
+        self.selection_worker_model = (
+            self._get_optional_env("SELECTION_WORKER_MODEL") or "openrouter:qwen/qwen3.8-omni-flash"
+        )
+        # Medium is the ceiling for Qwen thinking, not a blanket setting:
+        # hot paths keep none/low and only the final rerank asks for medium.
+        self.selection_worker_reasoning_max = (
+            self._get_optional_env("SELECTION_WORKER_REASONING_MAX") or "medium"
+        )
+        self.selection_rerank_reasoning = (
+            self._get_optional_env("SELECTION_RERANK_REASONING") or "medium"
+        )
+        self.clip_vision_reasoning = self._get_optional_env("CLIP_VISION_REASONING") or "low"
+        self.taste_frames = int(os.getenv("CLIP_TASTE_FRAMES", "8") or 8)
+        self.taste_reasoning = self._get_optional_env("TASTE_REASONING") or "low"
+        self._apply_selection_mode()
+
+    def _apply_selection_mode(self) -> None:
+        """Resolve selection roles for the configured mode.
+
+        standard: per-role env vars apply unchanged.
+        hybrid: Astra writes the taste brief; Qwen handles every other selection role.
+        astra: Astra writes the taste brief and runs the final candidate rerank;
+        Qwen still handles window analysis, clip edges, visual reviews and planners.
+        """
+        mode = self.selection_mode
+        if mode == "standard":
+            self.taste_model = None
+            self.selection_rerank_model = getattr(self, "rerank_llm", None) or self.llm
+            return
+        if mode not in {"astra", "hybrid"}:
+            raise ValueError(
+                f"SELECTION_MODE must be one of standard, astra, hybrid (got {mode!r})"
+            )
+        worker = self.selection_worker_model
+        # High-volume and structural roles always stay on the fast worker so the
+        # slower taste model never sits in the per-window or per-candidate path.
+        self.fast_llm = worker
+        self.rerank_llm = worker
+        self.clip_edge_llm = worker
+        self.clip_vision_model = worker
+        self.taste_model = self.taste_model_setting
+        self.selection_rerank_model = (
+            self.taste_model_setting if mode == "astra" else worker
+        )
 
     def max_youtube_video_duration_for_plan(
         self,

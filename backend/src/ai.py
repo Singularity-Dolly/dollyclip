@@ -9,9 +9,10 @@ import logging
 import math
 import random
 import re
+import tempfile
 
 import httpx
-from pydantic_ai import Agent, NativeOutput
+from pydantic_ai import Agent, BinaryContent, NativeOutput
 from pydantic_ai.exceptions import ModelHTTPError
 from pydantic_ai.models import Model
 from pydantic_ai.models.anthropic import AnthropicModel
@@ -26,8 +27,20 @@ from pydantic_ai.providers.openai import OpenAIProvider
 from pydantic_ai.providers.openrouter import OpenRouterProvider
 from pydantic import AliasChoices, BaseModel, Field, field_validator
 
-from .config import Config, get_config
-from .vision_review import evidence_suffix_for_segments
+from .config import Config, cap_worker_reasoning, get_config
+from .selection_direction import (
+    SELECTION_DIRECTION_SYSTEM_PROMPT,
+    SelectionDirection,
+    build_selection_digest,
+    format_selection_direction,
+)
+from .vision_review import (
+    VisualCandidateEvidence,
+    evidence_suffix_for_segments,
+    extract_labeled_frames,
+    format_visual_evidence,
+    review_window,
+)
 from .clip_duration import clip_duration
 from .runtime_settings import apply_settings_to_process_env
 from .workflows.language import SENTENCE_END_RE
@@ -463,6 +476,11 @@ def _get_missing_llm_key_error(model_name: str, runtime_config: Config) -> Optio
 _NATIVE_OUTPUT_ANTHROPIC_MODELS = frozenset({"claude-sonnet-5-5", "claude-haiku-5-5"})
 
 
+def _is_qwen_model(model_name: str | None) -> bool:
+    provider, name = _split_llm_name(model_name or "")
+    return provider == "openrouter" and "qwen" in (name or "").lower()
+
+
 def _uses_native_output(model_name: str) -> bool:
     provider, name = _split_llm_name(model_name)
     return provider in {"openrouter", "openai-responses"} or (
@@ -526,6 +544,10 @@ def _build_transcript_model(
             OpenAIModelProfile(supports_json_schema_output=True)
         )
         effort = (reasoning_effort or "low").strip().lower()
+        if _is_qwen_model(model_name):
+            # Medium is the ceiling for Qwen thinking. Hot paths keep none/low;
+            # only the comparative rerank asks for medium.
+            effort = cap_worker_reasoning(effort, runtime_config.selection_worker_reasoning_max)
         openrouter_settings: Dict[str, Any] = {
             "openrouter_models": [fallback] if fallback != provider_model_name else [],
             "openrouter_provider": {"allow_fallbacks": True, "require_parameters": True, "data_collection": "deny"},
@@ -653,10 +675,20 @@ def get_rerank_agent() -> Agent[None, CandidateRanking]:
     """Get or create the candidate rerank agent (lazy initialization)."""
     global _rerank_agent, _rerank_agent_signature
     runtime_config = get_config()
-    model_name = getattr(runtime_config, "rerank_llm", None) or runtime_config.llm
+    model_name = (
+        getattr(runtime_config, "selection_rerank_model", None)
+        or getattr(runtime_config, "rerank_llm", None)
+        or runtime_config.llm
+    )
+    rerank_reasoning = (
+        getattr(runtime_config, "selection_rerank_reasoning", "medium")
+        if _is_qwen_model(model_name)
+        else None
+    )
     provider, _ = _split_llm_name(model_name)
     signature = (
         model_name,
+        rerank_reasoning,
         runtime_config.openai_api_key,
         runtime_config.openrouter_api_key,
         runtime_config.openrouter_fallback_model,
@@ -672,13 +704,135 @@ def get_rerank_agent() -> Agent[None, CandidateRanking]:
             raise RuntimeError(config_error)
 
         _rerank_agent = Agent[None, CandidateRanking](
-            model=_build_transcript_model(runtime_config, model_name),
+            model=_build_transcript_model(runtime_config, model_name, reasoning_effort=rerank_reasoning),
             output_type=NativeOutput(CandidateRanking, strict=True) if _uses_native_output(model_name) else CandidateRanking,
             system_prompt=candidate_rerank_system_prompt,
             output_retries=2,
         )
         _rerank_agent_signature = signature
     return _rerank_agent
+
+
+TASTE_DIRECTION_TIMEOUT_SECONDS = 120
+_taste_agent: Optional[Agent[None, SelectionDirection]] = None
+_taste_agent_signature: Optional[tuple[str | None, ...]] = None
+
+
+def get_taste_agent() -> Agent[None, SelectionDirection]:
+    """Get or create the taste director agent (lazy initialization)."""
+    global _taste_agent, _taste_agent_signature
+    runtime_config = get_config()
+    model_name = getattr(runtime_config, "taste_model", None) or ""
+    if not model_name:
+        raise RuntimeError("No taste model is configured for this selection mode.")
+    reasoning_effort = getattr(runtime_config, "taste_reasoning", None) or "low"
+    if _is_qwen_model(model_name):
+        reasoning_effort = cap_worker_reasoning(
+            reasoning_effort, runtime_config.selection_worker_reasoning_max
+        )
+    signature = (
+        model_name,
+        reasoning_effort,
+        runtime_config.openai_api_key,
+        runtime_config.openrouter_api_key,
+        runtime_config.openrouter_fallback_model,
+        runtime_config.google_api_key,
+        runtime_config.anthropic_api_key,
+        runtime_config.ollama_base_url,
+        runtime_config.ollama_api_key,
+    )
+    if _taste_agent is None or _taste_agent_signature != signature:
+        apply_settings_to_process_env(runtime_config.as_runtime_settings())
+        config_error = _get_missing_llm_key_error(model_name, runtime_config)
+        if config_error:
+            raise RuntimeError(config_error)
+        _taste_agent = Agent[None, SelectionDirection](
+            model=_build_transcript_model(
+                runtime_config, model_name, reasoning_effort=reasoning_effort
+            ),
+            output_type=(
+                NativeOutput(SelectionDirection, strict=True)
+                if _uses_native_output(model_name)
+                else SelectionDirection
+            ),
+            system_prompt=SELECTION_DIRECTION_SYSTEM_PROMPT,
+            output_retries=1,
+        )
+        _taste_agent_signature = signature
+    return _taste_agent
+
+
+async def make_selection_direction(
+    transcript: str,
+    windows: List[Dict[str, Any]],
+    *,
+    clip_signals: str | None = None,
+    performance_context: str | None = None,
+    instructions: str | None = None,
+    source_duration: float | None = None,
+    video_path: str | None = None,
+) -> SelectionDirection | None:
+    """One multimodal taste-and-direction call per source, or None when disabled/failed."""
+    runtime_config = get_config()
+    if not getattr(runtime_config, "taste_model", None):
+        return None
+
+    parts = [f"Transcript digest:\n{build_selection_digest(transcript, windows)}"]
+    if clip_signals:
+        parts.append(f"Deterministic transcript/audio signals:\n{clip_signals}")
+    performance_section = _performance_history_section(performance_context)
+    if performance_section.strip():
+        parts.append(performance_section.strip())
+    if instructions:
+        parts.append(instructions_block(instructions).strip())
+    parts.append(
+        "Set the editorial direction for this source. The frames that follow are sampled across "
+        "the video with timestamps."
+    )
+    prompt_text = "\n\n".join(parts)
+
+    frame_parts: List[Any] = []
+    frames_used = 0
+    if video_path and windows:
+        start = float(windows[0].get("start") or 0)
+        end = float(windows[-1].get("end") or 0)
+        if end <= start and source_duration:
+            end = float(source_duration)
+        count = max(0, int(getattr(runtime_config, "taste_frames", 8) or 0))
+        if end > start and count > 0:
+            try:
+                with tempfile.TemporaryDirectory(prefix="dollyclip-taste-") as tmp:
+                    labeled = await asyncio.to_thread(
+                        extract_labeled_frames, Path(video_path), start, end, count, Path(tmp), 640
+                    )
+                    for at, frame in labeled:
+                        frame_parts.append(f"Frame at {_format_transcript_timestamp(int(at))}:")
+                        frame_parts.append(
+                            BinaryContent(data=frame.read_bytes(), media_type="image/jpeg")
+                        )
+                    frames_used = len(labeled)
+            except Exception as error:
+                logger.warning(
+                    "Taste frames unavailable (%s); continuing text-only", type(error).__name__
+                )
+
+    content: Any = [prompt_text, *frame_parts] if frame_parts else prompt_text
+    try:
+        agent = get_taste_agent()
+        result = await _run_transcript_analysis(
+            agent, content, timeout_seconds=TASTE_DIRECTION_TIMEOUT_SECONDS
+        )
+    except Exception as error:
+        logger.warning(
+            "Selection direction unavailable (%s); continuing without it", type(error).__name__
+        )
+        return None
+    logger.info(
+        "Selection direction generated with %s (%d frame(s))",
+        runtime_config.taste_model,
+        frames_used,
+    )
+    return result.output
 
 
 class ClipEdges(BaseModel):
@@ -987,6 +1141,7 @@ def build_transcript_analysis_prompt(
     *,
     instructions: str | None = None,
     short_speech_bounds: tuple[int, int] | None = None,
+    selection_direction: str | None = None,
 ) -> str:
     """Build the grounded task prompt for transcript analysis.
 
@@ -1015,6 +1170,9 @@ def build_transcript_analysis_prompt(
             "must still be a coherent contiguous transcript range."
         )
     instructions_section = f"{instructions_block(instructions)}\n\n" if instructions else ""
+    direction_section = (
+        f"{selection_direction}\n\n" if selection_direction else ""
+    )
     boundary_guidance = (
         "start_time must be the first word of a self-contained sentence: never a mid-thought fragment, "
         "a filler, a bare agreement, or a reference to something this clip does not contain. "
@@ -1080,7 +1238,7 @@ JSON-only output requirements:
 - Virality keys: "hook_score", "engagement_score", "value_score", "shareability_score", "total_score", "hook_type", "virality_reasoning".
 - Do not return segments shorter than {minimum} seconds or longer than {bounds.maximum} seconds.
 
-{instructions_section}Transcript:
+{direction_section}{instructions_section}Transcript:
 {transcript}"""
 
 
@@ -1432,7 +1590,7 @@ def _is_transient_model_error(error: Exception) -> bool:
 
 async def _run_transcript_analysis(
     agent: Agent,
-    prompt: str,
+    prompt: Any,
     timeout_seconds: Optional[float] = None,
 ) -> Any:
     """Retry temporary failures on the configured model within one overall budget.
@@ -1719,6 +1877,7 @@ async def rerank_candidates(
     *,
     instructions: str | None = None,
     visual_suffix: str | None = None,
+    selection_direction: str | None = None,
 ) -> List[TranscriptSegment]:
     """Compare all candidates in one call; keep first-pass order if that fails.
 
@@ -1732,6 +1891,8 @@ async def rerank_candidates(
         prompt = build_candidate_rerank_prompt(
             candidates, performance_context, **({"instructions": instructions} if instructions else {})
         )
+        if selection_direction:
+            prompt = f"{prompt}\n\n{selection_direction}"
         if visual_suffix:
             prompt = f"{prompt}\n\n{visual_suffix}"
         result = await _run_transcript_analysis(
@@ -1758,6 +1919,7 @@ async def _analyze_transcript_windows(
     clip_length: str = "auto",
     *,
     instructions: Optional[str] = None,
+    selection_direction: Optional[str] = None,
 ) -> List[TranscriptAnalysis]:
     """Analyse windows with bounded concurrency, tolerating some failures.
 
@@ -1780,6 +1942,7 @@ async def _analyze_transcript_windows(
                 window=(window["start"], window["end"]),
                 performance_context=performance_context,
                 clip_length=clip_length,
+                selection_direction=selection_direction,
                 **({"instructions": instructions} if instructions else {}),
             )
             result = await _run_transcript_analysis(agent, prompt)
@@ -2015,6 +2178,93 @@ def _merge_key_topics(analyses: List[TranscriptAnalysis], limit: int = 12) -> Li
     return topics[:limit]
 
 
+def _format_short_speech_span(bounds: tuple[int, int]) -> tuple[str, str]:
+    first, last = bounds
+    return _format_transcript_timestamp(int(first)), _format_transcript_timestamp(int(last))
+
+
+async def _review_short_source_window(
+    video_path: str | None,
+    short_speech_bounds: tuple[int, int],
+    transcript_lines: List[Dict[str, Any]],
+) -> Optional[VisualCandidateEvidence]:
+    """Visual review of the whole spoken range for a short source with no usable pick yet."""
+    if not video_path:
+        return None
+    runtime_config = get_config()
+    if not getattr(runtime_config, "clip_vision_model", None) or not runtime_config.openrouter_api_key:
+        return None
+    start_ts, end_ts = _format_short_speech_span(short_speech_bounds)
+    excerpt = _extract_transcript_text_for_segment(transcript_lines, start_ts, end_ts) or ""
+    first, last = short_speech_bounds
+    try:
+        return await review_window(Path(video_path), float(first), float(last), excerpt)
+    except Exception as error:
+        logger.warning(
+            "Short-source visual review failed (%s); continuing text-only", type(error).__name__
+        )
+        return None
+
+
+def _rescue_score_passes(evidence: VisualCandidateEvidence) -> bool:
+    return evidence.visual_score >= get_config().clip_vision_rescue_min_score
+
+
+def _trim_text(value: str, limit: int) -> str:
+    value = (value or "").strip()
+    return value if len(value) <= limit else value[: limit - 1].rstrip() + "…"
+
+
+def _build_vision_rescue_segment(
+    short_speech_bounds: tuple[int, int],
+    transcript_lines: List[Dict[str, Any]],
+    evidence: VisualCandidateEvidence,
+    retry_output: Any = None,
+) -> Optional[TranscriptSegment]:
+    """Deterministic spoken-range candidate when both text passes found nothing usable."""
+    start_ts, end_ts = _format_short_speech_span(short_speech_bounds)
+    text = _extract_transcript_text_for_segment(transcript_lines, start_ts, end_ts)
+    if not text or len(text.split()) < 3:
+        return None
+    subscore = min(25, max(0, round(evidence.visual_score * 25 / 100)))
+    total = subscore * 4
+    raw_title = None
+    for raw in getattr(retry_output, "most_relevant_segments", None) or []:
+        candidate_title = getattr(raw, "hook_title", None)
+        if candidate_title:
+            raw_title = candidate_title
+            break
+    title = sanitize_hook_title(raw_title, source_text=text) if raw_title else None
+    on_screen = (evidence.on_screen or "").strip()
+    framing = (evidence.framing or "").strip()
+    rationale = (evidence.rationale or "").strip()
+    reasoning = (
+        f"Seeded from visual review: {_trim_text(on_screen or rationale, 240)}"
+        if (on_screen or rationale)
+        else "Seeded from visual review."
+    )
+    virality_reasoning = " ".join(
+        part for part in (rationale, f"Framing: {framing}" if framing else "") if part
+    ).strip() or "Visual review seeded this clip."
+    return TranscriptSegment(
+        start_time=start_ts,
+        end_time=end_ts,
+        text=text,
+        relevance_score=0.5,
+        reasoning=reasoning[:600],
+        virality=ViralityAnalysis(
+            hook_score=subscore,
+            engagement_score=subscore,
+            value_score=subscore,
+            shareability_score=subscore,
+            total_score=total,
+            hook_type="none",
+            virality_reasoning=virality_reasoning[:600],
+        ),
+        hook_title=title,
+    )
+
+
 async def get_most_relevant_parts_by_transcript(
     transcript: str,
     clip_signals: str | None = None,
@@ -2046,6 +2296,17 @@ async def get_most_relevant_parts_by_transcript(
         windows = split_transcript_into_windows(transcript)
         short_speech_bounds = short_source_speech_bounds(transcript, source_duration, clip_length)
 
+        direction = await make_selection_direction(
+            transcript,
+            windows,
+            clip_signals=clip_signals,
+            performance_context=performance_context,
+            instructions=instructions,
+            source_duration=source_duration,
+            video_path=video_path,
+        )
+        direction_block = format_selection_direction(direction) if direction else None
+
         if len(windows) == 1:
             prompt = build_transcript_analysis_prompt(
                 transcript=transcript,
@@ -2053,6 +2314,7 @@ async def get_most_relevant_parts_by_transcript(
                 performance_context=performance_context,
                 clip_length=clip_length,
                 short_speech_bounds=short_speech_bounds,
+                selection_direction=direction_block,
                 **steering,
             )
             result = await _run_transcript_analysis(agent, prompt)
@@ -2060,7 +2322,8 @@ async def get_most_relevant_parts_by_transcript(
         else:
             logger.info("Analysing transcript in %d overlapping windows", len(windows))
             analyses = await _analyze_transcript_windows(
-                agent, windows, clip_signals, performance_context, clip_length, **steering
+                agent, windows, clip_signals, performance_context, clip_length,
+                selection_direction=direction_block, **steering
             )
 
         candidates: List[TranscriptSegment] = []
@@ -2077,34 +2340,71 @@ async def get_most_relevant_parts_by_transcript(
 
         if not candidates and short_speech_bounds is not None and len(windows) == 1:
             logger.info("Retrying short-source analysis after no usable selections")
-            try:
-                result = await _run_transcript_analysis(
-                    agent,
-                    prompt + "\n\nThe first pass yielded no usable selection. Evaluate the full spoken range "
-                    "above as one candidate. Use its transcript boundaries, give it a grounded hook_title, "
-                    "and score it on the actual speech, even if it earns a modest score.",
+            rescue_evidence = await _review_short_source_window(
+                video_path, short_speech_bounds, transcript_lines
+            )
+            retry_prompt = (
+                prompt + "\n\nThe first pass yielded no usable selection. Evaluate the full spoken range "
+                "above as one candidate. Use its transcript boundaries, give it a grounded hook_title, "
+                "and score it on the actual speech, even if it earns a modest score."
+            )
+            if rescue_evidence is not None:
+                retry_prompt += (
+                    "\n\n" + format_visual_evidence({0: rescue_evidence})
+                    + "\nWeigh what is on screen (visual hook, framing, picture quality) alongside the speech "
+                    "when deciding whether this range is worth clipping and how to score it. If the footage is "
+                    "a slate, placeholder or broken, returning no selection is fine."
                 )
+            retry_output: Any = None
+            try:
+                result = await _run_transcript_analysis(agent, retry_prompt)
+                retry_output = result.output
             except Exception as exc:
                 logger.warning("Short-source analysis retry failed (%s)", type(exc).__name__)
             else:
                 candidates = _validate_segments(
-                    result.output.most_relevant_segments, transcript_lines, transcript_spans, clip_length,
+                    retry_output.most_relevant_segments, transcript_lines, transcript_spans, clip_length,
                     short_speech_bounds=short_speech_bounds,
                 )
                 if candidates:
-                    analyses = [result.output]
+                    analyses = [retry_output]
+            if not candidates and rescue_evidence is not None:
+                if _rescue_score_passes(rescue_evidence):
+                    fallback = _build_vision_rescue_segment(
+                        short_speech_bounds, transcript_lines, rescue_evidence, retry_output
+                    )
+                    if fallback is not None:
+                        candidates = _validate_segments(
+                            [fallback], transcript_lines, transcript_spans, clip_length,
+                            short_speech_bounds=short_speech_bounds,
+                        )
+                        if candidates:
+                            logger.info(
+                                "Short-source rescue: seeded candidate from visual review (visual_score=%d)",
+                                rescue_evidence.visual_score,
+                            )
+                else:
+                    logger.info(
+                        "Short-source rescue skipped: visual_score=%d below threshold %d",
+                        rescue_evidence.visual_score,
+                        get_config().clip_vision_rescue_min_score,
+                    )
 
         # Best-first by virality (primary) then relevance (secondary), without
         # near-duplicates; then compare across windows in one rerank call.
+        # Single-window sources join the rerank when visual evidence exists.
         candidates = dedupe_overlapping_segments(candidates)
-        if len(windows) > 1:
-            visual_suffix = (
-                await evidence_suffix_for_segments(Path(video_path), candidates)
-                if video_path
-                else None
-            )
+        visual_suffix: Optional[str] = None
+        if video_path and len(candidates) >= 2:
+            visual_suffix = await evidence_suffix_for_segments(Path(video_path), candidates)
+        if len(windows) > 1 or visual_suffix:
+            rerank_extra: Dict[str, Any] = {}
+            if direction_block:
+                rerank_extra["selection_direction"] = direction_block
+            if visual_suffix:
+                rerank_extra["visual_suffix"] = visual_suffix
             candidates = await rerank_candidates(
-                candidates, performance_context, visual_suffix=visual_suffix, **steering
+                candidates, performance_context, **rerank_extra, **steering
             )
 
         source_seconds = max(

@@ -198,6 +198,17 @@ These settings affect clip generation speed, throughput, and defaults.
 | `FFMPEG_ENCODE_THREADS` | Auto (`2`–`4` by CPU cores) | Thread cap passed to each `libx264` encode (empty = auto-tuned for `CLIP_RENDER_CONCURRENCY`, `0` lets `libx264` choose automatically). Bounding threads prevents high-core servers and concurrent workers from thrashing CPU cache |
 | `FAST_LLM` | Empty (`LLM`) | Optional faster model for bulk transcript extraction, B-roll, and non-structural workflow passes (`provider:model`); structural rerank and edge-review passes keep `RERANK_LLM` / `LLM` |
 | `OPENROUTER_FAST_REASONING` | `none` | OpenRouter reasoning effort for bulk extraction passes (`none` skips chain-of-thought latency while keeping `low` reasoning on rerank and edge-review passes) |
+| `SELECTION_MODE` | `standard` | Selection role routing. `standard` keeps per-role env vars; `hybrid` runs the taste brief on `TASTE_MODEL` and every other selection role on `SELECTION_WORKER_MODEL`; `astra` also runs the final comparative rerank on `TASTE_MODEL` |
+| `TASTE_MODEL` | `openrouter:openai/gpt-6.3-astra` | Model writing the per-source editorial direction in `hybrid` / `astra` modes, with sampled frames attached |
+| `TASTE_REASONING` | `low` | OpenRouter reasoning effort for the taste brief |
+| `CLIP_TASTE_FRAMES` | `8` | Frames sampled across the source for the taste brief |
+| `SELECTION_WORKER_MODEL` | `openrouter:qwen/qwen3.8-omni-flash` | High-volume worker model for `hybrid` / `astra`: window analysis, visual reviews, edge review, structural planners |
+| `SELECTION_WORKER_REASONING_MAX` | `medium` | Ceiling for Qwen thinking effort (never above `medium`). Hot paths stay `none`/`low`; the final rerank asks for `medium` |
+| `SELECTION_RERANK_REASONING` | `medium` | Reasoning effort requested when Qwen runs the comparative rerank |
+| `CLIP_VISION_MODEL` | `openrouter:qwen/qwen3.8-omni-flash` | Multimodal model judging sampled frames (standard mode; `hybrid`/`astra` use `SELECTION_WORKER_MODEL`) |
+| `CLIP_VISION_FRAMES` | `4` | Frames sampled per candidate window for visual review |
+| `CLIP_VISION_REASONING` | `low` | Thinking effort cap for Qwen on the frame review call |
+| `CLIP_VISION_RESCUE_MIN_SCORE` | `40` | Visual score a zero-candidate short source must reach for the vision-seeded rescue candidate |
 | `VIDEO_JOB_DEFER_SECONDS` | `20` | How long a video over the per-account cap waits before a worker checks again (5–300). The waiting job is not charged again |
 | `QUEUE_DELAY_ALERT_SECONDS` | `600` | Pickup delay, from enqueue until a worker starts the job, that reports `queue_delay_exceeded` to PostHog |
 | `QUEUE_DELAY_ALERT_INTERVAL_SECONDS` | `900` | Minimum time between those queue-delay reports |

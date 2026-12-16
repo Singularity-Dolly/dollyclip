@@ -13,6 +13,7 @@ import asyncio
 import logging
 import re
 import unicodedata
+from pathlib import Path
 from dataclasses import dataclass, field
 from typing import Any, Optional, Sequence
 
@@ -945,8 +946,20 @@ async def _rerank(pi: PlanInput, canonical: str, candidates: list[_Candidate]) -
         segments, pi.ctx.performance_context, instructions=pi.instructions or None
     )
     try:
+        rerank_prompt = prompt
+        source_video_path = getattr(pi.ctx, "source_video_path", None)
+        if source_video_path and len(segments) >= 2:
+            try:
+                suffix = await ai.evidence_suffix_for_segments(Path(source_video_path), segments)
+            except Exception as error:
+                suffix = None
+                logger.warning(
+                    "Topic visual evidence failed (%s); ranking from transcript", type(error).__name__
+                )
+            if suffix:
+                rerank_prompt = f"{prompt}\n\n{suffix}"
         agent = build_agent(TopicRanking, topic_rerank_system(pi.language_name, canonical), structural=True)
-        result = await run(agent, prompt, timeout=ai.RERANK_TIMEOUT_SECONDS, stats=pi.stats, stage="topic_rerank")
+        result = await run(agent, rerank_prompt, timeout=ai.RERANK_TIMEOUT_SECONDS, stats=pi.stats, stage="topic_rerank")
         ranking: TopicRanking = result.output
         off_topic = {
             item.candidate_id for item in ranking.ranking if _clamp(item.on_topic, 0, 100) < MIN_RANKED_ON_TOPIC

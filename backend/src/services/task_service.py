@@ -230,7 +230,12 @@ class TaskService(ClipEditingMixin):
         A topic plan holds at most WORKFLOW_TOPIC_MAX_CLIPS clips, so it is
         only reused under the same cap.
         """
-        payload = f"{cache_key}|wf:{spec.fingerprint()}|llm:{config.llm}|{config.rerank_llm}"
+        selection_sig = (
+            f"{getattr(config, 'selection_mode', 'standard')}:{getattr(config, 'fast_llm', None)}:"
+            f"{getattr(config, 'selection_rerank_model', None)}:{getattr(config, 'taste_model', None)}:"
+            f"{getattr(config, 'clip_vision_model', None)}"
+        )
+        payload = f"{cache_key}|wf:{spec.fingerprint()}|llm:{config.llm}|{config.rerank_llm}|sel:{selection_sig}"
         if spec.workflow == "topic":
             payload += f"|cap:{int(config.workflow_topic_max_clips)}"
         if spec.workflow != "highlights":
@@ -242,7 +247,12 @@ class TaskService(ClipEditingMixin):
     @staticmethod
     def _build_outline_cache_key(cache_key: str, config: Config) -> str:
         """Row holding the source outline, shared by every workflow and user."""
-        payload = f"{cache_key}|{OUTLINE_VERSION}|{config.llm}|{config.rerank_llm}"
+        selection_sig = (
+            f"{getattr(config, 'selection_mode', 'standard')}:{getattr(config, 'fast_llm', None)}:"
+            f"{getattr(config, 'selection_rerank_model', None)}:{getattr(config, 'taste_model', None)}:"
+            f"{getattr(config, 'clip_vision_model', None)}"
+        )
+        payload = f"{cache_key}|{OUTLINE_VERSION}|{config.llm}|{config.rerank_llm}|sel:{selection_sig}"
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
     async def _media_limits(

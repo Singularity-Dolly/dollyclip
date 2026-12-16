@@ -1200,6 +1200,7 @@ class VideoService:
         outline_cache_key: Optional[str],
         progress_callback: Optional[Callable[[int, str, str], Awaitable[None]]],
         should_cancel: Optional[Callable[[], Awaitable[bool]]],
+        video_path: Optional[str] = None,
     ) -> WorkflowResult:
         """The workflow's locked segments: from the plan cache, else from the planner."""
         from ..workflows import pipeline, units
@@ -1237,6 +1238,7 @@ class VideoService:
             progress=report,
             plan_cache=plan_cache,
             outline_cache_key=outline_cache_key,
+            source_video_path=video_path,
         )
         result = await pipeline.plan_workflow(context)
         logger.info(
@@ -2829,6 +2831,7 @@ class VideoService:
                         outline_cache_key=outline_cache_key,
                         progress_callback=progress_callback,
                         should_cancel=should_cancel,
+                        video_path=video_path,
                     )
                     # Static checks below edit segments and plan; the cached result stays as planned.
                     segments_json = copy.deepcopy(workflow_result.segments)
