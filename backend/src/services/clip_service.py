@@ -1661,6 +1661,11 @@ class ClipEditingMixin:
             self._release_part_words(transcript_video_path)
             if downloaded_source is not None:
                 self._cleanup_source_video(downloaded_source, source_type, source_url)
+        try:
+            from ..media.branding import apply_dolly_branding
+            await run_in_thread(apply_dolly_branding, output_path)
+        except Exception as branding_error:  # noqa: BLE001
+            logger.warning("Dolly branding skipped for caption re-render: %s", branding_error)
         save_clip_source_ranges(output_path, source_ranges, output_offsets)
         save_clip_caption_settings(output_path, {
             "font_size": font_size if font_size is not None else task.get("font_size"),
@@ -1787,6 +1792,11 @@ class ClipEditingMixin:
         if not report.get("broll_applied"):
             broll = []
         report.setdefault("fx_plan", plan)
+        try:
+            from ..media.branding import apply_dolly_branding
+            await run_in_thread(apply_dolly_branding, output_path)
+        except Exception as branding_error:  # noqa: BLE001
+            logger.warning("Dolly branding skipped for clip edit: %s", branding_error)
         save_clip_source_ranges(output_path, source_ranges, output_offsets)
         save_clip_broll(output_path, broll)
         fx_meta = save_fx_render(

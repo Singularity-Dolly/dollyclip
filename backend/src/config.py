@@ -522,6 +522,20 @@ class Config:
         # Cut between speakers on multi-person wide shots using diarization.
         self.speaker_framing = self._get_bool_env("SPEAKER_FRAMING", True)
 
+        # Dolly Clip on-video branding: watermark overlay and "Edited by Dolly" end screen.
+        self.dolly_branding = self._get_bool_env("DOLLY_BRANDING", True)
+        self.dolly_watermark = self._get_bool_env("DOLLY_WATERMARK", True)
+        self.dolly_end_screen = self._get_bool_env("DOLLY_END_SCREEN", True)
+        self.dolly_end_screen_seconds = max(
+            0.5, min(5.0, float(os.getenv("DOLLY_END_SCREEN_SECONDS", "1.2") or 1.2))
+        )
+        self.dolly_end_screen_text = (
+            self._get_optional_env("DOLLY_END_SCREEN_TEXT") or "Edited by Dolly"
+        )
+        self.dolly_watermark_opacity = max(
+            0.1, min(1.0, float(os.getenv("DOLLY_WATERMARK_OPACITY", "0.8") or 0.8))
+        )
+
         # Selection strategy: standard keeps the per-role env vars above.
         # astra and hybrid route selection roles through a taste/worker split.
         self.selection_mode = (self._get_optional_env("SELECTION_MODE") or "standard").lower()

@@ -1600,6 +1600,13 @@ async def apply_editor_export(
                 raise ValueError("Export file is no longer available; run a new save")
             if render.stop.is_set():
                 raise InterruptedError()
+            try:
+                from ..media.branding import apply_dolly_branding
+                await run_in_thread(apply_dolly_branding, output)
+            except Exception as branding_error:  # noqa: BLE001
+                logging.getLogger(__name__).warning(
+                    "Dolly branding skipped for editor export: %s", branding_error
+                )
             applied_result = await apply_rendered_export_to_clip(
                 task_id,
                 clip_id,

@@ -1860,6 +1860,12 @@ def create_clips_from_segments(
                 logger.error(f"Failed to create clip {i + 1}")
                 return None
 
+            try:
+                from .media.branding import apply_dolly_branding
+                apply_dolly_branding(clip_path)
+            except Exception as branding_error:  # noqa: BLE001
+                logger.warning("Dolly branding skipped for clip %d: %s", i + 1, branding_error)
+
             from .media.ffmpeg import output_offsets_for_ranges
             save_clip_source_ranges(
                 clip_path, keep_ranges, output_offsets or output_offsets_for_ranges(keep_ranges)

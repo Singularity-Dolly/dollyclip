@@ -2009,6 +2009,12 @@ class VideoService:
                     # A higher-resolution clip beats losing the clip entirely.
                     logger.warning(f"Keeping full-size clip {clip_index + 1}: {e}")
 
+            try:
+                from ..media.branding import apply_dolly_branding
+                await run_in_thread(apply_dolly_branding, clip_path)
+            except Exception as branding_error:  # noqa: BLE001
+                logger.warning("Dolly branding skipped for clip %d: %s", clip_index + 1, branding_error)
+
             from ..media.ffmpeg import output_offsets_for_ranges
             save_clip_source_ranges(
                 clip_path, keep_ranges, output_offsets or output_offsets_for_ranges(keep_ranges)

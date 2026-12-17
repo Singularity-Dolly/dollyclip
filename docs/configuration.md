@@ -187,6 +187,12 @@ These settings affect clip generation speed, throughput, and defaults.
 | `OPENROUTER_STT_CHUNK_SECONDS` | `480` | Long audio is split into chunks of this length for OpenRouter STT requests (15–1800) |
 | `OPENROUTER_STT_TIMEOUT_SECONDS` | `180` | Per-chunk HTTP timeout for OpenRouter STT (minimum 15) |
 | `OPENROUTER_STT_DIARIZE` | `auto` | Speaker diarization for OpenRouter STT: `auto` (only for models that support it), `on`, or `off` |
+| `DOLLY_BRANDING` | `on` | Master switch for Dolly Clip on-video branding. When off, clips render unbranded |
+| `DOLLY_WATERMARK` | `on` | Overlay the Dolly mark in the top-right corner of every finished clip |
+| `DOLLY_END_SCREEN` | `on` | Append an "Edited by Dolly" end card to every finished clip |
+| `DOLLY_END_SCREEN_SECONDS` | `1.2` | Length of the appended end card in seconds (0.5–5) |
+| `DOLLY_END_SCREEN_TEXT` | `Edited by Dolly` | Text line shown on the end card |
+| `DOLLY_WATERMARK_OPACITY` | `0.8` | Opacity of the watermark mark (0.1–1.0) |
 | `QUEUED_TASK_TIMEOUT_SECONDS` | `180` | Marks stale queued tasks as failed instead of leaving them stuck forever |
 | `CLIP_EDGE_REVIEW` | `true` | After clips are picked, one small model call per clip (`CLIP_EDGE_LLM`) checks where it opens and closes and may move an edge by a few sentences; code validates every move. `false` keeps the rule-based sentence edges only |
 | `CLIP_EDGE_LLM` | `RERANK_LLM`, or `LLM` when reranking has no override | Override the model that reviews where clips open and close |
