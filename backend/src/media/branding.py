@@ -2,8 +2,9 @@
 
 ``apply_dolly_branding`` runs on a finished clip as the last pass before it is
 stored. It overlays the Dolly mark in the top-right corner and appends a short
-branded end card with the "Edited by Dolly" line. Every failure leaves the
-original file untouched: a clip must never be lost to branding.
+branded end card with the Dolly mark, the "Edited by Dolly" line in the Dolly
+display face (Instrument Serif) and the website in Archivo. Every failure
+leaves the original file untouched: a clip must never be lost to branding.
 """
 
 from __future__ import annotations
@@ -70,25 +71,42 @@ def _probe_video(path: Path) -> Optional[Dict[str, Any]]:
     }
 
 
-def _font_path() -> Optional[Path]:
+def _font_dirs() -> list[Path]:
     directories = []
     env_dir = os.getenv("FONTS_DIR")
     if env_dir:
         directories.append(Path(env_dir))
     directories.append(Path(__file__).resolve().parents[2] / "fonts")
     directories.append(Path("/app/fonts"))
-    for directory in directories:
-        for name in ("WorkSans.ttf", "DMSans.ttf", "Sora.ttf"):
+    return directories
+
+
+def _first_font(names: tuple[str, ...], system_fallbacks: tuple[str, ...] = ()) -> Optional[Path]:
+    for directory in _font_dirs():
+        for name in names:
             candidate = directory / name
             if candidate.is_file():
                 return candidate
-    for raw in (
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    ):
+    for raw in system_fallbacks:
         if Path(raw).is_file():
             return Path(raw)
     return None
+
+
+def _display_font_path() -> Optional[Path]:
+    """Dolly's display face: Instrument Serif (dolly-new-interface fonts.css)."""
+    return _first_font(
+        ("InstrumentSerif-Regular.ttf", "WorkSans.ttf", "DMSans.ttf"),
+        ("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+    )
+
+
+def _ui_font_path() -> Optional[Path]:
+    """Dolly's UI face: Archivo (dolly-new-interface fonts.css)."""
+    return _first_font(
+        ("Archivo-Variable.ttf", "Archivo.ttf", "DMSans.ttf", "WorkSans.ttf"),
+        ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",),
+    )
 
 
 def _escape_drawtext(text: str) -> str:
@@ -98,20 +116,40 @@ def _escape_drawtext(text: str) -> str:
     )
 
 
+def end_card_layout(width: int, height: int) -> Dict[str, int]:
+    """Vertical layout of the end card: logo, title and website centered as one block."""
+    shortest = min(width, height)
+    logo_size = max(120, int(round(shortest * 0.22)))
+    gap_logo_title = max(24, int(round(shortest * 0.055)))
+    title_size = max(32, int(round(shortest * 0.070)))
+    gap_title_url = max(12, int(round(shortest * 0.026)))
+    url_size = max(18, int(round(shortest * 0.030)))
+    block = logo_size + gap_logo_title + title_size + gap_title_url + url_size
+    top = max(0, int(round((height - block) / 2.0)))
+    logo_y = top
+    title_y = logo_y + logo_size + gap_logo_title
+    url_y = title_y + title_size + gap_title_url
+    return {
+        "logo_size": logo_size, "logo_y": logo_y,
+        "title_size": title_size, "title_y": title_y,
+        "url_size": url_size, "url_y": url_y,
+        "block_top": top, "block_bottom": url_y + url_size,
+    }
+
+
 def brand_filtergraph(
     width: int, height: int, rate: str, has_audio: bool, *,
     watermark: bool, end_screen: bool, opacity: float, seconds: float,
-    text: str, font: Optional[Path], duration: Optional[float] = None,
+    text: str, url: str = "", display_font: Optional[Path] = None,
+    ui_font: Optional[Path] = None, duration: Optional[float] = None,
 ) -> str:
     """Filtergraph for the watermark overlay and the appended end card."""
     shortest = min(width, height)
     wm_size = max(40, int(round(shortest * 0.075)))
     wm_margin = max(14, int(round(shortest * 0.025)))
-    logo_size = max(120, int(round(shortest * 0.22)))
-    font_size = max(28, int(round(shortest * 0.055)))
-    logo_y = int(round(height * 0.34))
-    text_y = logo_y + logo_size + int(round(height * 0.045))
     opacity = max(0.05, min(1.0, opacity))
+    layout = end_card_layout(width, height)
+    logo_size = layout["logo_size"]
 
     parts: list[str] = []
     if watermark and end_screen:
@@ -138,21 +176,29 @@ def brand_filtergraph(
 
     if end_screen:
         parts.append(f"color=c={_BRAND_BG}:s={width}x{height}:r={rate}:d={seconds:.3f}[endbg]")
-        parts.append(f"[endbg][logo]overlay=(W-w)/2:{logo_y}:format=auto[end1]")
-        if font is not None and text.strip():
+        parts.append(f"[endbg][logo]overlay=(W-w)/2:{layout['logo_y']}:format=auto[end1]")
+        current = "[end1]"
+        title_font = display_font or ui_font
+        if title_font is not None and text.strip():
             parts.append(
-                f"[end1]drawtext=fontfile={font}:text='{_escape_drawtext(text)}':fontcolor=white:"
-                f"fontsize={font_size}:x=(w-text_w)/2:y={text_y}:shadowcolor=black@0.35:shadowx=0:shadowy=2[vend]"
+                f"{current}drawtext=fontfile={title_font}:text='{_escape_drawtext(text)}':"
+                f"fontcolor=white:fontsize={layout['title_size']}:x=(w-text_w)/2:"
+                f"y={layout['title_y']}:shadowcolor=black@0.35:shadowx=0:shadowy=2[vendt]"
+            )
+            current = "[vendt]"
+        if ui_font is not None and url.strip():
+            parts.append(
+                f"{current}drawtext=fontfile={ui_font}:text='{_escape_drawtext(url)}':"
+                f"fontcolor=white@0.72:fontsize={layout['url_size']}:x=(w-text_w)/2:"
+                f"y={layout['url_y']}[vend]"
             )
         else:
-            parts.append("[end1]null[vend]")
+            parts.append(f"{current}null[vend]")
         parts.append("[vmain][vend]concat=n=2:v=1:a=0[vout]")
         if has_audio:
             total = (duration or 0.0) + seconds
             if total > 0:
-                parts.append(
-                    f"[0:a]apad=whole_dur={total:.3f},atrim=0:{total:.3f}[aout]"
-                )
+                parts.append(f"[0:a]apad=whole_dur={total:.3f},atrim=0:{total:.3f}[aout]")
             else:
                 parts.append(f"[0:a]apad=pad_dur={seconds:.3f}[aout]")
     else:
@@ -184,11 +230,16 @@ def apply_dolly_branding(video_path: Path, config: Optional[Config] = None) -> b
     opacity = float(getattr(cfg, "dolly_watermark_opacity", 0.8) or 0.8)
     seconds = max(0.5, min(5.0, float(getattr(cfg, "dolly_end_screen_seconds", 1.2) or 1.2)))
     text = getattr(cfg, "dolly_end_screen_text", None) or "Edited by Dolly"
-    font = _font_path()
+    url = getattr(cfg, "dolly_end_screen_url", None) or "dollysetgo.com"
+    display_font = _display_font_path()
+    ui_font = _ui_font_path()
+    if display_font and "InstrumentSerif" not in display_font.name:
+        logger.warning("Dolly display font missing; using %s", display_font.name)
     graph = brand_filtergraph(
         info["width"], info["height"], info["rate"], info["has_audio"],
         watermark=watermark, end_screen=end_screen, opacity=opacity, seconds=seconds,
-        text=text, font=font, duration=info["duration"],
+        text=text, url=url, display_font=display_font, ui_font=ui_font,
+        duration=info["duration"],
     )
     temp_path = path.with_name(f".{path.stem}.branding.mp4")
     cmd = [

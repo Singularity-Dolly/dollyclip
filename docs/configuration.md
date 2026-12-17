@@ -192,6 +192,7 @@ These settings affect clip generation speed, throughput, and defaults.
 | `DOLLY_END_SCREEN` | `on` | Append an "Edited by Dolly" end card to every finished clip |
 | `DOLLY_END_SCREEN_SECONDS` | `1.2` | Length of the appended end card in seconds (0.5–5) |
 | `DOLLY_END_SCREEN_TEXT` | `Edited by Dolly` | Text line shown on the end card |
+| `DOLLY_END_SCREEN_URL` | `dollysetgo.com` | Website line shown under the title on the end card |
 | `DOLLY_WATERMARK_OPACITY` | `0.8` | Opacity of the watermark mark (0.1–1.0) |
 | `QUEUED_TASK_TIMEOUT_SECONDS` | `180` | Marks stale queued tasks as failed instead of leaving them stuck forever |
 | `CLIP_EDGE_REVIEW` | `true` | After clips are picked, one small model call per clip (`CLIP_EDGE_LLM`) checks where it opens and closes and may move an edge by a few sentences; code validates every move. `false` keeps the rule-based sentence edges only |

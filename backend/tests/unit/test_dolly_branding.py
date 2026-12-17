@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from src.media.branding import apply_dolly_branding, brand_filtergraph
+from src.media.branding import apply_dolly_branding, brand_filtergraph, end_card_layout
 from src.media.ffmpeg import ffprobe_duration
 
 
@@ -30,7 +30,7 @@ def _cfg(**overrides):
     base = dict(
         dolly_branding=True, dolly_watermark=True, dolly_end_screen=True,
         dolly_end_screen_seconds=1.2, dolly_end_screen_text="Edited by Dolly",
-        dolly_watermark_opacity=0.8,
+        dolly_end_screen_url="dollysetgo.com", dolly_watermark_opacity=0.8,
     )
     base.update(overrides)
     return SimpleNamespace(**base)
@@ -88,20 +88,39 @@ def test_missing_file_returns_false(tmp_path):
     assert apply_dolly_branding(tmp_path / "nope.mp4", config=_cfg()) is False
 
 
+def test_branding_uses_dolly_fonts_and_site_line(tmp_path):
+    video = _make_video(tmp_path / "clip.mp4", 2.0)
+    assert apply_dolly_branding(video, config=_cfg()) is True
+    assert ffprobe_duration(video) == pytest.approx(3.2, abs=0.25)
+
+
 def test_brand_filtergraph_contains_overlay_endcard_and_text():
     graph = brand_filtergraph(
         1080, 1920, "30/1", True,
         watermark=True, end_screen=True, opacity=0.7, seconds=1.2,
-        text="Edited by Dolly", font=Path("/app/fonts/WorkSans.ttf"), duration=20.0,
+        text="Edited by Dolly", url="dollysetgo.com",
+        display_font=Path("/app/fonts/InstrumentSerif-Regular.ttf"),
+        ui_font=Path("/app/fonts/Archivo-Variable.ttf"), duration=20.0,
     )
     assert "overlay=" in graph
     assert "drawtext=" in graph and "Edited by Dolly" in graph
+    assert "dollysetgo.com" in graph
+    assert "InstrumentSerif-Regular.ttf" in graph and "Archivo-Variable.ttf" in graph
     assert "concat=n=2:v=1:a=0" in graph
     assert "apad=whole_dur=21.200" in graph
     assert "split=2" in graph
     bare = brand_filtergraph(
         1080, 1920, "30/1", False,
         watermark=False, end_screen=True, opacity=0.8, seconds=1.2,
-        text="Edited by Dolly", font=None, duration=10.0,
+        text="Edited by Dolly", url="dollysetgo.com", display_font=None, ui_font=None, duration=10.0,
     )
     assert "drawtext=" not in bare and "apad" not in bare
+
+
+def test_end_card_layout_centers_logo_title_and_url_as_a_block():
+    for width, height in ((1080, 1920), (1920, 1080), (1080, 1080), (720, 1280)):
+        layout = end_card_layout(width, height)
+        center = (layout["block_top"] + layout["block_bottom"]) / 2.0
+        assert center == pytest.approx(height / 2.0, abs=1.0)
+        assert layout["logo_y"] < layout["title_y"] < layout["url_y"]
+        assert layout["logo_size"] <= width and layout["title_size"] <= width

@@ -12,6 +12,7 @@ Add a line here when a pull request changes something a user can see. Use **New*
 - **New:** OpenRouter transcription (`TRANSCRIPTION_PROVIDER=openrouter`). Uses OpenRouter's dedicated speech-to-text endpoint (`/api/v1/audio/transcriptions`, default `openai/whisper-large-v3-turbo`) with word/segment timestamps, chunking for long recordings, retries, and optional diarization for models that support it. Much faster than CPU-only local Whisper.
 - **Improved:** Dynamic edits at Bold and Max now include automatic speed-up ramps on build/emphasis beats, freeze frames on punchline/number/payoff beats, and broader transitions (six styles; up to 1 per 18 s at Bold and 1 per 9 s at Max, with passage breaks and strong beats preferred). Subtle and serious mode stay untouched.
 - **New:** Dolly Clip branding on every finished clip: a Dolly mark watermark in the top-right corner and an appended "Edited by Dolly" end card (1.2s), applied to generated clips, FX re-renders, caption re-renders and editor exports. Configure with `DOLLY_BRANDING`, `DOLLY_WATERMARK`, `DOLLY_END_SCREEN`, `DOLLY_END_SCREEN_SECONDS`, `DOLLY_END_SCREEN_TEXT` and `DOLLY_WATERMARK_OPACITY`.
+- **Improved:** The Dolly Clip end card now centers the mark, title and website as one block, uses Dolly's own typefaces (Instrument Serif for "Edited by Dolly", Archivo for the site line), shows `dollysetgo.com` under the title, and uses a crisp rebuilt Dolly mark without the glow-box artifact.
 
 ## 2026-12-15
 
