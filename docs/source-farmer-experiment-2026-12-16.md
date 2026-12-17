@@ -73,7 +73,7 @@ Dolly scored higher on five of six same-source comparisons. AutoClip scored `1.7
 
 AutoClip's active processing time was `422`, `560`, and `463` seconds for the three long sources. Dolly completed the same sources in `209`, `197`, and `374` seconds. AutoClip produced more clips, so its time per output varied, although its top-selected clips did not beat Dolly's quality. Its subject tracking is the most useful transferable technique. The measured framing score did not show an advantage over Dolly in this cohort.
 
-**Decision: reference only.** It does not qualify as a renderer replacement, which required an eight-point gain over Dolly. The current captions and packaging fallback must be resolved before reconsidering it as a standalone clipper.
+**Decision: reference only for now.** AutoClip completed 30 outputs and its subject tracking is useful. All nine reviewed outputs lost their intended title and subtitle overlay, and Dolly scored higher on five of six same-source comparisons. Those measured failures block a renderer replacement.
 
 ### MoneyPrinterTurbo
 
@@ -92,25 +92,25 @@ The script and visuals did not maintain a source relationship. The robot-barber 
 
 **Decision: reject for clip farming.** It does not consume a selected source video as its editing subject and cannot preserve Dolly's source-driven editorial relationship. Its script generation could be used separately as an optional synthetic-idea prompt, although the measured scripts were generic enough that this does not justify an integration.
 
-## Fit scores
+## Decision basis
 
-The component score uses capability (`30`), measured quality (`25`), reliability (`20`), operating cost and speed (`10`), and integration effort (`15`).
+No composite score is reported. The weights once used here were editorial judgments rather than measured quantities. Each decision now rests on observed output from this experiment and a stated role requirement.
 
-| Project | Tested role | Total | Decision |
-|---|---|---:|---|
-| TrendRadar | Trend-signal provider | 62.00 | Reference only, adoption gates failed |
-| Douyin_TikTok_Download_API | TikTok source adapter | 40.00 | Reference only until an identity is provided and retested |
-| AutoClip | Source-to-clip engine | 58.45 | Reference only |
-| MoneyPrinterTurbo | Topic-to-generated-video pipeline | 49.46 | Reject for clip farming |
-| Dolly Clip baseline | Source-to-clip engine | 89.68 | Keep as production engine |
+| Project | Tested role | Observed evidence | Decision |
+|---|---|---|---|
+| TrendRadar | Trend-signal provider | `249` entries, `0` direct video URLs, `6` of the top ten video-platform entries useful as subjects | Reference only as an optional topic signal. It needs a separate video resolver before Dolly can use it. |
+| Douyin_TikTok_Download_API | TikTok source adapter | `0` successful unattended search, trending, or public-post lookups. All three control downloads succeeded through direct `yt-dlp`. | Adapter candidate pending a retest with an owner-supplied TikTok identity. |
+| AutoClip | Source-to-clip engine | `30` completed outputs, `9` reviewed, mean quality `69.80` against Dolly's `78.73`. All `9` reviewed outputs had the caption and title fallback warning. | Reference only until the packaging failure is fixed and the comparison is repeated. |
+| MoneyPrinterTurbo | Topic-to-generated-video pipeline | `3` of `3` videos rendered, mean quality `61.83`. Its stock montage did not preserve a relationship to the requested source. | Reject for clip farming. It is a separate topic-to-video generator. |
+| Dolly Clip baseline | Source-to-clip engine | `6` of `6` tasks completed, `22` clips rendered, reviewed-top mean `78.73`, deterministic technical score `100.00`. | Keep as the production baseline. |
 
-Dolly completed all six tasks and produced `22` clips. Its top reviewed clips averaged `78.73` with a perfect deterministic technical score. Its weakest measured case was the 25-second Artemis TikTok, which contains music and no usable narration. Dolly and AutoClip both fell back to processing the whole clip. A future farmer should route no-dialogue visual sources through a visual-event selector rather than the transcript-only highlight path.
+Dolly's weakest measured case was the 25-second Artemis TikTok, which contains music and no usable narration. Dolly and AutoClip both fell back to processing the whole clip. A future farmer should route no-dialogue visual sources through a visual-event selector rather than the transcript-only highlight path.
 
 ## Recommendation
 
 Keep the custom farmer layer described in the deployment plan. Existing projects are useful as isolated adapters or references, and none removes the need for video-first discovery, numeric ranking, source eligibility, durable creative-brief state, capacity-aware dispatch, and Dolly API integration.
 
-The immediate discovery design should start from video platforms and creator feeds. YouTube metadata and creator baselines, public TikTok or Twitch/Kick source APIs, and licensed trend APIs should supply video IDs and media access. Reddit, RSS, and general web trends can identify emerging narratives, then a resolver must attach them to an actual eligible video before a brief reaches Dolly.
+The immediate discovery design should start from video platforms and creator feeds. YouTube metadata and creator baselines, public TikTok or Twitch/Kick source APIs, and usable trend APIs should supply video IDs and media access. Reddit, RSS, and general web trends can identify emerging narratives, then a resolver must attach them to an actual eligible video before a brief reaches Dolly.
 
 If TikTok identity automation is desired, retry the TikTok API with a dedicated imported account in an isolated queue and add a direct public resolver fallback. AutoClip's face tracking can be evaluated separately on Dolly clips that fail framing review. TrendRadar can remain an optional Chinese hot-topic panel. MoneyPrinterTurbo does not belong in the farmer.
 
