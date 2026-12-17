@@ -535,7 +535,7 @@ class Config:
         self.dolly_end_screen_url = (
             self._get_optional_env("DOLLY_END_SCREEN_URL") or "dollysetgo.com"
         )
-        self.dolly_watermark_text = self._get_optional_env("DOLLY_WATERMARK_TEXT") or "Dolly"
+        self.dolly_watermark_text = self._get_optional_env("DOLLY_WATERMARK_TEXT") or "dolly"
         self.dolly_watermark_opacity = max(
             0.1, min(1.0, float(os.getenv("DOLLY_WATERMARK_OPACITY", "0.9") or 0.9))
         )
