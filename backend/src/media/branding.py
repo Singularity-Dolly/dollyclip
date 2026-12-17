@@ -3,9 +3,10 @@
 ``apply_dolly_branding`` runs on a finished clip as the last pass before it is
 stored. It overlays a white "Dolly" wordmark in the top-right corner and appends
 a short branded end card with the Dolly mark, the "Edited by Dolly" line and
-the website. Text is set in Dolly's own typefaces: Instrument Serif for the
-wordmark title and Archivo for the website. Every failure leaves the original
-file untouched: a clip must never be lost to branding.
+the website. Text uses Dolly's own Archivo typeface from dollysetgo.com:
+Archivo Bold (700) for the watermark and end-card title, and Archivo Regular
+(400) for the website line. Every failure leaves the original file untouched:
+a clip must never be lost to branding.
 """
 
 from __future__ import annotations
@@ -94,18 +95,18 @@ def _first_font(names: tuple[str, ...], system_fallbacks: tuple[str, ...] = ()) 
     return None
 
 
-def _display_font_path() -> Optional[Path]:
-    """Dolly's display face: Instrument Serif (dolly-new-interface fonts.css)."""
+def _wordmark_font_path() -> Optional[Path]:
+    """Dolly's wordmark face from dollysetgo.com: Archivo Bold at weight 700."""
     return _first_font(
-        ("InstrumentSerif-Regular.ttf", "WorkSans.ttf", "DMSans.ttf"),
-        ("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+        ("Archivo-Bold.ttf", "Archivo-Variable.ttf", "Archivo.ttf", "DMSans.ttf"),
+        ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",),
     )
 
 
 def _ui_font_path() -> Optional[Path]:
-    """Dolly's UI face: Archivo (dolly-new-interface fonts.css)."""
+    """Dolly's website face from dollysetgo.com: Archivo Regular at weight 400."""
     return _first_font(
-        ("Archivo-Variable.ttf", "Archivo.ttf", "DMSans.ttf", "WorkSans.ttf"),
+        ("Archivo-Regular.ttf", "Archivo-Variable.ttf", "Archivo.ttf", "DMSans.ttf", "WorkSans.ttf"),
         ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",),
     )
 
@@ -142,7 +143,7 @@ def brand_filtergraph(
     width: int, height: int, rate: str, has_audio: bool, *,
     watermark: bool, end_screen: bool, opacity: float, seconds: float,
     text: str, url: str = "", watermark_text: str = "Dolly",
-    display_font: Optional[Path] = None, ui_font: Optional[Path] = None,
+    wordmark_font: Optional[Path] = None, ui_font: Optional[Path] = None,
     duration: Optional[float] = None,
 ) -> str:
     """Filtergraph for the white "Dolly" wordmark and the appended end card."""
@@ -158,9 +159,9 @@ def brand_filtergraph(
         parts.append(f"[1:v]format=rgba,scale={logo_size}:{logo_size}:flags=lanczos[logo]")
 
     parts.append("[0:v]format=yuv420p[base]")
-    if watermark and display_font is not None and watermark_text.strip():
+    if watermark and wordmark_font is not None and watermark_text.strip():
         parts.append(
-            f"[base]drawtext=fontfile={display_font}:text='{_escape_drawtext(watermark_text)}':"
+            f"[base]drawtext=fontfile={wordmark_font}:text='{_escape_drawtext(watermark_text)}':"
             f"fontcolor=white@{opacity:.2f}:fontsize={wm_font_size}:"
             f"x=w-text_w-{wm_margin}:y={wm_margin}:"
             "shadowcolor=black@0.35:shadowx=0:shadowy=2[vmain]"
@@ -172,7 +173,7 @@ def brand_filtergraph(
         parts.append(f"color=c={_BRAND_BG}:s={width}x{height}:r={rate}:d={seconds:.3f}[endbg]")
         parts.append(f"[endbg][logo]overlay=(W-w)/2:{layout['logo_y']}:format=auto[end1]")
         current = "[end1]"
-        title_font = display_font or ui_font
+        title_font = wordmark_font or ui_font
         if title_font is not None and text.strip():
             parts.append(
                 f"{current}drawtext=fontfile={title_font}:text='{_escape_drawtext(text)}':"
@@ -228,15 +229,15 @@ def apply_dolly_branding(video_path: Path, config: Optional[Config] = None) -> b
     text = getattr(cfg, "dolly_end_screen_text", None) or "Edited by Dolly"
     url = getattr(cfg, "dolly_end_screen_url", None) or "dollysetgo.com"
     watermark_text = getattr(cfg, "dolly_watermark_text", None) or "Dolly"
-    display_font = _display_font_path()
+    wordmark_font = _wordmark_font_path()
     ui_font = _ui_font_path()
-    if display_font and "InstrumentSerif" not in display_font.name:
-        logger.warning("Dolly display font missing; using %s", display_font.name)
+    if wordmark_font and wordmark_font.name != "Archivo-Bold.ttf":
+        logger.warning("Dolly wordmark font missing; using %s", wordmark_font.name)
     graph = brand_filtergraph(
         info["width"], info["height"], info["rate"], info["has_audio"],
         watermark=watermark, end_screen=end_screen, opacity=opacity, seconds=seconds,
         text=text, url=url, watermark_text=watermark_text,
-        display_font=display_font, ui_font=ui_font, duration=info["duration"],
+        wordmark_font=wordmark_font, ui_font=ui_font, duration=info["duration"],
     )
     temp_path = path.with_name(f".{path.stem}.branding.mp4")
     cmd = ["ffmpeg", "-y", "-nostdin", "-loglevel", "error", "-i", str(path)]

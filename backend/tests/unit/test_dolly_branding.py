@@ -7,7 +7,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from src.media.branding import apply_dolly_branding, brand_filtergraph, end_card_layout
+from src.media.branding import (
+    _ui_font_path,
+    _wordmark_font_path,
+    apply_dolly_branding,
+    brand_filtergraph,
+    end_card_layout,
+)
 from src.media.ffmpeg import ffprobe_duration
 
 
@@ -90,6 +96,8 @@ def test_missing_file_returns_false(tmp_path):
 
 
 def test_branding_uses_dolly_fonts_and_site_line(tmp_path):
+    assert _wordmark_font_path().name == "Archivo-Bold.ttf"
+    assert _ui_font_path().name == "Archivo-Regular.ttf"
     video = _make_video(tmp_path / "clip.mp4", 2.0)
     assert apply_dolly_branding(video, config=_cfg()) is True
     assert ffprobe_duration(video) == pytest.approx(3.2, abs=0.25)
@@ -100,26 +108,26 @@ def test_brand_filtergraph_contains_overlay_endcard_and_text():
         1080, 1920, "30/1", True,
         watermark=True, end_screen=True, opacity=0.9, seconds=1.2,
         text="Edited by Dolly", url="dollysetgo.com", watermark_text="Dolly",
-        display_font=Path("/app/fonts/InstrumentSerif-Regular.ttf"),
-        ui_font=Path("/app/fonts/Archivo-Variable.ttf"), duration=20.0,
+        wordmark_font=Path("/app/fonts/Archivo-Bold.ttf"),
+        ui_font=Path("/app/fonts/Archivo-Regular.ttf"), duration=20.0,
     )
     assert "[base]drawtext=" in graph and "text='Dolly'" in graph
     assert "fontcolor=white@0.90" in graph
     assert "[base][wm]" not in graph and "split=2" not in graph
     assert "Edited by Dolly" in graph and "dollysetgo.com" in graph
-    assert "InstrumentSerif-Regular.ttf" in graph and "Archivo-Variable.ttf" in graph
+    assert "Archivo-Bold.ttf" in graph and "Archivo-Regular.ttf" in graph
     assert "concat=n=2:v=1:a=0" in graph
     assert "apad=whole_dur=21.200" in graph
     bare = brand_filtergraph(
         1080, 1920, "30/1", False,
         watermark=False, end_screen=True, opacity=0.9, seconds=1.2,
-        text="Edited by Dolly", url="dollysetgo.com", display_font=None, ui_font=None, duration=10.0,
+        text="Edited by Dolly", url="dollysetgo.com", wordmark_font=None, ui_font=None, duration=10.0,
     )
     assert "drawtext=" not in bare and "apad" not in bare
     wm_only = brand_filtergraph(
         1080, 1920, "30/1", True,
         watermark=True, end_screen=False, opacity=0.9, seconds=1.2,
-        text="Edited by Dolly", display_font=Path("/app/fonts/InstrumentSerif-Regular.ttf"),
+        text="Edited by Dolly", wordmark_font=Path("/app/fonts/Archivo-Bold.ttf"),
     )
     assert "text='Dolly'" in wm_only and "concat" not in wm_only and "dollysetgo.com" not in wm_only
 

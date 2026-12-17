@@ -188,11 +188,11 @@ These settings affect clip generation speed, throughput, and defaults.
 | `OPENROUTER_STT_TIMEOUT_SECONDS` | `180` | Per-chunk HTTP timeout for OpenRouter STT (minimum 15) |
 | `OPENROUTER_STT_DIARIZE` | `auto` | Speaker diarization for OpenRouter STT: `auto` (only for models that support it), `on`, or `off` |
 | `DOLLY_BRANDING` | `on` | Master switch for Dolly Clip on-video branding. When off, clips render unbranded |
-| `DOLLY_WATERMARK` | `on` | Overlay a white "Dolly" wordmark in the top-right corner of every finished clip |
-| `DOLLY_END_SCREEN` | `on` | Append an "Edited by Dolly" end card to every finished clip |
+| `DOLLY_WATERMARK` | `on` | Overlay a white Archivo Bold "Dolly" wordmark in the top-right corner of every finished clip |
+| `DOLLY_END_SCREEN` | `on` | Append an Archivo Bold "Edited by Dolly" end card to every finished clip |
 | `DOLLY_END_SCREEN_SECONDS` | `1.2` | Length of the appended end card in seconds (0.5–5) |
 | `DOLLY_END_SCREEN_TEXT` | `Edited by Dolly` | Text line shown on the end card |
-| `DOLLY_END_SCREEN_URL` | `dollysetgo.com` | Website line shown under the title on the end card |
+| `DOLLY_END_SCREEN_URL` | `dollysetgo.com` | Website line shown under the title on the end card in Archivo Regular |
 | `DOLLY_WATERMARK_TEXT` | `Dolly` | Text of the white top-right wordmark |
 | `DOLLY_WATERMARK_OPACITY` | `0.9` | Opacity of the wordmark (0.1–1.0) |
 | `QUEUED_TASK_TIMEOUT_SECONDS` | `180` | Marks stale queued tasks as failed instead of leaving them stuck forever |

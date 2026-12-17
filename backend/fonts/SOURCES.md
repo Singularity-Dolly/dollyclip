@@ -58,3 +58,16 @@ wdth=100, opsz=36, slnt=0` with fontTools `varLib.instancer`, renamed to family
 "TikTok Sans" / style "Bold". libass renders a variable font's default instance,
 so captions need the static file to get real bold TikTok Sans.
 Source: https://fonts.google.com/specimen/TikTok+Sans (OFL).
+
+## Dolly brand fonts
+
+`Archivo-Variable.ttf` and `InstrumentSerif-Regular.ttf` are the Archivo and
+Instrument Serif families loaded by dollysetgo.com and dolly-new-interface
+(OFL, see `Archivo-OFL.txt` and `InstrumentSerif-OFL.txt`).
+
+`Archivo-Bold.ttf` and `Archivo-Regular.ttf` are static instances generated
+from `Archivo-Variable.ttf` with fontTools `varLib.instancer` at `wght=700,
+wdth=100` and `wght=400, wdth=100` respectively. The site wordmark uses
+Archivo at weight 700. Static instances make ffmpeg render that exact weight
+for the Dolly Clip watermark and end-card title, with Archivo Regular for the
+website line.

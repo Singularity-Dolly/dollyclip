@@ -6,6 +6,7 @@ Add a line here when a pull request changes something a user can see. Use **New*
 
 ## 2026-12-16
 
+- **Improved:** The watermark and the "Edited by Dolly" end-card title now use Archivo Bold 700, matching the wordmark on dollysetgo.com, with Archivo Regular 400 for the website line.
 - **Improved:** Clip selection now sees the video. A configurable multimodal pass samples frames from each candidate window and feeds visual evidence into the comparative rerank. Short videos with two or more candidates join that rerank, the topic workflow weighs visuals too, and short sources with no usable transcript-only pick get a visually-informed retry plus a vision-seeded rescue candidate when the footage looks strong.
 - **New:** Selection strategies. `SELECTION_MODE=hybrid` runs one Astra 6.3 (`openai/gpt-6.3-astra`) taste-brief call per source with sampled frames, while Qwen 3.8 Omni Flash handles window analysis, visual reviews, edge review and reranking. `SELECTION_MODE=astra` additionally runs the final comparative rerank on Astra. Qwen thinking is capped at `medium` and stays `none`/`low` on high-volume roles.
 - **New:** The in-app agent can inspect a rendered clip's visuals on demand (`look_at_clip`).
