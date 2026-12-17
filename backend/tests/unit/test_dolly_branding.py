@@ -30,7 +30,8 @@ def _cfg(**overrides):
     base = dict(
         dolly_branding=True, dolly_watermark=True, dolly_end_screen=True,
         dolly_end_screen_seconds=1.2, dolly_end_screen_text="Edited by Dolly",
-        dolly_end_screen_url="dollysetgo.com", dolly_watermark_opacity=0.8,
+        dolly_end_screen_url="dollysetgo.com", dolly_watermark_text="Dolly",
+        dolly_watermark_opacity=0.9,
     )
     base.update(overrides)
     return SimpleNamespace(**base)
@@ -97,24 +98,30 @@ def test_branding_uses_dolly_fonts_and_site_line(tmp_path):
 def test_brand_filtergraph_contains_overlay_endcard_and_text():
     graph = brand_filtergraph(
         1080, 1920, "30/1", True,
-        watermark=True, end_screen=True, opacity=0.7, seconds=1.2,
-        text="Edited by Dolly", url="dollysetgo.com",
+        watermark=True, end_screen=True, opacity=0.9, seconds=1.2,
+        text="Edited by Dolly", url="dollysetgo.com", watermark_text="Dolly",
         display_font=Path("/app/fonts/InstrumentSerif-Regular.ttf"),
         ui_font=Path("/app/fonts/Archivo-Variable.ttf"), duration=20.0,
     )
-    assert "overlay=" in graph
-    assert "drawtext=" in graph and "Edited by Dolly" in graph
-    assert "dollysetgo.com" in graph
+    assert "[base]drawtext=" in graph and "text='Dolly'" in graph
+    assert "fontcolor=white@0.90" in graph
+    assert "[base][wm]" not in graph and "split=2" not in graph
+    assert "Edited by Dolly" in graph and "dollysetgo.com" in graph
     assert "InstrumentSerif-Regular.ttf" in graph and "Archivo-Variable.ttf" in graph
     assert "concat=n=2:v=1:a=0" in graph
     assert "apad=whole_dur=21.200" in graph
-    assert "split=2" in graph
     bare = brand_filtergraph(
         1080, 1920, "30/1", False,
-        watermark=False, end_screen=True, opacity=0.8, seconds=1.2,
+        watermark=False, end_screen=True, opacity=0.9, seconds=1.2,
         text="Edited by Dolly", url="dollysetgo.com", display_font=None, ui_font=None, duration=10.0,
     )
     assert "drawtext=" not in bare and "apad" not in bare
+    wm_only = brand_filtergraph(
+        1080, 1920, "30/1", True,
+        watermark=True, end_screen=False, opacity=0.9, seconds=1.2,
+        text="Edited by Dolly", display_font=Path("/app/fonts/InstrumentSerif-Regular.ttf"),
+    )
+    assert "text='Dolly'" in wm_only and "concat" not in wm_only and "dollysetgo.com" not in wm_only
 
 
 def test_end_card_layout_centers_logo_title_and_url_as_a_block():

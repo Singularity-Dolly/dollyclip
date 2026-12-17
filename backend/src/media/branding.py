@@ -1,10 +1,11 @@
 """Dolly Clip on-video branding: watermark + "Edited by Dolly" end screen.
 
 ``apply_dolly_branding`` runs on a finished clip as the last pass before it is
-stored. It overlays the Dolly mark in the top-right corner and appends a short
-branded end card with the Dolly mark, the "Edited by Dolly" line in the Dolly
-display face (Instrument Serif) and the website in Archivo. Every failure
-leaves the original file untouched: a clip must never be lost to branding.
+stored. It overlays a white "Dolly" wordmark in the top-right corner and appends
+a short branded end card with the Dolly mark, the "Edited by Dolly" line and
+the website. Text is set in Dolly's own typefaces: Instrument Serif for the
+wordmark title and Archivo for the website. Every failure leaves the original
+file untouched: a clip must never be lost to branding.
 """
 
 from __future__ import annotations
@@ -140,36 +141,29 @@ def end_card_layout(width: int, height: int) -> Dict[str, int]:
 def brand_filtergraph(
     width: int, height: int, rate: str, has_audio: bool, *,
     watermark: bool, end_screen: bool, opacity: float, seconds: float,
-    text: str, url: str = "", display_font: Optional[Path] = None,
-    ui_font: Optional[Path] = None, duration: Optional[float] = None,
+    text: str, url: str = "", watermark_text: str = "Dolly",
+    display_font: Optional[Path] = None, ui_font: Optional[Path] = None,
+    duration: Optional[float] = None,
 ) -> str:
-    """Filtergraph for the watermark overlay and the appended end card."""
+    """Filtergraph for the white "Dolly" wordmark and the appended end card."""
     shortest = min(width, height)
-    wm_size = max(40, int(round(shortest * 0.075)))
-    wm_margin = max(14, int(round(shortest * 0.025)))
+    wm_font_size = max(28, int(round(shortest * 0.060)))
+    wm_margin = max(14, int(round(shortest * 0.030)))
     opacity = max(0.05, min(1.0, opacity))
     layout = end_card_layout(width, height)
     logo_size = layout["logo_size"]
 
     parts: list[str] = []
-    if watermark and end_screen:
-        parts.append("[1:v]format=rgba,split=2[wm0][logo0]")
-        parts.append(
-            f"[wm0]scale={wm_size}:{wm_size}:flags=lanczos,colorchannelmixer=aa={opacity:.2f}[wm]"
-        )
-        parts.append(f"[logo0]scale={logo_size}:{logo_size}:flags=lanczos[logo]")
-    elif watermark:
-        parts.append(
-            f"[1:v]format=rgba,scale={wm_size}:{wm_size}:flags=lanczos,"
-            f"colorchannelmixer=aa={opacity:.2f}[wm]"
-        )
-    elif end_screen:
+    if end_screen:
         parts.append(f"[1:v]format=rgba,scale={logo_size}:{logo_size}:flags=lanczos[logo]")
 
     parts.append("[0:v]format=yuv420p[base]")
-    if watermark:
+    if watermark and display_font is not None and watermark_text.strip():
         parts.append(
-            f"[base][wm]overlay={width - wm_size - wm_margin}:{wm_margin}:format=auto[vmain]"
+            f"[base]drawtext=fontfile={display_font}:text='{_escape_drawtext(watermark_text)}':"
+            f"fontcolor=white@{opacity:.2f}:fontsize={wm_font_size}:"
+            f"x=w-text_w-{wm_margin}:y={wm_margin}:"
+            "shadowcolor=black@0.35:shadowx=0:shadowy=2[vmain]"
         )
     else:
         parts.append("[base]null[vmain]")
@@ -220,7 +214,9 @@ def apply_dolly_branding(video_path: Path, config: Optional[Config] = None) -> b
     if not (watermark or end_screen):
         return False
     path = Path(video_path)
-    if not path.is_file() or not MARK_PNG.is_file():
+    if not path.is_file():
+        return False
+    if end_screen and not MARK_PNG.is_file():
         return False
     info = _probe_video(path)
     if info is None:
@@ -231,6 +227,7 @@ def apply_dolly_branding(video_path: Path, config: Optional[Config] = None) -> b
     seconds = max(0.5, min(5.0, float(getattr(cfg, "dolly_end_screen_seconds", 1.2) or 1.2)))
     text = getattr(cfg, "dolly_end_screen_text", None) or "Edited by Dolly"
     url = getattr(cfg, "dolly_end_screen_url", None) or "dollysetgo.com"
+    watermark_text = getattr(cfg, "dolly_watermark_text", None) or "Dolly"
     display_font = _display_font_path()
     ui_font = _ui_font_path()
     if display_font and "InstrumentSerif" not in display_font.name:
@@ -238,15 +235,14 @@ def apply_dolly_branding(video_path: Path, config: Optional[Config] = None) -> b
     graph = brand_filtergraph(
         info["width"], info["height"], info["rate"], info["has_audio"],
         watermark=watermark, end_screen=end_screen, opacity=opacity, seconds=seconds,
-        text=text, url=url, display_font=display_font, ui_font=ui_font,
-        duration=info["duration"],
+        text=text, url=url, watermark_text=watermark_text,
+        display_font=display_font, ui_font=ui_font, duration=info["duration"],
     )
     temp_path = path.with_name(f".{path.stem}.branding.mp4")
-    cmd = [
-        "ffmpeg", "-y", "-nostdin", "-loglevel", "error",
-        "-i", str(path), "-i", str(MARK_PNG),
-        "-filter_complex", graph, "-map", "[vout]",
-    ]
+    cmd = ["ffmpeg", "-y", "-nostdin", "-loglevel", "error", "-i", str(path)]
+    if end_screen:
+        cmd += ["-i", str(MARK_PNG)]
+    cmd += ["-filter_complex", graph, "-map", "[vout]"]
     if info["has_audio"]:
         cmd += ["-map", "[aout]" if end_screen else "0:a:0"]
     cmd += [
